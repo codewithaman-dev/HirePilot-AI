@@ -140,7 +140,7 @@ function AdminSidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 
       <div className="border-t border-[#1D2939] p-3">
         <Link
-          href="/"
+          href="/dashboard"
           onClick={onNavigate}
           className="flex h-9 items-center gap-2 rounded-lg px-3 text-xs font-medium text-[#CBD5E1] transition-colors hover:bg-[#1D2939] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14B8A6]"
         >
@@ -233,7 +233,7 @@ export function AdminShell({
               </span>
             ) : null}
             <Button asChild size="sm" variant="outline" className="h-8 text-xs">
-              <Link href="/">Workspace</Link>
+              <Link href="/dashboard">Workspace</Link>
             </Button>
             {workspace.user ? (
               <Button
@@ -291,7 +291,7 @@ export function AdminShell({
                 </p>
                 <div className="mt-5 flex flex-wrap justify-center gap-2.5">
                   <Button asChild variant="accent" size="sm">
-                    <Link href="/">Return to workspace</Link>
+                    <Link href="/dashboard">Return to workspace</Link>
                   </Button>
                   {!workspace.user ? (
                     <Button asChild variant="outline" size="sm">

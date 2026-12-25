@@ -1,0 +1,24 @@
+# HirePilot AI
+
+> Multi-tenant B2B recruitment operations workspace featuring structured PDF/DOCX resume parsing, weighted candidate matching with verbatim citations, pgvector RAG semantic search, an approval-gated LangGraph recruiting assistant, interview scheduling, evaluations, and immutable audit logs.
+
+## Public Pages
+
+- [Home](/): Overview of structured hiring workflows and human-in-the-loop controls
+- [Features](/features): Resume parsing, candidate matching, RAG search, assistant, scheduling, approvals, evaluations, and RBAC
+- [Solutions](/solutions): Workflows for in-house recruiters, hiring managers, and talent operations
+- [Security](/security): 21 RLS-enabled PostgreSQL tables, JWT verification, 5-role RBAC, private storage, prompt-injection sandboxing, and encrypted OAuth tokens
+- [Pricing](/pricing): Illustrative proposed tiers (automated billing is not active yet)
+- [About](/about): Design principles for evidence-backed recruitment workflows
+- [FAQ](/faq): Common questions on isolation, formats, scheduling, and approvals
+- [Contact](/contact): Contact status note (form backend TBD)
+- [Privacy](/privacy): Draft privacy summary
+- [Terms](/terms): Draft terms summary
+
+## Key Technical Facts
+
+- Database isolation: 21 public PostgreSQL tables with Row Level Security scoped to active organization memberships
+- Roles: owner, admin, recruiter, hiring_manager, viewer (plus separate Super Admin platform console)
+- Supported resume formats: PDF and DOCX with extension, MIME, and file-signature validation
+- Consequential AI actions: Approval-gated behind explicit human review in the approval queue
+- Non-goals / not shipped: Live AI voice/video interviews, automated self-serve billing, and public candidate/client portals

@@ -137,7 +137,7 @@ describe("Phase 2 route protection rules", () => {
     ).toEqual({ action: "allow" });
   });
 
-  it("redirects authenticated visitors away from guest-only auth routes to /", () => {
+  it("redirects authenticated visitors away from guest-only auth routes to /dashboard", () => {
     for (const route of ["/login", "/signup", "/forgot-password"]) {
       expect(
         evaluateRouteAccess({
@@ -147,7 +147,7 @@ describe("Phase 2 route protection rules", () => {
         })
       ).toEqual({
         action: "redirect",
-        pathname: "/",
+        pathname: "/dashboard",
       });
     }
 
@@ -166,6 +166,35 @@ describe("Phase 2 route protection rules", () => {
         isAuthenticated: true,
       })
     ).toEqual({ action: "allow" });
+  });
+
+  it("allows unauthenticated visitors on public marketing and metadata routes", () => {
+    for (const route of [
+      "/",
+      "/features",
+      "/solutions",
+      "/security",
+      "/about",
+      "/faq",
+      "/privacy",
+      "/terms",
+      "/pricing",
+      "/contact",
+      "/robots.txt",
+      "/sitemap.xml",
+      "/llms.txt",
+      "/opengraph-image",
+      "/manifest.webmanifest",
+    ]) {
+      expect(isProtectedAppRoute(route), `${route} should not be protected`).toBe(false);
+      expect(
+        evaluateRouteAccess({
+          pathname: route,
+          isConfigured: true,
+          isAuthenticated: false,
+        })
+      ).toEqual({ action: "allow" });
+    }
   });
 });
 

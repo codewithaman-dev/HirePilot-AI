@@ -29,29 +29,35 @@ function SidebarNavContent({
   const pathname = usePathname();
 
   return (
-    <div className="flex h-full flex-col bg-white">
-      <div className="flex h-16 shrink-0 items-center gap-3 border-b border-[#E2E8F0] px-5">
-        <div className="flex size-8 items-center justify-center rounded-lg bg-[#101828] text-white">
-          <ShieldCheck className="size-4 text-[#14B8A6]" strokeWidth={1.75} aria-hidden="true" />
+    <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground">
+      <Link
+        href="/dashboard"
+        onClick={onNavigate}
+        className="flex h-16 shrink-0 items-center gap-3 border-b border-sidebar-border px-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+      >
+        <div className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+          <ShieldCheck
+            className="size-4 text-hp-teal"
+            strokeWidth={1.75}
+            aria-hidden="true"
+          />
         </div>
         <div className="min-w-0">
-          <p className="truncate text-sm font-semibold text-[#101828]">
+          <p className="truncate text-sm font-semibold text-foreground">
             HirePilot AI
           </p>
-          <p className="truncate text-xs text-[#667085]">
+          <p className="truncate text-xs text-muted-foreground">
             {workspaceName || "Talent Operations"}
           </p>
         </div>
-      </div>
+      </Link>
 
       <ScrollArea className="flex-1 px-3 py-4">
         <nav aria-label="Workspace navigation" className="space-y-0.5">
           {APP_NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const isActive =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname === item.href || pathname.startsWith(`${item.href}/`);
+              pathname === item.href || pathname.startsWith(`${item.href}/`);
 
             return (
               <Link
@@ -60,16 +66,16 @@ function SidebarNavContent({
                 onClick={onNavigate}
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "group relative flex h-9 items-center justify-between rounded-lg px-3 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#635BFF]/40",
+                  "group relative flex h-11 items-center justify-between rounded-lg px-3 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 md:h-9",
                   isActive
-                    ? "bg-[#F1F5F9] font-medium text-[#101828]"
-                    : "font-normal text-[#475467] hover:bg-[#F8FAFC] hover:text-[#101828]"
+                    ? "bg-muted font-medium text-foreground"
+                    : "font-normal text-muted-foreground hover:bg-sidebar-accent hover:text-foreground"
                 )}
               >
                 {isActive ? (
                   <span
                     aria-hidden="true"
-                    className="absolute left-0 top-2 bottom-2 w-0.5 rounded-r bg-[#635BFF]"
+                    className="absolute bottom-2 left-0 top-2 w-0.5 rounded-r bg-hp-accent"
                   />
                 ) : null}
                 <span className="flex min-w-0 items-center gap-2.5">
@@ -78,15 +84,15 @@ function SidebarNavContent({
                     className={cn(
                       "size-4 shrink-0 transition-colors",
                       isActive
-                        ? "text-[#101828]"
-                        : "text-[#667085] group-hover:text-[#101828]"
+                        ? "text-foreground"
+                        : "text-muted-foreground group-hover:text-foreground"
                     )}
                     aria-hidden="true"
                   />
                   <span className="truncate">{item.label}</span>
                 </span>
                 {item.id === "approvals" && pendingApprovalsCount > 0 ? (
-                  <span className="ml-2 font-mono text-xs font-medium tabular-nums text-[#635BFF]">
+                  <span className="ml-2 font-mono text-xs font-medium tabular-nums text-hp-accent-text">
                     {pendingApprovalsCount}
                   </span>
                 ) : null}
@@ -96,18 +102,21 @@ function SidebarNavContent({
         </nav>
       </ScrollArea>
 
-      <div className="border-t border-[#E2E8F0] px-4 py-3">
-        <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2">
+      <div className="border-t border-sidebar-border px-4 py-3">
+        <div className="rounded-lg border border-sidebar-border bg-background px-3 py-2">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-[#475467]">
+            <span className="text-xs font-medium text-foreground">
               Governance
             </span>
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#0F766E]">
-              <span className="size-1.5 rounded-full bg-[#14B8A6]" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-hp-teal-text">
+              <span
+                className="size-1.5 rounded-full bg-hp-teal"
+                aria-hidden="true"
+              />
               Active
             </span>
           </div>
-          <p className="mt-1 text-xs text-[#667085]">
+          <p className="mt-1 text-xs text-muted-foreground">
             Org-isolated &amp; audit logged
           </p>
         </div>
@@ -131,7 +140,7 @@ export function AppSidebar({
 }: AppSidebarProps) {
   return (
     <>
-      <aside className="hidden w-64 shrink-0 border-r border-[#E2E8F0] bg-white lg:block">
+      <aside className="hidden w-64 shrink-0 border-r border-sidebar-border bg-sidebar lg:block">
         <SidebarNavContent
           workspaceName={workspaceName}
           pendingApprovalsCount={pendingApprovalsCount}
@@ -139,7 +148,7 @@ export function AppSidebar({
       </aside>
 
       <Sheet open={mobileOpen} onOpenChange={onMobileOpenChange}>
-        <SheetContent side="left" className="w-72 p-0">
+        <SheetContent side="left" className="w-[min(88vw,320px)] p-0">
           <SheetHeader className="sr-only">
             <SheetTitle>HirePilot AI Navigation</SheetTitle>
             <SheetDescription>

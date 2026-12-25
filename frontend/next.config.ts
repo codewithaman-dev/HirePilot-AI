@@ -43,6 +43,13 @@ const PRIVATE_ROUTE_PREFIXES = [
 const nextConfig: NextConfig = {
   output: "standalone",
   reactStrictMode: true,
+  async redirects() {
+    return [
+      { source: "/register", destination: "/signup", permanent: true },
+      { source: "/resume-library", destination: "/resumes", permanent: true },
+      { source: "/ai-assistant", destination: "/assistant", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

@@ -16,7 +16,12 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://hirepilot.ai"
+).replace(/\/+$/, "");
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: "HirePilot AI — Enterprise Recruitment & Talent Operations",
     template: "%s | HirePilot AI",
@@ -28,6 +33,14 @@ export const metadata: Metadata = {
     description:
       "Multi-tenant B2B recruitment workspace with structured candidate extraction, rubric matching, and human approvals.",
     type: "website",
+    siteName: "HirePilot AI",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "HirePilot AI — Enterprise Recruitment & Talent Operations",
+    description:
+      "Multi-tenant B2B recruitment workspace with structured candidate extraction, rubric matching, and human approvals.",
   },
   robots: {
     index: false,
@@ -42,7 +55,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="min-h-screen bg-[#F8FAFC] font-sans text-[#101828] antialiased">
+      <body className="min-h-screen bg-background font-sans text-foreground antialiased">
         <Providers>{children}</Providers>
       </body>
     </html>

@@ -25,7 +25,7 @@ export const APP_NAV_ITEMS: readonly NavItem[] = [
   {
     id: "overview",
     label: "Overview",
-    href: "/",
+    href: "/dashboard",
     icon: LayoutDashboard,
     subtitle: "Workspace metrics, pending approvals, and recent AI audit activity",
     keywords: ["dashboard", "kpi", "metrics", "home", "activity"],
@@ -105,11 +105,11 @@ export const APP_NAV_ITEMS: readonly NavItem[] = [
 ] as const;
 
 export function getNavItemForPath(pathname: string): NavItem {
-  if (pathname === "/") {
+  if (pathname === "/dashboard" || pathname === "/") {
     return APP_NAV_ITEMS[0];
   }
   const match = APP_NAV_ITEMS.find(
-    (item) => item.href !== "/" && pathname.startsWith(item.href)
+    (item) => pathname === item.href || pathname.startsWith(`${item.href}/`)
   );
   return match ?? APP_NAV_ITEMS[0];
 }

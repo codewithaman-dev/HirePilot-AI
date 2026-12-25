@@ -28,7 +28,7 @@ function LoginFormContent() {
   const authCallbackFailed =
     searchParams.get("error") === "auth_callback_failed";
   const authCallbackFlow = searchParams.get("flow");
-  const nextRedirect = resolveSafeRedirectPath(searchParams.get("next"), "/");
+  const nextRedirect = resolveSafeRedirectPath(searchParams.get("next"), "/dashboard");
 
   const form = useForm<LoginFormValues>({
     resolver: zodResolver(loginFormSchema),
@@ -69,7 +69,7 @@ function LoginFormContent() {
     try {
       await apiClient.getMe(token);
       toast.success("Signed in");
-      router.replace(nextRedirect === "/onboarding" ? "/" : nextRedirect);
+      router.replace(nextRedirect === "/onboarding" ? "/dashboard" : nextRedirect);
       router.refresh();
     } catch (err) {
       if (err instanceof ApiError && err.status === 403 && err.message.toLowerCase().includes("suspended")) {

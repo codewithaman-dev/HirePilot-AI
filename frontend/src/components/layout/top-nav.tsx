@@ -63,12 +63,14 @@ function formatTimestamp(iso: string): string {
 export interface TopNavProps {
   workspace: WorkspaceState;
   overview?: DashboardOverviewResponse;
+  pendingApprovalsCount?: number;
   onOpenMobileMenu: () => void;
 }
 
 export function TopNav({
   workspace,
   overview,
+  pendingApprovalsCount,
   onOpenMobileMenu,
 }: TopNavProps) {
   const pathname = usePathname();
@@ -101,7 +103,8 @@ export function TopNav({
     }
   }
 
-  const pendingCount = overview?.counts.pending_approvals ?? 0;
+  const pendingCount =
+    pendingApprovalsCount ?? overview?.counts.pending_approvals ?? 0;
   const recentAudit = overview?.recent_audit_logs.slice(0, 4) ?? [];
   const pendingApprovals = overview?.pending_approvals.slice(0, 3) ?? [];
 
@@ -111,13 +114,16 @@ export function TopNav({
     workspace.user?.email ||
     "Guest Session";
 
-  const roleLabel = workspace.profile?.role ?? (workspace.user ? "pending" : "visitor");
+  const roleLabel =
+    workspace.profile?.role ?? (workspace.user ? "pending" : "visitor");
   const organizationName =
     workspace.profile?.organization?.name ??
-    (workspace.needsOnboarding ? "Organization setup required" : "No organization");
+    (workspace.needsOnboarding
+      ? "Organization setup required"
+      : "No organization");
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-4 border-b border-[#E2E8F0] bg-white px-4 sm:px-6">
+    <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-border bg-card px-4 sm:gap-4 sm:px-6">
       <div className="flex min-w-0 items-center gap-3">
         <Button
           type="button"
@@ -127,23 +133,23 @@ export function TopNav({
           className="lg:hidden"
           aria-label="Open navigation menu"
         >
-          <Menu className="size-5" />
+          <Menu className="size-5" aria-hidden="true" />
         </Button>
         <div className="min-w-0">
-          <p className="truncate text-base font-semibold tracking-tight text-[#101828] sm:text-lg">
+          <p className="truncate text-base font-semibold tracking-tight text-foreground sm:text-lg">
             {currentNav.label}
           </p>
-          <p className="hidden truncate text-xs text-[#667085] sm:block">
+          <p className="hidden truncate text-xs text-muted-foreground sm:block">
             {currentNav.subtitle}
           </p>
         </div>
       </div>
 
-      <div className="flex items-center gap-2.5 sm:gap-3">
+      <div className="flex items-center gap-2 sm:gap-3">
         <div className="relative hidden md:block">
-          <form onSubmit={handleSearchSubmit} className="relative w-64 lg:w-72">
+          <form onSubmit={handleSearchSubmit} className="relative w-56 lg:w-72">
             <Search
-              className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-[#667085]"
+              className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
               aria-hidden="true"
             />
             <Input
@@ -163,12 +169,12 @@ export function TopNav({
               }}
               placeholder="Jump to module"
               aria-label="Jump to workspace module"
-              className="h-9 bg-[#F8FAFC] pl-9 text-sm"
+              className="h-9 bg-background pl-9 text-sm"
             />
           </form>
 
           {searchOpen && searchQuery.trim().length > 0 ? (
-            <div className="absolute right-0 left-0 top-11 z-40 rounded-lg border border-[#E2E8F0] bg-white p-1.5 shadow-[0_8px_24px_rgba(16,24,40,0.06)]">
+            <div className="absolute left-0 right-0 top-11 z-40 rounded-lg border border-border bg-popover p-1.5 shadow-[0_8px_24px_rgba(16,24,40,0.06)]">
               {filteredModules.length > 0 ? (
                 <ul role="listbox" aria-label="Matching modules">
                   {filteredModules.map((item) => {
@@ -183,12 +189,15 @@ export function TopNav({
                             setSearchQuery("");
                             router.push(item.href);
                           }}
-                          className="flex items-center gap-2.5 rounded-md px-2.5 py-2 text-sm text-[#101828] hover:bg-slate-100"
+                          className="flex items-center gap-2.5 rounded-md px-2.5 py-2 text-sm text-foreground hover:bg-muted"
                         >
-                          <Icon className="size-4 text-[#635BFF]" aria-hidden="true" />
+                          <Icon
+                            className="size-4 shrink-0 text-hp-accent"
+                            aria-hidden="true"
+                          />
                           <div className="min-w-0">
                             <p className="truncate font-medium">{item.label}</p>
-                            <p className="truncate text-xs text-[#667085]">
+                            <p className="truncate text-xs text-muted-foreground">
                               {item.subtitle}
                             </p>
                           </div>
@@ -198,7 +207,7 @@ export function TopNav({
                   })}
                 </ul>
               ) : (
-                <p className="px-3 py-2 text-xs text-[#667085]">
+                <p className="px-3 py-2 text-xs text-muted-foreground">
                   No workspace modules match &ldquo;{searchQuery}&rdquo;.
                 </p>
               )}
@@ -215,21 +224,21 @@ export function TopNav({
               aria-label="Workspace notifications"
               className="relative"
             >
-              <Bell className="size-4 text-[#1D2939]" strokeWidth={1.5} />
+              <Bell className="size-4 text-foreground" strokeWidth={1.5} />
               {pendingCount > 0 ? (
-                <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#101828] px-1 font-mono text-[10px] font-medium tabular-nums text-white">
+                <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 font-mono text-[11px] font-medium tabular-nums text-primary-foreground">
                   {pendingCount}
                 </span>
               ) : null}
             </Button>
           </PopoverTrigger>
-          <PopoverContent className="w-80 p-0 sm:w-96" align="end">
-            <div className="flex items-center justify-between border-b border-[#E2E8F0] px-4 py-3">
+          <PopoverContent className="w-[min(92vw,24rem)] p-0" align="end">
+            <div className="flex items-center justify-between border-b border-border px-4 py-3">
               <div>
-                <p className="text-sm font-semibold text-[#101828]">
+                <p className="text-sm font-semibold text-foreground">
                   Workspace Activity
                 </p>
-                <p className="text-xs text-[#667085]">
+                <p className="text-xs text-muted-foreground">
                   Pending approvals &amp; recent audit log
                 </p>
               </div>
@@ -240,12 +249,12 @@ export function TopNav({
 
             <div className="max-h-80 space-y-3 overflow-y-auto p-4">
               {!workspace.user ? (
-                <p className="text-xs leading-relaxed text-[#667085]">
+                <p className="text-xs leading-relaxed text-muted-foreground">
                   Sign in to view tenant-scoped approval requests and audit events.
                 </p>
               ) : workspace.needsOnboarding ? (
                 <div className="space-y-2">
-                  <p className="text-xs text-[#667085]">
+                  <p className="text-xs text-muted-foreground">
                     Complete workspace onboarding to activate your tenant audit stream.
                   </p>
                   <Button asChild size="sm" variant="accent" className="w-full">
@@ -253,30 +262,32 @@ export function TopNav({
                   </Button>
                 </div>
               ) : pendingApprovals.length === 0 && recentAudit.length === 0 ? (
-                <p className="text-xs text-[#667085]">
-                  No pending approvals or recent audit events recorded yet.
+                <p className="text-xs text-muted-foreground">
+                  {pendingCount > 0
+                    ? `${pendingCount} approval ${pendingCount === 1 ? "request awaits" : "requests await"} human review.`
+                    : "No pending approvals right now. View Overview or Approvals for full activity history."}
                 </p>
               ) : (
                 <>
                   {pendingApprovals.length > 0 ? (
                     <div className="space-y-2">
-                      <p className="text-xs font-medium text-[#667085]">
+                      <p className="text-xs font-medium text-muted-foreground">
                         Pending approvals
                       </p>
                       {pendingApprovals.map((approval) => (
                         <Link
                           key={approval.id}
                           href="/approvals"
-                          className="block rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-2.5 transition-colors hover:border-[#635BFF]/40"
+                          className="block rounded-lg border border-border bg-background p-2.5 transition-colors hover:border-hp-accent/40"
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="truncate text-xs font-medium text-[#101828]">
+                            <span className="truncate text-xs font-medium text-foreground">
                               {approval.action_type}
                             </span>
                             <Badge variant="accent">Pending</Badge>
                           </div>
                           {approval.rationale ? (
-                            <p className="mt-1 line-clamp-2 text-xs text-[#667085]">
+                            <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">
                               {approval.rationale}
                             </p>
                           ) : null}
@@ -287,23 +298,23 @@ export function TopNav({
 
                   {recentAudit.length > 0 ? (
                     <div className="space-y-2">
-                      <p className="text-xs font-medium text-[#667085]">
+                      <p className="text-xs font-medium text-muted-foreground">
                         Recent audit trail
                       </p>
                       {recentAudit.map((entry) => (
                         <div
                           key={entry.id}
-                          className="flex items-start justify-between gap-2 border-b border-[#E2E8F0] pb-2 last:border-0 last:pb-0"
+                          className="flex items-start justify-between gap-2 border-b border-border pb-2 last:border-0 last:pb-0"
                         >
                           <div className="min-w-0">
-                            <p className="truncate text-xs font-medium text-[#101828]">
+                            <p className="truncate text-xs font-medium text-foreground">
                               {entry.action}
                             </p>
-                            <p className="truncate text-xs text-[#667085]">
+                            <p className="truncate text-xs text-muted-foreground">
                               {entry.entity_type} · {entry.actor_type}
                             </p>
                           </div>
-                          <span className="shrink-0 font-mono text-xs tabular-nums text-[#667085]">
+                          <span className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
                             {formatTimestamp(entry.created_at)}
                           </span>
                         </div>
@@ -318,13 +329,13 @@ export function TopNav({
             <div className="flex items-center justify-between px-4 py-2.5">
               <Link
                 href="/approvals"
-                className="text-xs font-medium text-[#635BFF] hover:underline"
+                className="text-xs font-medium text-hp-accent-text hover:underline"
               >
                 Review approvals
               </Link>
               <Link
                 href="/settings"
-                className="text-xs font-medium text-[#667085] hover:text-[#101828]"
+                className="text-xs font-medium text-muted-foreground hover:text-foreground"
               >
                 Governance settings
               </Link>
@@ -337,24 +348,27 @@ export function TopNav({
             <Button
               type="button"
               variant="outline"
-              className="h-9 gap-2 px-2.5"
+              className="h-10 gap-2 px-2.5 md:h-9"
               aria-label="User account menu"
             >
               <Avatar className="size-6">
-                <AvatarFallback className="bg-[#101828] text-[10px]">
+                <AvatarFallback className="bg-primary text-[11px] text-primary-foreground">
                   {getInitials(displayName, workspace.user?.email)}
                 </AvatarFallback>
               </Avatar>
-              <span className="hidden max-w-32 truncate text-xs font-medium text-[#101828] sm:inline">
+              <span className="hidden max-w-32 truncate text-xs font-medium text-foreground sm:inline">
                 {displayName}
               </span>
-              <ChevronDown className="size-3.5 text-[#667085]" />
+              <ChevronDown
+                className="size-3.5 text-muted-foreground"
+                aria-hidden="true"
+              />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-64">
             <DropdownMenuLabel className="space-y-1.5 font-normal">
               <div className="flex items-center justify-between gap-2">
-                <p className="truncate text-sm font-semibold text-[#101828]">
+                <p className="truncate text-sm font-semibold text-foreground">
                   {displayName}
                 </p>
                 <Badge variant="teal" className="capitalize">
@@ -362,12 +376,15 @@ export function TopNav({
                 </Badge>
               </div>
               {workspace.user?.email ? (
-                <p className="truncate text-xs text-[#667085]">
+                <p className="truncate text-xs text-muted-foreground">
                   {workspace.user.email}
                 </p>
               ) : null}
-              <div className="flex items-center gap-1.5 pt-0.5 text-xs text-[#667085]">
-                <Building2 className="size-3.5 shrink-0 text-[#635BFF]" />
+              <div className="flex items-center gap-1.5 pt-0.5 text-xs text-muted-foreground">
+                <Building2
+                  className="size-3.5 shrink-0 text-hp-accent"
+                  aria-hidden="true"
+                />
                 <span className="truncate">{organizationName}</span>
               </div>
             </DropdownMenuLabel>
@@ -376,7 +393,10 @@ export function TopNav({
             {workspace.needsOnboarding ? (
               <DropdownMenuItem asChild>
                 <Link href="/onboarding">
-                  <ShieldAlert className="size-4 text-[#635BFF]" />
+                  <ShieldAlert
+                    className="size-4 text-hp-accent"
+                    aria-hidden="true"
+                  />
                   Complete onboarding
                 </Link>
               </DropdownMenuItem>
@@ -385,7 +405,10 @@ export function TopNav({
             {workspace.profile?.is_super_admin === true ? (
               <DropdownMenuItem asChild>
                 <Link href="/admin">
-                  <ShieldCheck className="size-4 text-[#14B8A6]" aria-hidden="true" />
+                  <ShieldCheck
+                    className="size-4 text-hp-teal"
+                    aria-hidden="true"
+                  />
                   Super Admin
                 </Link>
               </DropdownMenuItem>
@@ -393,7 +416,10 @@ export function TopNav({
 
             <DropdownMenuItem asChild>
               <Link href="/settings">
-                <Settings className="size-4 text-[#667085]" />
+                <Settings
+                  className="size-4 text-muted-foreground"
+                  aria-hidden="true"
+                />
                 Workspace settings
               </Link>
             </DropdownMenuItem>
@@ -409,13 +435,13 @@ export function TopNav({
                   });
                 }}
               >
-                <LogOut className="size-4" />
+                <LogOut className="size-4" aria-hidden="true" />
                 Sign out
               </DropdownMenuItem>
             ) : (
               <DropdownMenuItem asChild>
                 <Link href="/login">
-                  <LogIn className="size-4 text-[#635BFF]" />
+                  <LogIn className="size-4 text-hp-accent" aria-hidden="true" />
                   Sign in
                 </Link>
               </DropdownMenuItem>

@@ -28,6 +28,18 @@ import {
 } from "@/lib/schemas";
 import { createClient } from "@/lib/supabase/client";
 
+export const dashboardCountsResponseSchema = z.object({
+  organization_id: z.string(),
+  pending_approvals: z.number().int().default(0),
+  upcoming_interviews: z.number().int().default(0),
+  active_jobs: z.number().int().default(0),
+  candidates: z.number().int().default(0),
+});
+
+export type DashboardCountsResponse = z.infer<
+  typeof dashboardCountsResponseSchema
+>;
+
 export class ApiError extends Error {
   readonly status: number;
   readonly code: string;
@@ -280,6 +292,18 @@ export const apiClient = {
       schema: bootstrapOrganizationResponseSchema,
       requireAuth: true,
       accessToken,
+    });
+  },
+
+  getDashboardCounts(options?: {
+    accessToken?: string;
+    signal?: AbortSignal;
+  }): Promise<DashboardCountsResponse> {
+    return apiRequest("/api/v1/dashboard/counts", {
+      schema: dashboardCountsResponseSchema,
+      requireAuth: true,
+      accessToken: options?.accessToken,
+      signal: options?.signal,
     });
   },
 

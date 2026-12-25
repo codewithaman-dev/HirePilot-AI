@@ -20,7 +20,7 @@ describe("Navigation configuration", () => {
   it("exposes the exact 10 workspace navigation items", () => {
     expect(APP_NAV_ITEMS).toHaveLength(10);
     expect(APP_NAV_ITEMS.map((item) => [item.label, item.href])).toEqual([
-      ["Overview", "/"],
+      ["Overview", "/dashboard"],
       ["Candidates", "/candidates"],
       ["Resume Library", "/resumes"],
       ["Job Descriptions", "/jobs"],
@@ -34,7 +34,7 @@ describe("Navigation configuration", () => {
   });
 
   it("resolves active navigation item by pathname", () => {
-    expect(getNavItemForPath("/").id).toBe("overview");
+    expect(getNavItemForPath("/dashboard").id).toBe("overview");
     expect(getNavItemForPath("/approvals").id).toBe("approvals");
     expect(getNavItemForPath("/settings/profile").id).toBe("settings");
     expect(getNavItemForPath("/unknown").id).toBe("overview");

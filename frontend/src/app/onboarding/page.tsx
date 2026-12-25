@@ -62,7 +62,7 @@ export default function OnboardingPage() {
 
   useEffect(() => {
     if (workspace.profile && workspace.profile.onboarding_completed !== false) {
-      router.replace("/");
+      router.replace("/dashboard");
     }
   }, [workspace.profile, router]);
 
@@ -97,7 +97,7 @@ export default function OnboardingPage() {
           ? `Connected to existing organization "${result.organization.name}"`
           : `Organization "${result.organization.name}" created`
       );
-      router.replace("/");
+      router.replace("/dashboard");
     } catch (error) {
       if (error instanceof ApiError) {
         setServerError(error.message);
@@ -183,7 +183,7 @@ export default function OnboardingPage() {
             </div>
           </div>
           <Button asChild variant="accent" className="w-full">
-            <Link href="/">Open workspace overview</Link>
+            <Link href="/dashboard">Open workspace overview</Link>
           </Button>
         </div>
       ) : (

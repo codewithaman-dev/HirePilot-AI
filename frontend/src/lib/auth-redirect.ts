@@ -1,5 +1,5 @@
 export const PROTECTED_APP_ROUTES = [
-  "/",
+  "/dashboard",
   "/candidates",
   "/resumes",
   "/jobs",
@@ -11,6 +11,24 @@ export const PROTECTED_APP_ROUTES = [
   "/settings",
   "/admin",
   "/onboarding",
+] as const;
+
+export const PUBLIC_MARKETING_ROUTES = [
+  "/",
+  "/features",
+  "/solutions",
+  "/security",
+  "/about",
+  "/faq",
+  "/privacy",
+  "/terms",
+  "/pricing",
+  "/contact",
+  "/robots.txt",
+  "/sitemap.xml",
+  "/llms.txt",
+  "/opengraph-image",
+  "/manifest.webmanifest",
 ] as const;
 
 export const PUBLIC_AUTH_ROUTES = [
@@ -36,6 +54,12 @@ function matchesRoutePrefix(pathname: string, route: string): boolean {
 
 export function isProtectedAppRoute(pathname: string): boolean {
   return PROTECTED_APP_ROUTES.some((route) =>
+    matchesRoutePrefix(pathname, route)
+  );
+}
+
+export function isPublicMarketingRoute(pathname: string): boolean {
+  return PUBLIC_MARKETING_ROUTES.some((route) =>
     matchesRoutePrefix(pathname, route)
   );
 }
@@ -104,10 +128,14 @@ export function evaluateRouteAccess(options: {
     return { action: "allow" };
   }
 
+  if (isPublicMarketingRoute(pathname)) {
+    return { action: "allow" };
+  }
+
   if (!isAuthenticated && isProtectedAppRoute(pathname)) {
     const safeNext = resolveSafeRedirectPath(
       search ? `${pathname}${search}` : pathname,
-      "/"
+      "/dashboard"
     );
     return {
       action: "redirect",
@@ -119,7 +147,7 @@ export function evaluateRouteAccess(options: {
   if (isAuthenticated && isGuestOnlyAuthRoute(pathname)) {
     return {
       action: "redirect",
-      pathname: "/",
+      pathname: "/dashboard",
     };
   }
 
