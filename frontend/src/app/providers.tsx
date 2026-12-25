@@ -1,37 +1,38 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { MotionConfig } from "motion/react";
+import type { ReactNode } from "react";
+import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
 import { Toaster } from "sonner";
 
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { WorkspaceProvider } from "@/hooks/use-workspace";
+import { PUBLIC_MARKETING_ROUTES } from "@/lib/auth-redirect";
+
+// Lazy-load workspace providers so public marketing pages skip React Query, Motion, Tooltip, and Supabase client JS.
+const AppProviders = dynamic(() =>
+  import("@/app/app-providers").then((mod) => mod.AppProviders)
+);
+
+function isPublicMarketing(pathname: string | null): boolean {
+  if (!pathname) return false;
+  return PUBLIC_MARKETING_ROUTES.some((route) =>
+    route === "/"
+      ? pathname === "/"
+      : pathname === route || pathname.startsWith(`${route}/`)
+  );
+}
 
 export function Providers({ children }: { children: ReactNode }) {
-  const [queryClient] = useState(
-    () =>
-      new QueryClient({
-        defaultOptions: {
-          queries: {
-            staleTime: 30_000,
-            retry: 1,
-            refetchOnWindowFocus: false,
-          },
-        },
-      })
+  const pathname = usePathname();
+  const content = isPublicMarketing(pathname) ? (
+    children
+  ) : (
+    <AppProviders>{children}</AppProviders>
   );
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <WorkspaceProvider>
-        <MotionConfig reducedMotion="user">
-          <TooltipProvider>
-            {children}
-            <Toaster position="top-right" richColors closeButton />
-          </TooltipProvider>
-        </MotionConfig>
-      </WorkspaceProvider>
-    </QueryClientProvider>
+    <>
+      {content}
+      <Toaster position="top-right" richColors closeButton />
+    </>
   );
 }

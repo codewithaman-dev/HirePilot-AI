@@ -20,7 +20,7 @@ export function AuthCardShell({
   return (
     <div className="flex min-h-screen flex-col justify-center bg-background px-4 py-10 sm:px-6">
       <div className="mx-auto w-full max-w-md space-y-6">
-        <div className="flex items-center justify-between gap-3">
+        <header className="flex items-center justify-between gap-3">
           <Link
             href="/"
             className="inline-flex min-h-11 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
@@ -43,8 +43,9 @@ export function AuthCardShell({
           >
             Back to home
           </Link>
-        </div>
+        </header>
 
+        <main className="space-y-6">
         {!configured ? (
           <div
             role="alert"
@@ -88,6 +89,7 @@ export function AuthCardShell({
           </div>
           {children}
         </div>
+        </main>
       </div>
     </div>
   );

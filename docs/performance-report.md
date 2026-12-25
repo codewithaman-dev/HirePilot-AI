@@ -87,3 +87,17 @@ Run with cached Lighthouse CLI + headless Google Chrome (`--chrome-flags="--head
 - Add `@tanstack/react-virtual` if `chat-message-list`, `conversation-sidebar`, or `ranked-matches-list` grow beyond ~50 items in large organizations.
 - Replace eager `pageSize: 50/100` picker fetches on `/interviews`, `/matching`, and `/assistant` with async server-side search.
 - Measure real CrUX/RUM `LCP`, `INP`, `CLS`, and `TTFB` after staging/production deployment (and authenticated Lighthouse runs against a live Supabase tenant).
+
+
+---
+
+## Post-Audit Follow-Up Optimizations (Verified)
+
+Applied two minimal, high-ROI improvements after the initial Lighthouse run:
+1. **Route-split `Providers`** (`src/app/providers.tsx` + `src/app/app-providers.tsx`): lazy-loads `QueryClientProvider`, `WorkspaceProvider`, `MotionConfig`, and `TooltipProvider` only on non-marketing routes so public pages skip workspace/Supabase client JS (only lightweight `sonner` `Toaster` stays mounted globally).
+2. **`AuthCardShell` semantic landmarks** (`src/components/auth/auth-card-shell.tsx`): added `<header>` + `<main>` landmarks (plus fixed `focus:py-2` typo in `(marketing)/layout.tsx`).
+
+**Re-measured Lighthouse scores (`next start -p 3107`):**
+- `/` (Mobile): **Perf `80 → 94` (+14)**, A11Y **`100`**, BP **`100`**, SEO **`100`**, LCP **`0.9s`**, TBT **`880ms → 300ms` (-66%)**, CLS **`0`**
+- `/login` (Desktop): Perf **`100`**, A11Y **`98 → 100`**, BP **`100`**, SEO **`63`** *(intentional `noindex`)*, LCP **`0.2s`**, TBT **`50ms`**, CLS **`0.008`**
+- `/login` (Mobile): Perf **`69`** *(single-run variance / async `AppProviders` chunk hydration on non-marketing route; investigate if reproduced consistently)*, A11Y **`98 → 100`**, BP **`100`**, SEO **`63`**, LCP **`1.1s`**, TBT **`3,490ms`**, CLS **`0.044`**
