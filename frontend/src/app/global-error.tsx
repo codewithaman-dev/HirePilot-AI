@@ -24,21 +24,21 @@ export default function GlobalError({
 }) {
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="flex min-h-screen items-center justify-center bg-[#F8FAFC] px-4 font-sans text-[#101828] antialiased">
-        <div className="w-full max-w-md rounded-xl border border-red-200 bg-white p-6 shadow-sm">
+      <body className="flex min-h-screen items-center justify-center bg-background px-4 font-sans text-foreground antialiased">
+        <div className="w-full max-w-md rounded-xl border border-hp-error/30 bg-card p-6 shadow-sm">
           <div className="flex items-start gap-3">
-            <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-red-50 text-red-600">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-hp-error-soft text-hp-error-text">
               <AlertTriangle className="size-5" aria-hidden="true" />
             </div>
             <div className="space-y-1">
-              <h1 className="text-base font-semibold text-[#101828]">
+              <h1 className="text-base font-semibold text-foreground">
                 HirePilot AI encountered a critical error
               </h1>
-              <p className="text-sm text-[#667085]">
+              <p className="text-sm text-muted-foreground">
                 {error.message || "Unable to render the application shell."}
               </p>
               {error.digest ? (
-                <p className="font-mono text-xs text-[#667085]">
+                <p className="font-mono text-xs text-muted-foreground">
                   Digest: {error.digest}
                 </p>
               ) : null}
@@ -49,7 +49,7 @@ export default function GlobalError({
             <button
               type="button"
               onClick={reset}
-              className="inline-flex h-9 items-center justify-center gap-2 rounded-md bg-[#635BFF] px-4 text-sm font-medium text-white hover:bg-[#5249F5]"
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-hp-accent px-4 text-sm font-medium text-white transition-colors hover:bg-hp-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 md:h-9"
             >
               <RefreshCw className="size-4" aria-hidden="true" />
               Reload application

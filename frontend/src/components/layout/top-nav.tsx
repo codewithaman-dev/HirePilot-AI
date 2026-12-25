@@ -226,7 +226,7 @@ export function TopNav({
             >
               <Bell className="size-4 text-foreground" strokeWidth={1.5} />
               {pendingCount > 0 ? (
-                <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 font-mono text-[11px] font-medium tabular-nums text-primary-foreground">
+                <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 font-mono text-xs font-medium tabular-nums text-primary-foreground">
                   {pendingCount}
                 </span>
               ) : null}
@@ -352,7 +352,7 @@ export function TopNav({
               aria-label="User account menu"
             >
               <Avatar className="size-6">
-                <AvatarFallback className="bg-primary text-[11px] text-primary-foreground">
+                <AvatarFallback className="bg-primary text-xs text-primary-foreground">
                   {getInitials(displayName, workspace.user?.email)}
                 </AvatarFallback>
               </Avatar>
