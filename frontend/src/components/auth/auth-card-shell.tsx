@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { AlertCircle, ShieldCheck } from "lucide-react";
+import { AlertCircle, Layers } from "lucide-react";
 
 import { isSupabaseConfigured } from "@/lib/env";
 
@@ -25,8 +25,8 @@ export function AuthCardShell({
             href="/"
             className="inline-flex min-h-11 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
           >
-            <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <ShieldCheck className="size-5 text-hp-teal" aria-hidden="true" />
+            <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+              <Layers className="size-4" aria-hidden="true" />
             </div>
             <div>
               <span className="block text-sm font-semibold tracking-tight text-foreground">

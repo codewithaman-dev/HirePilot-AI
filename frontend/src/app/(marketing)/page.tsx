@@ -104,7 +104,7 @@ export default function HomePage() {
               </Button>
             </div>
 
-            <ul className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-muted-foreground sm:text-sm">
+            <ul className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-muted-foreground sm:text-sm lg:flex-nowrap lg:whitespace-nowrap">
               {HERO_CONTENT.highlights.map((item) => (
                 <li key={item} className="inline-flex items-center gap-1.5">
                   <CheckCircle2

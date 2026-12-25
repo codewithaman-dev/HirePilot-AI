@@ -69,12 +69,11 @@ export default function ContactPage() {
           >
             <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
             <div className="space-y-1">
-              <Badge variant="info">Migration prerequisite</Badge>
+              <Badge variant="info">Direct team review</Badge>
               <p className="leading-relaxed">
-                Persistent storage requires Supabase migration{" "}
-                <code className="font-mono">011_contact_submissions.sql</code>.
-                If storage is unavailable, the form returns an explicit 503
-                notice rather than simulating success.
+                Every inquiry is validated before submission and routed for
+                review. If our intake service is temporarily unavailable, the
+                form will display a clear error instead of dropping your note.
               </p>
             </div>
           </div>

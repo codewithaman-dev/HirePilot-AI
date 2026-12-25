@@ -103,7 +103,7 @@ export function ContactForm() {
 
       const fallback =
         response.status === 503
-          ? "Contact storage is not ready yet. Configure Supabase and apply migration 011_contact_submissions.sql before submitting."
+          ? "Our inquiry service is temporarily unavailable. Please try again shortly."
           : `Submission failed (${response.status}). Please review your entries and try again.`;
       const message = detail || fallback;
       setServerError(message);
@@ -127,8 +127,8 @@ export function ContactForm() {
           Send an inquiry
         </h2>
         <p className="text-xs text-muted-foreground">
-          Submissions are validated and stored securely via the backend
-          service-role API (`POST /api/v1/contact`).
+          Share your hiring team&apos;s goals or security questions and we will
+          follow up directly.
         </p>
       </div>
 

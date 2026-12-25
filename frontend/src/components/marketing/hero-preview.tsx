@@ -61,7 +61,7 @@ export function HeroPreview() {
               })}
             </ul>
           </div>
-          <p className="text-xs text-slate-400">Role: Recruiter</p>
+          <p className="pb-1.5 text-xs text-slate-400">Role: Recruiter</p>
         </div>
 
         <div className="space-y-4 bg-background p-4 sm:p-5">
