@@ -1,0 +1,22 @@
+# Dependencies & virtual environments
+**/node_modules
+**/.venv
+**/venv
+
+# Build & cache artifacts
+**/.next
+**/__pycache__
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+coverage
+htmlcov
+.coverage
+
+# VCS & secrets
+.git
+.env
+.env.*
+!.env.example
+logs
+*.log

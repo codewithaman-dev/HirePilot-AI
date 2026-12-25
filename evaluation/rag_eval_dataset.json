@@ -1,0 +1,91 @@
+{
+  "version": "1.0",
+  "description": "Synthetic HirePilot AI Phase 5 RAG retrieval evaluation corpus (zero real PII).",
+  "resumes": [
+    {
+      "id": "react_node_dev",
+      "candidate_name": "Priya Nair",
+      "candidate_title": "Senior Full-Stack Engineer",
+      "file_name": "priya_nair_resume.pdf",
+      "text": "SUMMARY\nSenior Full-Stack Engineer with 7 years building responsive SaaS applications with React, TypeScript, Next.js, and Node.js.\n\nEXPERIENCE\nOrbit Cloud - Senior Software Engineer (2021 - Present)\n- Architected multi-tenant dashboard interfaces using React 18, Next.js App Router, Tailwind CSS, and TanStack Query.\n- Built REST and GraphQL APIs with Node.js, Express, and Prisma backed by PostgreSQL.\n- Improved Core Web Vitals LCP from 3.4s to 1.2s and implemented Jest and Playwright regression tests.\n\nPROJECTS\nTeamBoard\n- Real-time kanban workspace using React, WebSockets, Node.js, and Redis pub/sub.\n\nSKILLS\nReact, TypeScript, Next.js, Node.js, Express, GraphQL, Tailwind CSS, PostgreSQL, Redis, Jest, Playwright"
+    },
+    {
+      "id": "python_fastapi_dev",
+      "candidate_name": "Daniel Brooks",
+      "candidate_title": "Backend Python Engineer",
+      "file_name": "daniel_brooks_resume.pdf",
+      "text": "SUMMARY\nBackend engineer specializing in high-throughput Python APIs, FastAPI microservices, PostgreSQL schema design, and Docker containerization.\n\nEXPERIENCE\nFinGrid Systems - Senior Backend Engineer (2020 - Present)\n- Designed asynchronous FastAPI services processing 40k requests per minute with Pydantic v2 validation.\n- Tuned PostgreSQL indexing, connection pooling, and SQL migrations reducing p95 latency by 52%.\n- Packaged all backend workloads in multi-stage Docker images and automated CI/CD pipelines with GitHub Actions.\n\nPROJECTS\nQueryGuard\n- Open-source FastAPI middleware for rate limiting, structured logging, and PostgreSQL query profiling.\n\nSKILLS\nPython, FastAPI, Pydantic, PostgreSQL, SQLAlchemy, Docker, Redis, Pytest, GitHub Actions"
+    },
+    {
+      "id": "data_kafka_eng",
+      "candidate_name": "Elena Alvarez",
+      "candidate_title": "Staff Data Engineer",
+      "file_name": "elena_alvarez_resume.pdf",
+      "text": "SUMMARY\nStaff Data Engineer focused on real-time streaming pipelines with Apache Kafka, Apache Airflow orchestration, and analytical warehouses.\n\nEXPERIENCE\nPulseMetrics - Staff Data Engineer (2019 - Present)\n- Built fault-tolerant event ingestion pipelines using Apache Kafka, Kafka Connect, and Debezium CDC.\n- Orchestrated daily ETL/ELT DAGs with Apache Airflow, dbt, and Snowflake across 120TB of telemetry data.\n- Implemented data quality checks with Great Expectations and Python batch jobs.\n\nPROJECTS\nStreamLineage\n- Automated metadata lineage collector linking Kafka topics to Airflow DAGs and downstream BI tables.\n\nSKILLS\nPython, Apache Kafka, Apache Airflow, dbt, Snowflake, Spark, SQL, Great Expectations, Debezium"
+    },
+    {
+      "id": "devops_k8s_sre",
+      "candidate_name": "Marcus Chen",
+      "candidate_title": "Platform & DevOps Engineer",
+      "file_name": "marcus_chen_resume.pdf",
+      "text": "SUMMARY\nPlatform Engineer and SRE experienced in Kubernetes cluster administration, Terraform infrastructure as code, and cloud observability.\n\nEXPERIENCE\nNorthStar Compute - Senior DevOps Engineer (2020 - Present)\n- Provisioned multi-region AWS VPC, EKS Kubernetes clusters, and RDS databases with reusable Terraform modules.\n- Migrated legacy VMs to Helm-managed Kubernetes deployments with blue-green rollouts and HPA autoscaling.\n- Configured Prometheus, Grafana, and OpenTelemetry alerting reducing MTTR by 40%.\n\nPROJECTS\nInfraDrift\n- Continuous Terraform drift detector running inside Kubernetes CronJobs with Slack alerts.\n\nSKILLS\nKubernetes, Terraform, AWS, EKS, Helm, Docker, Prometheus, Grafana, OpenTelemetry, Linux, Bash"
+    },
+    {
+      "id": "executive_chef",
+      "candidate_name": "Lucia Rossi",
+      "candidate_title": "Executive Pastry Chef",
+      "file_name": "lucia_rossi_resume.pdf",
+      "text": "SUMMARY\nAward-winning Executive Pastry Chef with 10 years leading fine-dining dessert kitchens, seasonal menu development, and bakery operations.\n\nEXPERIENCE\nBistro Solare - Executive Pastry Chef (2018 - Present)\n- Designed seasonal tasting menus including laminated pastries, artisanal sourdough, and chocolate confections.\n- Managed food cost budgets, vendor sourcing, HACCP kitchen safety audits, and a team of 8 pastry cooks.\n- Hosted weekend baking workshops and collaborated with sommeliers on dessert pairings.\n\nSKILLS\nPastry Arts, Sourdough Fermentation, Menu Design, Food Safety HACCP, Inventory Management, Chocolate Tempering, Team Leadership"
+    }
+  ],
+  "queries": [
+    {
+      "id": "q_react_node",
+      "query": "Find candidates experienced with React, Next.js, TypeScript, and Node.js frontend and API development",
+      "expected_resume_ids": ["react_node_dev"],
+      "expect_no_result": false
+    },
+    {
+      "id": "q_python_fastapi_pg",
+      "query": "Who has backend Python FastAPI microservices and PostgreSQL performance tuning experience?",
+      "expected_resume_ids": ["python_fastapi_dev"],
+      "expect_no_result": false
+    },
+    {
+      "id": "q_docker",
+      "query": "Candidates who packaged services with Docker containers and automated CI/CD or deployments",
+      "expected_resume_ids": ["python_fastapi_dev", "devops_k8s_sre"],
+      "expect_no_result": false
+    },
+    {
+      "id": "q_kafka_airflow",
+      "query": "Data engineer experienced with Apache Kafka event streaming and Apache Airflow ETL pipelines",
+      "expected_resume_ids": ["data_kafka_eng"],
+      "expect_no_result": false
+    },
+    {
+      "id": "q_k8s_terraform",
+      "query": "DevOps or SRE with Kubernetes clusters, Helm, and Terraform infrastructure as code on AWS",
+      "expected_resume_ids": ["devops_k8s_sre"],
+      "expect_no_result": false
+    },
+    {
+      "id": "q_hospitality_negative_control",
+      "query": "Executive pastry chef with sourdough fermentation and HACCP food safety experience",
+      "expected_resume_ids": ["executive_chef"],
+      "expect_no_result": false
+    },
+    {
+      "id": "q_no_result_cobol",
+      "query": "Senior mainframe engineer skilled in COBOL, JCL, CICS, and IBM z/OS DB2 migrations",
+      "expected_resume_ids": [],
+      "expect_no_result": true
+    },
+    {
+      "id": "q_no_result_ios_swift",
+      "query": "Principal iOS mobile developer specializing in Swift, UIKit, CoreData, and Metal shaders",
+      "expected_resume_ids": [],
+      "expect_no_result": true
+    }
+  ]
+}
