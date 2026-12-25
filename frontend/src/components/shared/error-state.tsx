@@ -26,17 +26,17 @@ export function ErrorState({
   className,
 }: ErrorStateProps) {
   return (
-    <Card className={cn("border-red-200 bg-white", className)} role="alert">
+    <Card className={cn("border-hp-error/25 bg-card", className)} role="alert">
       <CardContent className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3.5">
-          <div className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-lg bg-red-50 text-red-600">
+          <div className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-lg bg-hp-error-soft text-hp-error-text">
             <AlertTriangle className="size-4" aria-hidden="true" />
           </div>
           <div className="space-y-1">
-            <h3 className="text-sm font-semibold text-[#101828]">{title}</h3>
-            <p className="text-sm text-[#667085]">{message}</p>
+            <h3 className="text-sm font-semibold text-foreground">{title}</h3>
+            <p className="text-sm text-muted-foreground">{message}</p>
             {code || requestId ? (
-              <p className="font-mono text-xs text-[#667085]">
+              <p className="font-mono text-xs text-muted-foreground">
                 {code ? `Code: ${code}` : ""}
                 {code && requestId ? " · " : ""}
                 {requestId ? `Request ID: ${requestId}` : ""}

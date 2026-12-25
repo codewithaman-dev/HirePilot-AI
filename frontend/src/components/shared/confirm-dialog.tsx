@@ -59,8 +59,8 @@ export function ConfirmDialog({
             disabled={isConfirming}
             className={
               destructive
-                ? "bg-destructive text-white hover:bg-destructive/90"
-                : "bg-[#635BFF] text-white hover:bg-[#5249F5]"
+                ? "bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                : "bg-hp-accent text-white hover:bg-hp-accent-hover"
             }
           >
             {isConfirming ? "Working..." : confirmLabel}

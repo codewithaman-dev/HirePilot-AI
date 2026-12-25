@@ -36,10 +36,10 @@ export function DatabaseStatusCard() {
 
   return (
     <Card>
-      <CardHeader className="border-b border-[#E2E8F0]">
+      <CardHeader className="border-b border-border">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
-            <div className="flex size-8 items-center justify-center rounded-lg bg-[#F8FAFC] text-[#635BFF]">
+            <div className="flex size-8 items-center justify-center rounded-lg bg-background text-hp-accent">
               <Database className="size-4" aria-hidden="true" />
             </div>
             <div>
@@ -76,27 +76,27 @@ export function DatabaseStatusCard() {
 
       <CardContent className="space-y-3">
         {dbHealthQuery.isLoading ? (
-          <p className="text-sm text-[#667085]">
+          <p className="text-sm text-muted-foreground">
             Probing backend database connectivity...
           </p>
         ) : dbHealthQuery.isError ? (
-          <div className="flex flex-col gap-2 rounded-lg border border-red-200 bg-red-50/70 p-3.5 text-xs">
+          <div className="flex flex-col gap-2 rounded-lg border border-hp-error/25 bg-hp-error-soft p-3.5 text-xs">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-semibold text-[#101828]">
+              <span className="font-semibold text-foreground">
                 Backend Health Endpoint Unreachable
               </span>
               <Badge variant="destructive">Unreachable</Badge>
             </div>
-            <p className="text-[#667085]">{dbHealthQuery.error.message}</p>
+            <p className="text-muted-foreground">{dbHealthQuery.error.message}</p>
           </div>
         ) : dbHealthQuery.data ? (
           <div className="space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-background p-3.5">
               <div className="space-y-0.5">
-                <p className="text-sm font-semibold text-[#101828]">
+                <p className="text-sm font-semibold text-foreground">
                   PostgreSQL / PostgREST Status
                 </p>
-                <p className="text-xs text-[#667085]">
+                <p className="text-xs text-muted-foreground">
                   {dbHealthQuery.data.detail}
                 </p>
               </div>
@@ -105,16 +105,16 @@ export function DatabaseStatusCard() {
               </Badge>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#667085]">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
               <span>
                 Configured:{" "}
-                <strong className="font-medium text-[#101828]">
+                <strong className="font-medium text-foreground">
                   {dbHealthQuery.data.configured ? "Yes" : "No"}
                 </strong>
               </span>
               <span>
                 Latency:{" "}
-                <strong className="font-mono font-medium text-[#101828]">
+                <strong className="font-mono font-medium text-foreground">
                   {dbHealthQuery.data.latency_ms !== null &&
                   dbHealthQuery.data.latency_ms !== undefined
                     ? `${dbHealthQuery.data.latency_ms} ms`

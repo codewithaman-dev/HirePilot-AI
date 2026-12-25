@@ -13,6 +13,7 @@ export interface EmptyStateProps {
   title: string;
   description: string;
   badge?: string;
+  headingAs?: "h1" | "h2";
   highlights?: { title: string; detail: string }[];
   action?: ReactNode;
   className?: string;
@@ -23,30 +24,33 @@ export function EmptyState({
   title,
   description,
   badge,
+  headingAs = "h2",
   highlights,
   action,
   className,
 }: EmptyStateProps) {
+  const Heading = headingAs;
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.18, ease: "easeOut" }}
     >
-      <Card className={cn("border-[#E2E8F0] bg-white", className)}>
+      <Card className={cn("border-border bg-card", className)}>
         <CardContent className="flex flex-col items-start gap-5 py-8 sm:px-8">
           <div className="flex items-center gap-3">
-            <div className="flex size-11 items-center justify-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-[#635BFF]">
+            <div className="flex size-11 items-center justify-center rounded-lg border border-border bg-background text-hp-accent">
               <Icon className="size-5" aria-hidden="true" />
             </div>
             {badge ? <Badge variant="accent">{badge}</Badge> : null}
           </div>
 
           <div className="max-w-2xl space-y-1.5">
-            <h2 className="text-base font-semibold tracking-tight text-[#101828]">
+            <Heading className="text-base font-semibold tracking-tight text-foreground">
               {title}
-            </h2>
-            <p className="text-sm leading-relaxed text-[#667085]">
+            </Heading>
+            <p className="text-sm leading-relaxed text-muted-foreground">
               {description}
             </p>
           </div>
@@ -56,12 +60,12 @@ export function EmptyState({
               {highlights.map((item) => (
                 <div
                   key={item.title}
-                  className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3.5"
+                  className="rounded-lg border border-border bg-background p-3.5"
                 >
-                  <p className="text-xs font-semibold text-[#101828]">
+                  <p className="text-xs font-semibold text-foreground">
                     {item.title}
                   </p>
-                  <p className="mt-1 text-xs leading-relaxed text-[#667085]">
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                     {item.detail}
                   </p>
                 </div>
