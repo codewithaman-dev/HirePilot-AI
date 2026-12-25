@@ -95,15 +95,15 @@ export function SemanticSearchPanel({
   };
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-[#F8FAFC]">
+    <div className="flex h-full min-h-0 flex-col bg-background">
       <form
         onSubmit={(event) => void handleSubmit(event)}
-        className="space-y-3 border-b border-[#E2E8F0] bg-white px-4 py-4 sm:px-6"
+        className="space-y-3 border-b border-border bg-card px-4 py-4 sm:px-6"
       >
         <div className="flex flex-col gap-2 sm:flex-row">
           <div className="relative flex-1">
             <Search
-              className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-[#667085]"
+              className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
               aria-hidden="true"
             />
             <Input
@@ -117,7 +117,7 @@ export function SemanticSearchPanel({
           <Button
             type="submit"
             disabled={!query.trim() || isSearching}
-            className="bg-[#635BFF] text-white hover:bg-[#5248E5] shrink-0"
+            className="bg-hp-accent text-white hover:bg-hp-accent-hover shrink-0"
           >
             {isSearching ? (
               <Loader2 className="size-4 animate-spin" aria-hidden="true" />
@@ -136,7 +136,7 @@ export function SemanticSearchPanel({
             }
           >
             <SelectTrigger size="sm" aria-label="Filter results by candidate" className="text-xs">
-              <User className="size-3.5 text-[#667085]" aria-hidden="true" />
+              <User className="size-3.5 text-muted-foreground" aria-hidden="true" />
               <SelectValue placeholder="All candidates" />
             </SelectTrigger>
             <SelectContent>
@@ -154,7 +154,7 @@ export function SemanticSearchPanel({
             onValueChange={(next) => setJobId(next === ALL_VALUE ? "" : next)}
           >
             <SelectTrigger size="sm" aria-label="Filter results by job" className="text-xs">
-              <Briefcase className="size-3.5 text-[#667085]" aria-hidden="true" />
+              <Briefcase className="size-3.5 text-muted-foreground" aria-hidden="true" />
               <SelectValue placeholder="Any job context" />
             </SelectTrigger>
             <SelectContent>
@@ -175,7 +175,7 @@ export function SemanticSearchPanel({
             className="h-8 text-xs"
           />
 
-          <label className="flex items-center justify-between gap-2 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-[11px] text-[#667085]">
+          <label className="flex items-center justify-between gap-2 rounded-md border border-border bg-background px-2.5 py-1 text-xs text-muted-foreground">
             <span>Top K</span>
             <input
               type="range"
@@ -185,14 +185,14 @@ export function SemanticSearchPanel({
               value={topK}
               onChange={(event) => setTopK(Number(event.target.value))}
               aria-label="Maximum results"
-              className="w-16 accent-[#635BFF]"
+              className="w-16 accent-hp-accent"
             />
-            <span className="w-4 text-right font-mono font-semibold text-[#101828] tabular-nums">
+            <span className="w-4 text-right font-mono font-semibold text-foreground tabular-nums">
               {topK}
             </span>
           </label>
 
-          <label className="flex items-center justify-between gap-2 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-[11px] text-[#667085]">
+          <label className="flex items-center justify-between gap-2 rounded-md border border-border bg-background px-2.5 py-1 text-xs text-muted-foreground">
             <span>Min sim</span>
             <input
               type="range"
@@ -202,9 +202,9 @@ export function SemanticSearchPanel({
               value={minSimilarity}
               onChange={(event) => setMinSimilarity(Number(event.target.value))}
               aria-label="Minimum similarity threshold"
-              className="w-16 accent-[#14B8A6]"
+              className="w-16 accent-hp-teal"
             />
-            <span className="w-8 text-right font-mono font-semibold text-[#101828] tabular-nums">
+            <span className="w-8 text-right font-mono font-semibold text-foreground tabular-nums">
               {Math.round(minSimilarity * 100)}%
             </span>
           </label>
@@ -223,16 +223,16 @@ export function SemanticSearchPanel({
           ) : null}
 
           {!response && !isSearching && !errorMessage ? (
-            <Card className="border-dashed border-[#E2E8F0] bg-white">
+            <Card className="border-dashed border-border bg-card">
               <CardContent className="py-10 text-center">
                 <Search
-                  className="mx-auto mb-2 size-5 text-[#98A2B3]"
+                  className="mx-auto mb-2 size-5 text-muted-foreground"
                   aria-hidden="true"
                 />
-                <h2 className="text-sm font-semibold text-[#101828]">
+                <h2 className="text-sm font-semibold text-foreground">
                   Direct vector search across indexed resumes
                 </h2>
-                <p className="mt-1 text-xs text-[#667085]">
+                <p className="mt-1 text-xs text-muted-foreground">
                   Enter a technical query, filter by candidate or skills, and inspect ranked chunk similarity scores.
                 </p>
               </CardContent>
@@ -241,9 +241,9 @@ export function SemanticSearchPanel({
 
           {response ? (
             <>
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#667085]">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
                 <span>
-                  <span className="font-semibold text-[#101828] tabular-nums">
+                  <span className="font-semibold text-foreground tabular-nums">
                     {response.total}
                   </span>{" "}
                   matching {response.total === 1 ? "chunk" : "chunks"}
@@ -257,16 +257,16 @@ export function SemanticSearchPanel({
                     </>
                   ) : null}
                 </span>
-                <Badge variant="outline" className="font-mono text-[10px]">
+                <Badge variant="outline" className="font-mono text-xs">
                   {response.embedding_model} ({response.embedding_dimensions}d)
                 </Badge>
               </div>
 
               {response.results.length === 0 ? (
-                <Card className="border-[#E2E8F0] bg-white">
-                  <CardContent className="py-8 text-center text-sm text-[#667085]">
+                <Card className="border-border bg-card">
+                  <CardContent className="py-8 text-center text-sm text-muted-foreground">
                     No resume chunks met the{" "}
-                    <span className="font-medium tabular-nums text-[#101828]">
+                    <span className="font-medium tabular-nums text-foreground">
                       {Math.round(minSimilarity * 100)}%
                     </span>{" "}
                     similarity threshold. Try lowering min similarity or broadening your query.
@@ -285,16 +285,16 @@ export function SemanticSearchPanel({
                       <Card
                         key={`${item.chunk_id ?? item.resume_id ?? idx}-${idx}`}
                         onClick={() => onInspectResult?.(item, idx + 1)}
-                        className="cursor-pointer border-[#E2E8F0] bg-white transition-colors hover:border-[#635BFF]/40"
+                        className="cursor-pointer border-border bg-card transition-colors hover:border-hp-accent/40"
                       >
                         <CardContent className="space-y-3 p-4">
                           <div className="flex flex-wrap items-start justify-between gap-2">
                             <div className="min-w-0">
-                              <h3 className="truncate text-sm font-semibold text-[#101828]">
+                              <h3 className="truncate text-sm font-semibold text-foreground">
                                 {item.candidate_name?.trim() || "Unknown candidate"}
                               </h3>
                               {item.candidate_title ? (
-                                <p className="truncate text-xs text-[#667085]">
+                                <p className="truncate text-xs text-muted-foreground">
                                   {item.candidate_title}
                                 </p>
                               ) : null}
@@ -308,7 +308,7 @@ export function SemanticSearchPanel({
                                 <Link
                                   href={`/candidates/${encodeURIComponent(item.candidate_id)}`}
                                   onClick={(event) => event.stopPropagation()}
-                                  className="inline-flex items-center gap-1 rounded-md border border-[#E2E8F0] px-2 py-1 text-xs font-medium text-[#101828] hover:border-[#635BFF]/40 hover:text-[#635BFF]"
+                                  className="inline-flex items-center gap-1 rounded-md border border-border px-2 py-1 text-xs font-medium text-foreground hover:border-hp-accent/40 hover:text-hp-accent-text"
                                 >
                                   Profile
                                   <ExternalLink className="size-3" aria-hidden="true" />
@@ -317,18 +317,18 @@ export function SemanticSearchPanel({
                             </div>
                           </div>
 
-                          <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#F1F5F9]">
+                          <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
                             <div
-                              className="h-full rounded-full bg-[#14B8A6] transition-[width] duration-200"
+                              className="h-full rounded-full bg-hp-teal transition-[width] duration-200"
                               style={{ width: `${pct}%` }}
                             />
                           </div>
 
-                          <p className="whitespace-pre-wrap break-words rounded-md bg-[#F8FAFC] p-3 text-xs leading-relaxed text-[#1D2939]">
+                          <p className="whitespace-pre-wrap break-words rounded-md bg-background p-3 text-xs leading-relaxed text-foreground">
                             {item.chunk_text}
                           </p>
 
-                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] text-[#667085]">
+                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted-foreground">
                             {item.resume_file_name ? (
                               <span className="flex items-center gap-1">
                                 <FileText className="size-3" aria-hidden="true" />
@@ -341,7 +341,7 @@ export function SemanticSearchPanel({
                                 chunk {item.chunk_index}
                               </span>
                             ) : null}
-                            <Badge variant="outline" className="font-mono text-[10px]">
+                            <Badge variant="outline" className="font-mono text-xs">
                               {item.embedding_model ?? response.embedding_model}
                             </Badge>
                           </div>

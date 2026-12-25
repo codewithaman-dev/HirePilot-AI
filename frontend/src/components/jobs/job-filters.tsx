@@ -80,7 +80,7 @@ export function JobFilters({
   hasActiveFilters,
 }: JobFiltersProps) {
   return (
-    <div className="space-y-3 rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
+    <div className="space-y-3 rounded-xl border border-border bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Tabs value={status} onValueChange={onStatusChange} className="w-full sm:w-auto">
           <TabsList className="flex w-full flex-wrap justify-start sm:w-auto">
@@ -107,7 +107,7 @@ export function JobFilters({
       <div className="grid gap-3 md:grid-cols-12">
         <div className="relative md:col-span-5">
           <Search
-            className="pointer-events-none absolute top-2.5 left-3 size-4 text-[#667085]"
+            className="pointer-events-none absolute top-2.5 left-3 size-4 text-muted-foreground"
             aria-hidden="true"
           />
           <Input

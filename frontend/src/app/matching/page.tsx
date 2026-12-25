@@ -514,7 +514,7 @@ function MatchingWorkspaceContent() {
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2.5">
-                <h1 className="text-2xl font-semibold tracking-tight text-[#101828]">
+                <h1 className="text-2xl font-semibold tracking-tight text-foreground">
                   Candidate matching
                 </h1>
                 <Badge variant="accent" className="tabular-nums">
@@ -524,7 +524,7 @@ function MatchingWorkspaceContent() {
                   <JobStatusBadge status={jobForDisplay.status} />
                 ) : null}
               </div>
-              <p className="text-sm text-[#667085]">
+              <p className="text-sm text-muted-foreground">
                 Deterministic, evidence-backed rubric scoring across required
                 skills, experience, projects, education, and semantic fit.
               </p>
@@ -598,12 +598,12 @@ function MatchingWorkspaceContent() {
             </div>
           </div>
 
-          <Card className="border-[#E2E8F0] bg-white">
+          <Card className="border-border bg-card">
             <CardContent className="flex flex-col gap-4 p-4 lg:flex-row lg:items-center lg:justify-between">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
                 <label
                   htmlFor="matching-job-selector"
-                  className="text-xs font-semibold text-[#101828]"
+                  className="text-xs font-semibold text-foreground"
                 >
                   Target job requisition
                 </label>
@@ -649,10 +649,10 @@ function MatchingWorkspaceContent() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#667085]">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
                 <span className="inline-flex items-center gap-1.5 tabular-nums">
-                  <Users className="size-3.5 text-[#635BFF]" aria-hidden="true" />
-                  <strong className="text-[#101828]">
+                  <Users className="size-3.5 text-hp-accent-text" aria-hidden="true" />
+                  <strong className="text-foreground">
                     {totalPersistedMatches}
                   </strong>{" "}
                   persisted match{totalPersistedMatches === 1 ? "" : "es"}
@@ -660,11 +660,11 @@ function MatchingWorkspaceContent() {
                 <span className="inline-flex items-center gap-1.5 tabular-nums">
                   <Clock className="size-3.5" aria-hidden="true" />
                   Matched at:{" "}
-                  <strong className="text-[#101828]">
+                  <strong className="text-foreground">
                     {formatMatchedAt(latestMatchedAt)}
                   </strong>
                 </span>
-                <span className="inline-flex items-center gap-1.5 font-mono text-[11px]">
+                <span className="inline-flex items-center gap-1.5 font-mono text-xs">
                   <Scale className="size-3.5" aria-hidden="true" />
                   {scoringVersion} · {modelVersion}
                 </span>
@@ -686,10 +686,10 @@ function MatchingWorkspaceContent() {
           ) : null}
 
           {isRunningMatch ? (
-            <Card className="border-[#635BFF]/30 bg-[#635BFF]/5">
-              <CardContent className="flex items-center gap-3 p-4 text-sm text-[#101828]">
+            <Card className="border-hp-accent/30 bg-hp-accent-soft">
+              <CardContent className="flex items-center gap-3 p-4 text-sm text-foreground">
                 <Loader2
-                  className="size-4 shrink-0 animate-spin text-[#635BFF]"
+                  className="size-4 shrink-0 animate-spin text-hp-accent-text"
                   aria-hidden="true"
                 />
                 <span>

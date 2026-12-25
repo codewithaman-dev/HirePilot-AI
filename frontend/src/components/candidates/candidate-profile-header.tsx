@@ -96,7 +96,7 @@ export function CandidateProfileHeader({
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-3">
-        <Button asChild variant="ghost" size="sm" className="-ml-2 text-[#667085]">
+        <Button asChild variant="ghost" size="sm" className="-ml-2 text-muted-foreground">
           <Link href="/candidates">
             <ArrowLeft className="size-4" aria-hidden="true" />
             Back to Candidates
@@ -104,18 +104,18 @@ export function CandidateProfileHeader({
         </Button>
       </div>
 
-      <Card className="border-[#E2E8F0] bg-white">
+      <Card className="border-border bg-white">
         <CardContent className="flex flex-col gap-5 pt-1 lg:flex-row lg:items-start lg:justify-between">
           <div className="flex items-start gap-4">
-            <Avatar className="size-14 shrink-0 border border-[#E2E8F0]">
-              <AvatarFallback className="bg-[#635BFF]/10 text-base font-semibold text-[#635BFF]">
+            <Avatar className="size-14 shrink-0 border border-border">
+              <AvatarFallback className="bg-hp-accent-soft text-base font-semibold text-hp-accent-text">
                 {getCandidateInitials(candidate.full_name)}
               </AvatarFallback>
             </Avatar>
 
             <div className="min-w-0 space-y-2">
               <div className="flex flex-wrap items-center gap-2.5">
-                <h1 className="text-xl font-semibold tracking-tight text-[#101828]">
+                <h1 className="text-xl font-semibold tracking-tight text-foreground">
                   {candidate.full_name}
                 </h1>
                 <PipelineStageBadge stage={candidate.pipeline_stage} />
@@ -127,29 +127,29 @@ export function CandidateProfileHeader({
                 ) : null}
               </div>
 
-              <p className="text-sm font-medium text-[#1D2939]">
+              <p className="text-sm font-medium text-foreground">
                 {candidate.current_title || "Role / Title not specified"}
               </p>
 
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#667085]">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-muted-foreground">
                 {candidate.location ? (
                   <span className="inline-flex items-center gap-1.5">
-                    <MapPin className="size-3.5 text-[#667085]" aria-hidden="true" />
+                    <MapPin className="size-3.5 text-muted-foreground" aria-hidden="true" />
                     {candidate.location}
                   </span>
                 ) : null}
                 {candidate.email ? (
                   <a
                     href={`mailto:${candidate.email}`}
-                    className="inline-flex items-center gap-1.5 text-[#1D2939] hover:text-[#635BFF]"
+                    className="inline-flex items-center gap-1.5 text-foreground hover:text-hp-accent-text"
                   >
-                    <Mail className="size-3.5 text-[#667085]" aria-hidden="true" />
+                    <Mail className="size-3.5 text-muted-foreground" aria-hidden="true" />
                     {candidate.email}
                   </a>
                 ) : null}
                 {candidate.phone ? (
                   <span className="inline-flex items-center gap-1.5">
-                    <Phone className="size-3.5 text-[#667085]" aria-hidden="true" />
+                    <Phone className="size-3.5 text-muted-foreground" aria-hidden="true" />
                     {candidate.phone}
                   </span>
                 ) : null}
@@ -164,11 +164,11 @@ export function CandidateProfileHeader({
                       href={candidate.linkedin_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-xs font-medium text-[#101828] transition-colors hover:border-[#635BFF]/40 hover:text-[#635BFF]"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:border-hp-accent/40 hover:text-hp-accent-text"
                     >
                       <Briefcase className="size-3.5" aria-hidden="true" />
                       LinkedIn
-                      <ExternalLink className="size-3 text-[#667085]" aria-hidden="true" />
+                      <ExternalLink className="size-3 text-muted-foreground" aria-hidden="true" />
                     </a>
                   ) : null}
                   {isSafeHttpUrl(candidate.github_url) ? (
@@ -176,11 +176,11 @@ export function CandidateProfileHeader({
                       href={candidate.github_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-xs font-medium text-[#101828] transition-colors hover:border-[#635BFF]/40 hover:text-[#635BFF]"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:border-hp-accent/40 hover:text-hp-accent-text"
                     >
                       <FolderGit2 className="size-3.5" aria-hidden="true" />
                       GitHub
-                      <ExternalLink className="size-3 text-[#667085]" aria-hidden="true" />
+                      <ExternalLink className="size-3 text-muted-foreground" aria-hidden="true" />
                     </a>
                   ) : null}
                   {isSafeHttpUrl(candidate.portfolio_url) ? (
@@ -188,11 +188,11 @@ export function CandidateProfileHeader({
                       href={candidate.portfolio_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-xs font-medium text-[#101828] transition-colors hover:border-[#635BFF]/40 hover:text-[#635BFF]"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:border-hp-accent/40 hover:text-hp-accent-text"
                     >
                       <Globe className="size-3.5" aria-hidden="true" />
                       Portfolio
-                      <ExternalLink className="size-3 text-[#667085]" aria-hidden="true" />
+                      <ExternalLink className="size-3 text-muted-foreground" aria-hidden="true" />
                     </a>
                   ) : null}
                 </div>

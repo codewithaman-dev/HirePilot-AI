@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import { AdminBarListChart } from "@/components/admin/admin-charts";
 import { AdminShell } from "@/components/admin/admin-shell";
+import { MobileCardList } from "@/components/shared/mobile-card-list";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -27,6 +28,12 @@ import {
   formatEstimatedCostUsd,
   formatLatencyMs,
 } from "@/lib/evaluations-api";
+
+function runBadgeVariant(status: string) {
+  if (status === "failed") return "destructive" as const;
+  if (status === "awaiting_approval") return "warning" as const;
+  return "teal" as const;
+}
 
 export default function AdminAiMonitoringPage() {
   const workspace = useWorkspace();
@@ -61,10 +68,10 @@ export default function AdminAiMonitoringPage() {
       ) : query.isError ? (
         <div
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 p-5 text-sm text-red-800"
+          className="rounded-xl border border-hp-error/30 bg-hp-error-soft p-5 text-sm text-hp-error-text"
         >
           <p className="font-medium">Unable to load AI monitoring</p>
-          <p className="mt-1 text-xs text-red-700">
+          <p className="mt-1 text-xs">
             {query.error instanceof ApiError
               ? query.error.message
               : "Please try again"}
@@ -74,7 +81,7 @@ export default function AdminAiMonitoringPage() {
             size="sm"
             variant="outline"
             onClick={() => void query.refetch()}
-            className="mt-3 border-red-200 bg-white text-red-700 hover:bg-red-100"
+            className="mt-3"
           >
             Retry
           </Button>
@@ -82,45 +89,45 @@ export default function AdminAiMonitoringPage() {
       ) : data ? (
         <div className="space-y-6">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-xl border border-[#E2E8F0] bg-white p-4">
-              <p className="text-xs text-[#667085]">Agent runs</p>
-              <p className="mt-2 text-2xl font-medium text-[#101828] tabular-nums">
+            <div className="rounded-xl border border-border bg-card p-4">
+              <p className="text-xs text-muted-foreground">Agent runs</p>
+              <p className="mt-2 text-2xl font-medium text-foreground tabular-nums">
                 {data.total_runs.toLocaleString("en-US")}
               </p>
-              <p className="mt-1 text-xs text-[#667085] tabular-nums">
+              <p className="mt-1 text-xs text-muted-foreground tabular-nums">
                 {data.completed_runs} completed · {data.failed_runs} failed
               </p>
             </div>
 
-            <div className="rounded-xl border border-[#E2E8F0] bg-white p-4">
-              <p className="text-xs text-[#667085]">Average latency</p>
-              <p className="mt-2 text-2xl font-medium text-[#101828] tabular-nums">
+            <div className="rounded-xl border border-border bg-card p-4">
+              <p className="text-xs text-muted-foreground">Average latency</p>
+              <p className="mt-2 text-2xl font-medium text-foreground tabular-nums">
                 {formatLatencyMs(data.avg_latency_ms)}
               </p>
-              <p className="mt-1 text-xs text-[#667085]">
+              <p className="mt-1 text-xs text-muted-foreground">
                 {data.avg_latency_ms == null
                   ? "No latency samples yet"
                   : "Across recorded runs"}
               </p>
             </div>
 
-            <div className="rounded-xl border border-[#E2E8F0] bg-white p-4">
-              <p className="text-xs text-[#667085]">Total tokens</p>
-              <p className="mt-2 text-base font-medium leading-8 text-[#101828] tabular-nums">
+            <div className="rounded-xl border border-border bg-card p-4">
+              <p className="text-xs text-muted-foreground">Total tokens</p>
+              <p className="mt-2 text-base font-medium leading-8 text-foreground tabular-nums">
                 {tokensAvailable
                   ? `${formatTokenCount(data.total_input_tokens)} in / ${formatTokenCount(data.total_output_tokens)} out`
                   : "Telemetry unavailable"}
               </p>
-              <p className="mt-1 text-xs text-[#667085]">
+              <p className="mt-1 text-xs text-muted-foreground">
                 {tokensAvailable
                   ? "Collected from provider usage"
                   : "Token metrics not collected"}
               </p>
             </div>
 
-            <div className="rounded-xl border border-[#E2E8F0] bg-white p-4">
-              <p className="text-xs text-[#667085]">Estimated API cost</p>
-              <p className="mt-2 text-base font-medium leading-8 text-[#101828] tabular-nums">
+            <div className="rounded-xl border border-border bg-card p-4">
+              <p className="text-xs text-muted-foreground">Estimated API cost</p>
+              <p className="mt-2 text-base font-medium leading-8 text-foreground tabular-nums">
                 {costAvailable
                   ? formatEstimatedCostUsd(
                       data.total_estimated_cost_usd,
@@ -128,7 +135,7 @@ export default function AdminAiMonitoringPage() {
                     )
                   : "Telemetry unavailable"}
               </p>
-              <p className="mt-1 text-xs text-[#667085]">
+              <p className="mt-1 text-xs text-muted-foreground">
                 {costAvailable
                   ? "Estimated from collected tokens"
                   : "No fabricated zero estimates"}
@@ -143,10 +150,11 @@ export default function AdminAiMonitoringPage() {
               items={data.top_tools.map((t) => ({
                 label: t.tool_name,
                 count: t.count,
-                detail: t.failed_count > 0 ? `${t.failed_count} failed` : undefined,
+                detail:
+                  t.failed_count > 0 ? `${t.failed_count} failed` : undefined,
               }))}
               emptyText="No tool invocations recorded yet"
-              accentClass="bg-[#14B8A6]"
+              accentClass="bg-hp-teal"
             />
             <AdminBarListChart
               title="Error breakdown"
@@ -156,73 +164,89 @@ export default function AdminAiMonitoringPage() {
                 count: e.count,
               }))}
               emptyText="No agent errors recorded"
-              accentClass="bg-red-600"
+              accentClass="bg-destructive"
             />
           </div>
 
-          <section
-            aria-label="Recent agent runs"
-            className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white"
-          >
-            <div className="border-b border-[#E2E8F0] px-5 py-3">
-              <h2 className="text-sm font-medium text-[#101828]">
-                Recent agent runs
-              </h2>
-            </div>
-            <Table>
-              <TableHeader>
-                <TableRow className="bg-[#F8FAFC]">
-                  <TableHead>Workflow</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Latency</TableHead>
-                  <TableHead>Tools</TableHead>
-                  <TableHead>Created</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {data.recent_runs.length === 0 ? (
-                  <TableRow>
-                    <TableCell
-                      colSpan={5}
-                      className="py-8 text-center text-xs text-[#667085]"
-                    >
-                      No agent runs recorded yet
-                    </TableCell>
-                  </TableRow>
-                ) : (
-                  data.recent_runs.map((run) => (
-                    <TableRow key={run.id}>
-                      <TableCell className="text-xs font-medium text-[#101828]">
+          <section aria-label="Recent agent runs" className="space-y-3">
+            <h2 className="text-sm font-medium text-foreground">
+              Recent agent runs
+            </h2>
+
+            <div className="md:hidden">
+              <MobileCardList
+                items={data.recent_runs}
+                keyExtractor={(run) => run.id}
+                emptyMessage="No agent runs recorded yet"
+                renderItem={(run) => (
+                  <div className="space-y-2 text-xs">
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="font-medium text-foreground">
                         {run.workflow_name}
-                      </TableCell>
-                      <TableCell>
-                        <Badge
-                          variant="outline"
-                          className={
-                            run.status === "failed"
-                              ? "border-red-200 bg-red-50 text-[11px] text-red-700"
-                              : run.status === "awaiting_approval"
-                                ? "border-amber-200 bg-amber-50 text-[11px] text-amber-800"
-                                : "border-[#14B8A6]/30 bg-[#14B8A6]/10 text-[11px] text-[#0F766E]"
-                          }
-                        >
-                          {run.status}
-                        </Badge>
-                      </TableCell>
-                      <TableCell className="font-mono text-xs tabular-nums">
-                        {formatLatencyMs(run.latency_ms)}
-                      </TableCell>
-                      <TableCell className="font-mono text-xs tabular-nums">
-                        {run.tool_calls.length}
-                      </TableCell>
-                      <TableCell className="font-mono text-xs text-[#667085] tabular-nums">
+                      </p>
+                      <Badge variant={runBadgeVariant(run.status)}>
+                        {run.status}
+                      </Badge>
+                    </div>
+                    <div className="flex flex-wrap gap-x-4 gap-y-1 text-muted-foreground tabular-nums">
+                      <span>Latency: {formatLatencyMs(run.latency_ms)}</span>
+                      <span>Tools: {run.tool_calls.length}</span>
+                      <span className="font-mono">
                         {formatDateInTimezone(run.created_at, "UTC")}
+                      </span>
+                    </div>
+                  </div>
+                )}
+              />
+            </div>
+
+            <div className="hidden overflow-x-auto rounded-xl border border-border bg-card md:block">
+              <Table>
+                <TableHeader>
+                  <TableRow className="bg-background">
+                    <TableHead>Workflow</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead>Latency</TableHead>
+                    <TableHead>Tools</TableHead>
+                    <TableHead>Created</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {data.recent_runs.length === 0 ? (
+                    <TableRow>
+                      <TableCell
+                        colSpan={5}
+                        className="py-8 text-center text-xs text-muted-foreground"
+                      >
+                        No agent runs recorded yet
                       </TableCell>
                     </TableRow>
-                  ))
-                )}
-              </TableBody>
-            </Table>
+                  ) : (
+                    data.recent_runs.map((run) => (
+                      <TableRow key={run.id}>
+                        <TableCell className="text-xs font-medium text-foreground">
+                          {run.workflow_name}
+                        </TableCell>
+                        <TableCell>
+                          <Badge variant={runBadgeVariant(run.status)}>
+                            {run.status}
+                          </Badge>
+                        </TableCell>
+                        <TableCell className="font-mono text-xs tabular-nums">
+                          {formatLatencyMs(run.latency_ms)}
+                        </TableCell>
+                        <TableCell className="font-mono text-xs tabular-nums">
+                          {run.tool_calls.length}
+                        </TableCell>
+                        <TableCell className="font-mono text-xs text-muted-foreground tabular-nums">
+                          {formatDateInTimezone(run.created_at, "UTC")}
+                        </TableCell>
+                      </TableRow>
+                    ))
+                  )}
+                </TableBody>
+              </Table>
+            </div>
           </section>
         </div>
       ) : null}

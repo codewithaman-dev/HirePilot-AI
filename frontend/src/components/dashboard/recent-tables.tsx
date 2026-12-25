@@ -37,7 +37,7 @@ export function RecentCandidatesCard({
 }) {
   return (
     <Card className="h-full">
-      <CardHeader className="border-b border-[#E2E8F0]">
+      <CardHeader className="border-b border-border">
         <div className="flex items-center justify-between gap-2">
           <div>
             <CardTitle className="text-base">Recent Candidates</CardTitle>
@@ -55,12 +55,12 @@ export function RecentCandidatesCard({
       </CardHeader>
       <CardContent>
         {candidates.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-[#E2E8F0] bg-[#F8FAFC] p-6 text-center">
-            <Users className="mx-auto size-5 text-[#667085]" />
-            <p className="mt-2 text-sm font-medium text-[#101828]">
+          <div className="rounded-lg border border-dashed border-border bg-background p-6 text-center">
+            <Users className="mx-auto size-5 text-muted-foreground" />
+            <p className="mt-2 text-sm font-medium text-foreground">
               No candidates added yet
             </p>
-            <p className="mt-1 text-xs text-[#667085]">
+            <p className="mt-1 text-xs text-muted-foreground">
               Candidate profiles ingested from resumes or created in Phase 3 will appear here.
             </p>
           </div>
@@ -87,10 +87,10 @@ export function RecentCandidatesCard({
                   <TableRow key={candidate.id}>
                     <TableCell>
                       <div>
-                        <p className="font-medium text-[#101828]">
+                        <p className="font-medium text-foreground">
                           {candidate.full_name}
                         </p>
-                        <p className="text-xs text-[#667085]">
+                        <p className="text-xs text-muted-foreground">
                           {candidate.current_title || "Role unspecified"}
                         </p>
                       </div>
@@ -100,7 +100,7 @@ export function RecentCandidatesCard({
                         {stageMeta.label}
                       </Badge>
                     </TableCell>
-                    <TableCell className="text-xs text-[#667085]">
+                    <TableCell className="text-xs text-muted-foreground">
                       {candidate.location ? (
                         <span className="inline-flex items-center gap-1">
                           <MapPin className="size-3" aria-hidden="true" />
@@ -110,7 +110,7 @@ export function RecentCandidatesCard({
                         "—"
                       )}
                     </TableCell>
-                    <TableCell className="text-right text-xs text-[#667085]">
+                    <TableCell className="text-right text-xs text-muted-foreground">
                       {formatShortDateTime(candidate.created_at)}
                     </TableCell>
                   </TableRow>
@@ -131,7 +131,7 @@ export function RecentJobMatchesCard({
 }) {
   return (
     <Card className="h-full">
-      <CardHeader className="border-b border-[#E2E8F0]">
+      <CardHeader className="border-b border-border">
         <div className="flex items-center justify-between gap-2">
           <div>
             <CardTitle className="text-base">Recent Job Matches</CardTitle>
@@ -149,12 +149,12 @@ export function RecentJobMatchesCard({
       </CardHeader>
       <CardContent>
         {matches.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-[#E2E8F0] bg-[#F8FAFC] p-6 text-center">
-            <Sparkles className="mx-auto size-5 text-[#667085]" />
-            <p className="mt-2 text-sm font-medium text-[#101828]">
+          <div className="rounded-lg border border-dashed border-border bg-background p-6 text-center">
+            <Sparkles className="mx-auto size-5 text-muted-foreground" />
+            <p className="mt-2 text-sm font-medium text-foreground">
               No job matches scored yet
             </p>
-            <p className="mt-1 text-xs text-[#667085]">
+            <p className="mt-1 text-xs text-muted-foreground">
               Evidence-cited rubric match scores will populate here as candidate-job evaluations run.
             </p>
           </div>
@@ -163,18 +163,18 @@ export function RecentJobMatchesCard({
             {matches.map((match) => (
               <li
                 key={match.id}
-                className="flex items-center justify-between gap-3 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3.5"
+                className="flex items-center justify-between gap-3 rounded-lg border border-border bg-background p-3.5"
               >
                 <div className="min-w-0 space-y-0.5">
-                  <p className="truncate text-sm font-medium text-[#101828]">
+                  <p className="truncate text-sm font-medium text-foreground">
                     {match.candidate_name ||
                       `Candidate ${match.candidate_id.slice(0, 8)}`}
                   </p>
-                  <p className="truncate text-xs text-[#667085]">
+                  <p className="truncate text-xs text-muted-foreground">
                     {match.job_title || `Job ${match.job_id.slice(0, 8)}`}
                     {match.model_version ? ` · ${match.model_version}` : ""}
                   </p>
-                  <p className="text-[11px] text-[#667085]">
+                  <p className="text-xs text-muted-foreground">
                     {formatShortDateTime(match.created_at)}
                   </p>
                 </div>

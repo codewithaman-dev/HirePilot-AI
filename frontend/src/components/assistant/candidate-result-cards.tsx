@@ -29,9 +29,9 @@ export function CandidateResultCards({
       aria-label="Candidate results"
       className={cn("space-y-2", className)}
     >
-      <p className="text-xs font-semibold text-[#101828]">
+      <p className="text-xs font-semibold text-foreground">
         Matching candidates{" "}
-        <span className="font-mono font-normal text-[#667085] tabular-nums">
+        <span className="font-mono font-normal text-muted-foreground tabular-nums">
           ({candidates.length})
         </span>
       </p>
@@ -49,16 +49,16 @@ export function CandidateResultCards({
           return (
             <article
               key={cand.id}
-              className="flex flex-col justify-between gap-2.5 rounded-lg border border-[#E2E8F0] bg-white p-3.5 transition-colors hover:border-[#635BFF]/40"
+              className="flex flex-col justify-between gap-2.5 rounded-lg border border-border bg-card p-3.5 transition-colors hover:border-hp-accent/40"
             >
               <div className="space-y-2">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <h3 className="truncate text-sm font-semibold text-[#101828]">
+                    <h3 className="truncate text-sm font-semibold text-foreground">
                       {cand.full_name}
                     </h3>
                     {cand.current_title ? (
-                      <p className="truncate text-xs text-[#667085]">
+                      <p className="truncate text-xs text-muted-foreground">
                         {cand.current_title}
                       </p>
                     ) : null}
@@ -66,23 +66,23 @@ export function CandidateResultCards({
                   {score !== null ? (
                     <Badge
                       variant={score >= 70 ? "teal" : "secondary"}
-                      className="shrink-0 font-mono text-[11px] tabular-nums"
+                      className="shrink-0 font-mono text-xs tabular-nums"
                     >
                       {score}% match
                     </Badge>
                   ) : null}
                 </div>
 
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#475467]">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
                   {cand.location ? (
                     <span className="inline-flex items-center gap-1 min-w-0">
-                      <MapPin className="size-3 shrink-0 text-[#667085]" aria-hidden="true" />
+                      <MapPin className="size-3 shrink-0 text-muted-foreground" aria-hidden="true" />
                       <span className="truncate">{cand.location}</span>
                     </span>
                   ) : null}
                   {typeof cand.years_experience === "number" ? (
                     <span className="inline-flex items-center gap-1 tabular-nums">
-                      <Briefcase className="size-3 shrink-0 text-[#667085]" aria-hidden="true" />
+                      <Briefcase className="size-3 shrink-0 text-muted-foreground" aria-hidden="true" />
                       {cand.years_experience}{" "}
                       {cand.years_experience === 1 ? "yr" : "yrs"}
                     </span>
@@ -90,7 +90,7 @@ export function CandidateResultCards({
                   {cand.pipeline_stage ? (
                     <Badge
                       variant="outline"
-                      className="h-4.5 border-[#E2E8F0] bg-[#F8FAFC] px-1.5 text-[10px] font-medium text-[#1D2939]"
+                      className="h-4.5 border-border bg-background px-1.5 text-xs font-medium text-foreground"
                     >
                       {formatStage(cand.pipeline_stage)}
                     </Badge>
@@ -98,7 +98,7 @@ export function CandidateResultCards({
                 </div>
 
                 {cand.summary ? (
-                  <p className="line-clamp-2 text-xs leading-relaxed text-[#475467]">
+                  <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
                     {cand.summary}
                   </p>
                 ) : null}
@@ -108,13 +108,13 @@ export function CandidateResultCards({
                     {visibleSkills.map((skill) => (
                       <span
                         key={skill}
-                        className="rounded border border-[#E2E8F0] bg-[#F8FAFC] px-1.5 py-0.5 text-[10px] font-medium text-[#1D2939]"
+                        className="rounded border border-border bg-background px-1.5 py-0.5 text-xs font-medium text-foreground"
                       >
                         {skill}
                       </span>
                     ))}
                     {extraSkillsCount > 0 ? (
-                      <span className="rounded px-1 py-0.5 text-[10px] font-medium text-[#667085] tabular-nums">
+                      <span className="rounded px-1 py-0.5 text-xs font-medium text-muted-foreground tabular-nums">
                         +{extraSkillsCount}
                       </span>
                     ) : null}
@@ -122,10 +122,10 @@ export function CandidateResultCards({
                 ) : null}
               </div>
 
-              <div className="border-t border-[#F1F5F9] pt-2">
+              <div className="border-t border-border pt-2">
                 <Link
                   href={`/candidates/${encodeURIComponent(cand.id)}`}
-                  className="inline-flex items-center gap-1 rounded text-xs font-medium text-[#635BFF] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#635BFF]/30"
+                  className="inline-flex items-center gap-1 rounded text-xs font-medium text-hp-accent-text hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/30"
                 >
                   View profile
                   <ExternalLink className="size-3" aria-hidden="true" />

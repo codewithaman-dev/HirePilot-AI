@@ -31,37 +31,37 @@ export const PIPELINE_STAGE_META: Record<
 > = {
   new: {
     label: "New",
-    colorClass: "bg-[#667085]",
+    colorClass: "bg-muted-foreground",
     badgeVariant: "secondary",
   },
   parsed: {
     label: "Parsed",
-    colorClass: "bg-[#3B82F6]",
+    colorClass: "bg-hp-info",
     badgeVariant: "outline",
   },
   matched: {
     label: "Matched",
-    colorClass: "bg-[#635BFF]",
+    colorClass: "bg-hp-accent",
     badgeVariant: "accent",
   },
   interviewing: {
     label: "Interviewing",
-    colorClass: "bg-[#14B8A6]",
+    colorClass: "bg-hp-teal",
     badgeVariant: "teal",
   },
   offer: {
     label: "Offer",
-    colorClass: "bg-[#F59E0B]",
+    colorClass: "bg-hp-warning",
     badgeVariant: "outline",
   },
   hired: {
     label: "Hired",
-    colorClass: "bg-[#10B981]",
+    colorClass: "bg-hp-success",
     badgeVariant: "teal",
   },
   rejected: {
     label: "Rejected",
-    colorClass: "bg-[#EF4444]",
+    colorClass: "bg-hp-error",
     badgeVariant: "destructive",
   },
 };

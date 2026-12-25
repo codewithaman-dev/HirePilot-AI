@@ -58,7 +58,14 @@ describe("Phase 5 Public Marketing SEO Foundation", () => {
 
     for (const mod of pages) {
       const title =
-        typeof mod.metadata.title === "string" ? mod.metadata.title : "";
+        typeof mod.metadata.title === "string"
+          ? mod.metadata.title
+          : mod.metadata.title &&
+              typeof mod.metadata.title === "object" &&
+              "absolute" in mod.metadata.title &&
+              typeof mod.metadata.title.absolute === "string"
+            ? mod.metadata.title.absolute
+            : "";
       const description = mod.metadata.description ?? "";
       const canonical =
         typeof mod.metadata.alternates?.canonical === "string"

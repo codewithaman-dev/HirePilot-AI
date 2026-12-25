@@ -2,10 +2,18 @@
 
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { Activity, Building2, Plug, UserCheck, Users } from "lucide-react";
+import {
+  Activity,
+  Building2,
+  Plug,
+  ScrollText,
+  UserCheck,
+  Users,
+} from "lucide-react";
 
 import { AppShell } from "@/components/layout/app-shell";
 import { AccountHealthTab } from "@/components/settings/account-health-tab";
+import { AuditLogsTab } from "@/components/settings/audit-logs-tab";
 import { IntegrationsTab } from "@/components/settings/integrations-tab";
 import { OrganizationTab } from "@/components/settings/organization-tab";
 import { ProfileTab } from "@/components/settings/profile-tab";
@@ -18,6 +26,7 @@ const VALID_TABS = new Set([
   "organization",
   "team",
   "integrations",
+  "audit-logs",
   "health",
 ]);
 
@@ -46,6 +55,10 @@ function SettingsContent() {
           <Plug className="size-3.5" aria-hidden="true" />
           Integrations
         </TabsTrigger>
+        <TabsTrigger value="audit-logs" className="gap-1.5">
+          <ScrollText className="size-3.5" aria-hidden="true" />
+          Audit Logs
+        </TabsTrigger>
         <TabsTrigger value="health" className="gap-1.5">
           <Activity className="size-3.5" aria-hidden="true" />
           Account &amp; Health
@@ -68,6 +81,10 @@ function SettingsContent() {
         <IntegrationsTab workspace={workspace} />
       </TabsContent>
 
+      <TabsContent value="audit-logs">
+        <AuditLogsTab workspace={workspace} />
+      </TabsContent>
+
       <TabsContent value="health">
         <AccountHealthTab workspace={workspace} />
       </TabsContent>
@@ -80,18 +97,18 @@ export default function SettingsPage() {
     <AppShell>
       <div className="space-y-6">
         <div className="space-y-1">
-          <h1 className="text-xl font-semibold tracking-tight text-[#101828]">
+          <h1 className="text-xl font-semibold tracking-tight text-foreground">
             Settings
           </h1>
-          <p className="text-sm text-[#667085]">
+          <p className="text-sm text-muted-foreground">
             Manage your profile, organization workspace, role permissions,
-            integrations, and service readiness.
+            integrations, audit logs, and service readiness.
           </p>
         </div>
 
         <Suspense
           fallback={
-            <div className="text-sm text-[#667085]">Loading settings...</div>
+            <div className="text-sm text-muted-foreground">Loading settings...</div>
           }
         >
           <SettingsContent />

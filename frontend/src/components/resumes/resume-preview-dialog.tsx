@@ -99,32 +99,32 @@ export function ResumePreviewDialog({
           </DialogDescription>
         </DialogHeader>
 
-        <div className="grid gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-xs sm:grid-cols-4">
+        <div className="grid gap-2 rounded-lg border border-border bg-background p-3 text-xs sm:grid-cols-4">
           <div>
-            <span className="text-[#667085]">Candidate</span>
-            <div className="mt-0.5 font-medium text-[#101828]">
+            <span className="text-muted-foreground">Candidate</span>
+            <div className="mt-0.5 font-medium text-foreground">
               {resume.candidate_id ? (
                 <Link
                   href={`/candidates/${resume.candidate_id}`}
-                  className="inline-flex items-center gap-1 text-[#635BFF] hover:underline"
+                  className="inline-flex items-center gap-1 text-hp-accent-text hover:underline"
                 >
                   <UserCheck className="size-3.5" aria-hidden="true" />
                   {resume.candidate_name || "View profile"}
                 </Link>
               ) : (
-                <span className="text-[#667085]">Not linked</span>
+                <span className="text-muted-foreground">Not linked</span>
               )}
             </div>
           </div>
           <div>
-            <span className="text-[#667085]">Confidence</span>
-            <p className="mt-0.5 font-mono font-medium text-[#101828]">
+            <span className="text-muted-foreground">Confidence</span>
+            <p className="mt-0.5 font-mono font-medium text-foreground">
               {formatConfidencePercent(resume.confidence_score)}
             </p>
           </div>
           <div>
-            <span className="text-[#667085]">Document Metrics</span>
-            <p className="mt-0.5 font-medium text-[#101828]">
+            <span className="text-muted-foreground">Document Metrics</span>
+            <p className="mt-0.5 font-medium text-foreground">
               {resume.page_count !== null && resume.page_count !== undefined
                 ? `${resume.page_count} page${resume.page_count === 1 ? "" : "s"}`
                 : "Pages —"}{" "}
@@ -135,8 +135,8 @@ export function ResumePreviewDialog({
             </p>
           </div>
           <div>
-            <span className="text-[#667085]">Uploaded</span>
-            <p className="mt-0.5 font-medium text-[#101828]">
+            <span className="text-muted-foreground">Uploaded</span>
+            <p className="mt-0.5 font-medium text-foreground">
               {formatShortDateTime(resume.created_at)}
             </p>
           </div>
@@ -177,10 +177,10 @@ export function ResumePreviewDialog({
 
         <ResumeSignalsRow resume={resume} />
 
-        <div className="min-h-[320px] flex-1 overflow-hidden rounded-lg border border-[#E2E8F0] bg-[#F8FAFC]">
+        <div className="min-h-[320px] flex-1 overflow-hidden rounded-lg border border-border bg-background">
           {loading ? (
-            <div className="flex h-80 flex-col items-center justify-center gap-2 text-sm text-[#667085]">
-              <Loader2 className="size-5 animate-spin text-[#635BFF]" />
+            <div className="flex h-80 flex-col items-center justify-center gap-2 text-sm text-muted-foreground">
+              <Loader2 className="size-5 animate-spin text-hp-accent-text" />
               Generating secure short-lived preview link...
             </div>
           ) : queryError ? (
@@ -201,14 +201,14 @@ export function ResumePreviewDialog({
             />
           ) : signedData ? (
             <div className="flex h-80 flex-col items-center justify-center gap-3 px-6 text-center">
-              <div className="flex size-12 items-center justify-center rounded-xl border border-[#E2E8F0] bg-white text-[#635BFF]">
+              <div className="flex size-12 items-center justify-center rounded-xl border border-border bg-white text-hp-accent-text">
                 <FileText className="size-6" aria-hidden="true" />
               </div>
               <div className="max-w-md space-y-1">
-                <p className="text-sm font-semibold text-[#101828]">
+                <p className="text-sm font-semibold text-foreground">
                   DOCX documents cannot be rendered inline by browsers
                 </p>
-                <p className="text-xs leading-relaxed text-[#667085]">
+                <p className="text-xs leading-relaxed text-muted-foreground">
                   Download the original DOCX file securely using the short-lived
                   signed URL below
                   {resume.candidate_id
@@ -242,7 +242,7 @@ export function ResumePreviewDialog({
 
         <DialogFooter className="flex-wrap items-center justify-between gap-2 sm:justify-between">
           <div className="flex items-center gap-2">
-            <Badge variant="outline" className="font-mono text-[11px]">
+            <Badge variant="outline" className="font-mono text-xs">
               SHA-256: {resume.sha256_hash ? `${resume.sha256_hash.slice(0, 12)}…` : "—"}
             </Badge>
             <Button

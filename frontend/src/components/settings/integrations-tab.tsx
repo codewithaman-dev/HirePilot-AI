@@ -136,15 +136,15 @@ export function IntegrationsTab({ workspace }: { workspace: WorkspaceState }) {
 
   return (
     <div className="space-y-4">
-      <Card className="border-slate-200 bg-white">
+      <Card className="border-slate-200 bg-card">
         <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex items-start gap-3">
-            <div className="flex size-9 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-[#F8FAFC] text-[#101828]">
+            <div className="flex size-9 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-background text-foreground">
               <Calendar className="size-4" aria-hidden="true" />
             </div>
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
-                <CardTitle className="text-base font-semibold text-[#101828]">
+                <CardTitle className="text-base font-semibold text-foreground">
                   Google Calendar
                 </CardTitle>
                 {view ? (
@@ -162,7 +162,7 @@ export function IntegrationsTab({ workspace }: { workspace: WorkspaceState }) {
                   </Badge>
                 ) : null}
               </div>
-              <CardDescription className="text-sm text-[#667085]">
+              <CardDescription className="text-sm text-muted-foreground">
                 Per-organization OAuth 2.0 connection for creating approved
                 interview events.
               </CardDescription>
@@ -188,7 +188,7 @@ export function IntegrationsTab({ workspace }: { workspace: WorkspaceState }) {
               <Button
                 type="button"
                 size="sm"
-                className="bg-[#635BFF] text-white hover:bg-[#5248E5]"
+                className="bg-hp-accent text-white hover:bg-hp-accent-hover"
                 onClick={handleConnect}
                 disabled={connecting || !data.configured}
               >
@@ -214,7 +214,7 @@ export function IntegrationsTab({ workspace }: { workspace: WorkspaceState }) {
             <div
               role="status"
               aria-live="polite"
-              className="flex items-center gap-2 text-sm text-[#667085]"
+              className="flex items-center gap-2 text-sm text-muted-foreground"
             >
               <Loader2 className="size-4 animate-spin" aria-hidden="true" />
               Checking calendar integration status...
@@ -233,30 +233,30 @@ export function IntegrationsTab({ workspace }: { workspace: WorkspaceState }) {
             </div>
           ) : data && view ? (
             <>
-              <p className="text-sm text-[#344054]">{view.summary}</p>
+              <p className="text-sm text-foreground">{view.summary}</p>
 
-              <dl className="grid gap-3 rounded-md border border-slate-200 bg-[#F8FAFC] p-3 text-sm sm:grid-cols-3">
+              <dl className="grid gap-3 rounded-md border border-slate-200 bg-background p-3 text-sm sm:grid-cols-3">
                 <div>
-                  <dt className="text-xs font-medium text-[#667085]">
+                  <dt className="text-xs font-medium text-muted-foreground">
                     Connected account
                   </dt>
-                  <dd className="mt-0.5 truncate font-medium text-[#101828]">
+                  <dd className="mt-0.5 truncate font-medium text-foreground">
                     {data.calendar_email || "None"}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs font-medium text-[#667085]">
+                  <dt className="text-xs font-medium text-muted-foreground">
                     Calendar ID
                   </dt>
-                  <dd className="mt-0.5 truncate font-medium text-[#101828]">
+                  <dd className="mt-0.5 truncate font-medium text-foreground">
                     {data.calendar_id || "—"}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs font-medium text-[#667085]">
+                  <dt className="text-xs font-medium text-muted-foreground">
                     Active mode
                   </dt>
-                  <dd className="mt-0.5 font-medium text-[#101828] tabular-nums">
+                  <dd className="mt-0.5 font-medium text-foreground tabular-nums">
                     {data.fallback_mode === "oauth"
                       ? "OAuth 2.0 (auto-refresh)"
                       : data.fallback_mode === "env_token"
@@ -266,10 +266,10 @@ export function IntegrationsTab({ workspace }: { workspace: WorkspaceState }) {
                 </div>
               </dl>
 
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#667085]">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground">
                 <span className="inline-flex items-center gap-1.5">
                   <ShieldCheck
-                    className="size-3.5 text-[#14B8A6]"
+                    className="size-3.5 text-hp-teal"
                     aria-hidden="true"
                   />
                   Tokens encrypted with Fernet at rest and never sent to
@@ -277,7 +277,7 @@ export function IntegrationsTab({ workspace }: { workspace: WorkspaceState }) {
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2
-                    className="size-3.5 text-[#14B8A6]"
+                    className="size-3.5 text-hp-teal"
                     aria-hidden="true"
                   />
                   Least-privilege scope: calendar.events only.
@@ -285,7 +285,7 @@ export function IntegrationsTab({ workspace }: { workspace: WorkspaceState }) {
               </div>
 
               {!data.can_manage ? (
-                <p className="text-xs text-[#667085]">
+                <p className="text-xs text-muted-foreground">
                   Only organization owners or admins can connect or disconnect
                   Google Calendar.
                 </p>

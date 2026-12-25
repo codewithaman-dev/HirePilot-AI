@@ -32,7 +32,10 @@ const siteUrl = (
 ).replace(/\/+$/, "");
 
 export const metadata: Metadata = {
-  title: "HirePilot AI — Structured Hiring with Explainable AI & Human Sign-off",
+  title: {
+    absolute:
+      "HirePilot AI — Structured Hiring with Explainable AI & Human Sign-off",
+  },
   description:
     "Parse resumes, score candidates against weighted job rubrics with citations, search with pgvector RAG, and require human approvals before external actions run.",
   alternates: { canonical: "/" },

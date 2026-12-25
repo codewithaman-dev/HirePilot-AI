@@ -48,12 +48,12 @@ export function RankedMatchesList({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-col gap-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-[#475467]">
-          <Columns3 className="size-4 text-[#635BFF]" aria-hidden="true" />
+      <div className="flex flex-col gap-3 rounded-xl border border-border bg-background px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+          <Columns3 className="size-4 text-hp-accent-text" aria-hidden="true" />
           <span>
             Select{" "}
-            <strong className="text-[#101828] tabular-nums">
+            <strong className="text-foreground tabular-nums">
               {MIN_COMPARISON_CANDIDATES}–{MAX_COMPARISON_CANDIDATES}
             </strong>{" "}
             candidates to compare component scores, skills, strengths, and gaps
@@ -110,23 +110,23 @@ export function RankedMatchesList({
             >
               <Card
                 className={cn(
-                  "border-[#E2E8F0] bg-white transition-colors",
-                  isSelected && "border-[#635BFF] ring-1 ring-[#635BFF]/20"
+                  "border-border bg-card transition-colors",
+                  isSelected && "border-hp-accent ring-1 ring-ring/20"
                 )}
               >
                 <CardContent className="space-y-4 p-5">
                   <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                     <div className="flex min-w-0 items-start gap-3.5">
                       <div className="flex flex-col items-center gap-2 pt-0.5">
-                        <span className="inline-flex h-7 min-w-8 items-center justify-center rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2 text-xs font-semibold text-[#101828] tabular-nums">
+                        <span className="inline-flex h-7 min-w-8 items-center justify-center rounded-md border border-border bg-background px-2 text-xs font-semibold text-foreground tabular-nums">
                           #{index + 1}
                         </span>
                         <label
                           className={cn(
-                            "flex items-center gap-1.5 text-[11px] font-medium",
+                            "flex items-center gap-1.5 text-xs font-medium",
                             selectionDisabled
-                              ? "cursor-not-allowed text-[#98A2B3]"
-                              : "cursor-pointer text-[#475467]"
+                              ? "cursor-not-allowed text-muted-foreground"
+                              : "cursor-pointer text-muted-foreground"
                           )}
                           title={
                             selectionDisabled
@@ -140,7 +140,7 @@ export function RankedMatchesList({
                             disabled={selectionDisabled}
                             onChange={() => onToggleCompare(match.candidate_id)}
                             aria-label={`Select ${displayName} for comparison`}
-                            className="size-4 rounded border-[#CBD5E1] accent-[#635BFF]"
+                            className="size-4 rounded border-border accent-hp-accent"
                           />
                           Compare
                         </label>
@@ -150,24 +150,24 @@ export function RankedMatchesList({
                         <div className="flex flex-wrap items-center gap-2">
                           <Link
                             href={`/candidates/${match.candidate_id}`}
-                            className="truncate text-base font-semibold text-[#101828] hover:text-[#635BFF] hover:underline"
+                            className="truncate text-base font-semibold text-foreground hover:text-hp-accent-text hover:underline"
                           >
                             {displayName}
                           </Link>
                           <PipelineStageBadge stage={match.pipeline_stage} />
                           <Badge
                             variant="outline"
-                            className="text-[11px] text-[#667085] tabular-nums"
+                            className="text-xs text-muted-foreground tabular-nums"
                           >
                             {match.scoring_version}
                           </Badge>
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#667085]">
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
                           {match.candidate_title ? (
-                            <span className="inline-flex items-center gap-1 text-[#344054]">
+                            <span className="inline-flex items-center gap-1 text-foreground">
                               <Briefcase
-                                className="size-3.5 text-[#667085]"
+                                className="size-3.5 text-muted-foreground"
                                 aria-hidden="true"
                               />
                               {match.candidate_title}
@@ -190,7 +190,7 @@ export function RankedMatchesList({
                         </div>
 
                         {match.explanation ? (
-                          <p className="text-sm leading-relaxed text-[#475467]">
+                          <p className="text-sm leading-relaxed text-muted-foreground">
                             {match.explanation}
                           </p>
                         ) : null}
@@ -198,9 +198,9 @@ export function RankedMatchesList({
                     </div>
 
                     <div className="flex shrink-0 flex-col gap-3 lg:w-64 lg:items-end">
-                      <div className="w-full space-y-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3">
+                      <div className="w-full space-y-2 rounded-lg border border-border bg-background p-3">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-medium text-[#475467]">
+                          <span className="text-xs font-medium text-muted-foreground">
                             Rubric score
                           </span>
                           <ScoreBadge score={match.overall_score} />
@@ -234,9 +234,9 @@ export function RankedMatchesList({
                     </div>
                   </div>
 
-                  <div className="grid gap-3 border-t border-[#E2E8F0] pt-3.5 md:grid-cols-3">
+                  <div className="grid gap-3 border-t border-border pt-3.5 md:grid-cols-3">
                     <div className="space-y-1.5">
-                      <p className="text-xs font-semibold text-[#101828]">
+                      <p className="text-xs font-semibold text-foreground">
                         Matched required skills (
                         <span className="tabular-nums">
                           {match.required_skills_matched.length}
@@ -256,14 +256,14 @@ export function RankedMatchesList({
                           ))}
                         </div>
                       ) : (
-                        <p className="text-xs text-[#667085]">
+                        <p className="text-xs text-muted-foreground">
                           No required skills matched.
                         </p>
                       )}
                     </div>
 
                     <div className="space-y-1.5">
-                      <p className="text-xs font-semibold text-[#101828]">
+                      <p className="text-xs font-semibold text-foreground">
                         Missing required skills (
                         <span className="tabular-nums">
                           {match.missing_required_skills.length}
@@ -287,14 +287,14 @@ export function RankedMatchesList({
                           ))}
                         </div>
                       ) : (
-                        <p className="text-xs text-[#0F766E]">
+                        <p className="text-xs text-hp-teal-text">
                           All required skills evidenced.
                         </p>
                       )}
                     </div>
 
                     <div className="space-y-1.5">
-                      <p className="text-xs font-semibold text-[#101828]">
+                      <p className="text-xs font-semibold text-foreground">
                         Preferred skills matched (
                         <span className="tabular-nums">
                           {match.preferred_skills_matched.length}
@@ -310,61 +310,61 @@ export function RankedMatchesList({
                           ))}
                         </div>
                       ) : (
-                        <p className="text-xs text-[#667085]">
+                        <p className="text-xs text-muted-foreground">
                           None matched from preferred list.
                         </p>
                       )}
                     </div>
                   </div>
 
-                  <div className="grid gap-3 border-t border-[#E2E8F0] pt-3.5 md:grid-cols-3">
-                    <div className="space-y-1 rounded-lg bg-[#F8FAFC] p-3">
-                      <p className="text-xs font-semibold text-[#101828]">
+                  <div className="grid gap-3 border-t border-border pt-3.5 md:grid-cols-3">
+                    <div className="space-y-1 rounded-lg bg-background p-3">
+                      <p className="text-xs font-semibold text-foreground">
                         Experience evidence
                       </p>
                       {match.experience_evidence.length > 0 ? (
-                        <ul className="space-y-1 text-xs leading-relaxed text-[#475467]">
+                        <ul className="space-y-1 text-xs leading-relaxed text-muted-foreground">
                           {match.experience_evidence.slice(0, 3).map((item) => (
                             <li key={item}>• {item}</li>
                           ))}
                         </ul>
                       ) : (
-                        <p className="text-xs text-[#667085]">
+                        <p className="text-xs text-muted-foreground">
                           No experience evidence recorded.
                         </p>
                       )}
                     </div>
 
-                    <div className="space-y-1 rounded-lg bg-[#F8FAFC] p-3">
-                      <p className="text-xs font-semibold text-[#0F766E]">
+                    <div className="space-y-1 rounded-lg bg-background p-3">
+                      <p className="text-xs font-semibold text-hp-teal-text">
                         Key strengths
                       </p>
                       {match.strengths.length > 0 ? (
-                        <ul className="space-y-1 text-xs leading-relaxed text-[#475467]">
+                        <ul className="space-y-1 text-xs leading-relaxed text-muted-foreground">
                           {match.strengths.slice(0, 3).map((item) => (
                             <li key={item}>• {item}</li>
                           ))}
                         </ul>
                       ) : (
-                        <p className="text-xs text-[#667085]">
+                        <p className="text-xs text-muted-foreground">
                           No specific strengths highlighted.
                         </p>
                       )}
                     </div>
 
-                    <div className="space-y-1 rounded-lg bg-[#F8FAFC] p-3">
-                      <p className="flex items-center gap-1 text-xs font-semibold text-[#B45309]">
+                    <div className="space-y-1 rounded-lg bg-background p-3">
+                      <p className="flex items-center gap-1 text-xs font-semibold text-hp-warning-text">
                         <AlertCircle className="size-3.5" aria-hidden="true" />
                         Documented gaps
                       </p>
                       {match.gaps.length > 0 ? (
-                        <ul className="space-y-1 text-xs leading-relaxed text-[#475467]">
+                        <ul className="space-y-1 text-xs leading-relaxed text-muted-foreground">
                           {match.gaps.slice(0, 3).map((item) => (
                             <li key={item}>• {item}</li>
                           ))}
                         </ul>
                       ) : (
-                        <p className="text-xs text-[#667085]">
+                        <p className="text-xs text-muted-foreground">
                           No gaps flagged against rubric.
                         </p>
                       )}

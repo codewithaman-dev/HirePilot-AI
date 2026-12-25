@@ -7,7 +7,7 @@ export function AdminTimeSeriesChart({
   title,
   subtitle,
   points,
-  accentClass = "bg-[#635BFF]",
+  accentClass = "bg-hp-accent",
 }: {
   title: string;
   subtitle: string;
@@ -24,22 +24,22 @@ export function AdminTimeSeriesChart({
   return (
     <section
       aria-label={title}
-      className="rounded-xl border border-[#E2E8F0] bg-white p-5"
+      className="rounded-xl border border-border bg-card p-5"
     >
       <div className="mb-4 flex items-start justify-between gap-3">
         <div>
-          <h2 className="text-sm font-medium text-[#101828]">{title}</h2>
-          <p className="mt-0.5 text-xs text-[#667085]">{subtitle}</p>
+          <h2 className="text-sm font-medium text-foreground">{title}</h2>
+          <p className="mt-0.5 text-xs text-muted-foreground">{subtitle}</p>
         </div>
         {windowPoints.length > 0 ? (
-          <span className="shrink-0 font-mono text-xs text-[#475467] tabular-nums">
+          <span className="shrink-0 font-mono text-xs text-muted-foreground tabular-nums">
             {totalVal.toLocaleString("en-US")} total
           </span>
         ) : null}
       </div>
 
       {windowPoints.length === 0 ? (
-        <p className="rounded-lg border border-dashed border-[#CBD5E1] bg-[#F8FAFC] p-6 text-center text-xs text-[#667085]">
+        <p className="rounded-lg border border-dashed border-border bg-background p-6 text-center text-xs text-muted-foreground">
           No recorded activity yet
         </p>
       ) : (
@@ -47,15 +47,15 @@ export function AdminTimeSeriesChart({
           <div
             role="img"
             aria-label={summaryLabel}
-            className="relative flex h-32 items-end gap-1.5 border-b border-[#E2E8F0] pb-2"
+            className="relative flex h-32 items-end gap-1.5 border-b border-border pb-2"
           >
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 border-t border-dashed border-[#F1F5F9]"
+              className="pointer-events-none absolute inset-x-0 top-0 border-t border-dashed border-muted"
             />
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-1/2 border-t border-dashed border-[#F1F5F9]"
+              className="pointer-events-none absolute inset-x-0 top-1/2 border-t border-dashed border-muted"
             />
             {windowPoints.map((point) => {
               const heightPct =
@@ -71,7 +71,7 @@ export function AdminTimeSeriesChart({
                   <div
                     className={cn(
                       "w-full max-w-[24px] rounded-t transition-opacity duration-150",
-                      heightPct > 0 ? accentClass : "h-0.5 bg-[#E2E8F0]"
+                      heightPct > 0 ? accentClass : "h-0.5 bg-border"
                     )}
                     style={heightPct > 0 ? { height: `${heightPct}%` } : undefined}
                   />
@@ -80,7 +80,7 @@ export function AdminTimeSeriesChart({
             })}
           </div>
           <p className="sr-only">{summaryLabel}</p>
-          <div className="flex items-center justify-between font-mono text-[11px] text-[#667085] tabular-nums">
+          <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-muted-foreground tabular-nums">
             <span>{firstDate}</span>
             <span>
               {maxVal === 0
@@ -100,7 +100,7 @@ export function AdminBarListChart({
   subtitle,
   items,
   emptyText = "No data recorded yet",
-  accentClass = "bg-[#14B8A6]",
+  accentClass = "bg-hp-teal",
 }: {
   title: string;
   subtitle: string;
@@ -113,15 +113,15 @@ export function AdminBarListChart({
   return (
     <section
       aria-label={title}
-      className="rounded-xl border border-[#E2E8F0] bg-white p-5"
+      className="rounded-xl border border-border bg-card p-5"
     >
       <div className="mb-4">
-        <h2 className="text-sm font-medium text-[#101828]">{title}</h2>
-        <p className="mt-0.5 text-xs text-[#667085]">{subtitle}</p>
+        <h2 className="text-sm font-medium text-foreground">{title}</h2>
+        <p className="mt-0.5 text-xs text-muted-foreground">{subtitle}</p>
       </div>
 
       {items.length === 0 ? (
-        <p className="rounded-lg border border-dashed border-[#CBD5E1] bg-[#F8FAFC] p-6 text-center text-xs text-[#667085]">
+        <p className="rounded-lg border border-dashed border-border bg-background p-6 text-center text-xs text-muted-foreground">
           {emptyText}
         </p>
       ) : (
@@ -134,13 +134,13 @@ export function AdminBarListChart({
             return (
               <li key={item.label} className="space-y-1">
                 <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="truncate font-mono text-[#1D2939]">
+                  <span className="truncate font-mono text-foreground">
                     {item.label}
                   </span>
-                  <span className="shrink-0 font-mono text-[#101828] tabular-nums">
+                  <span className="shrink-0 font-mono text-foreground tabular-nums">
                     {item.count.toLocaleString("en-US")}
                     {item.detail ? (
-                      <span className="ml-1.5 font-sans text-[11px] text-[#667085]">
+                      <span className="ml-1.5 font-sans text-xs text-muted-foreground">
                         {item.detail}
                       </span>
                     ) : null}
@@ -152,7 +152,7 @@ export function AdminBarListChart({
                   aria-valuenow={item.count}
                   aria-valuemin={0}
                   aria-valuemax={Math.max(1, maxVal)}
-                  className="h-1.5 w-full overflow-hidden rounded-full bg-[#F1F5F9]"
+                  className="h-1.5 w-full overflow-hidden rounded-full bg-muted"
                 >
                   <div
                     className={cn("h-full rounded-full", accentClass)}

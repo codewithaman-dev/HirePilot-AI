@@ -6,6 +6,7 @@ import { Eye, Loader2, Search, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 
 import { AdminShell } from "@/components/admin/admin-shell";
+import { MobileCardList } from "@/components/shared/mobile-card-list";
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -197,13 +198,13 @@ export default function AdminUsersPage() {
       title="Users"
       description="Inspect accounts, manage organization roles, and suspend or reactivate users"
     >
-      <div className="flex flex-wrap items-center gap-2.5">
-        <div className="relative min-w-[220px] flex-1 sm:max-w-xs">
+      <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
+        <div className="relative w-full sm:w-auto sm:min-w-[200px] sm:flex-1 sm:max-w-xs">
           <label htmlFor="admin-users-search" className="sr-only">
             Search users by email or name
           </label>
           <Search
-            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#667085]"
+            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
             aria-hidden="true"
           />
           <Input
@@ -214,11 +215,11 @@ export default function AdminUsersPage() {
               setPage(1);
             }}
             placeholder="Search email or name"
-            className="bg-white pl-9 text-sm"
+            className="bg-card pl-9 text-sm"
           />
         </div>
 
-        <div>
+        <div className="w-full sm:w-[152px]">
           <label htmlFor="admin-users-status" className="sr-only">
             Filter by account status
           </label>
@@ -231,7 +232,7 @@ export default function AdminUsersPage() {
           >
             <SelectTrigger
               id="admin-users-status"
-              className="w-[152px] bg-white text-xs"
+              className="w-full bg-card text-xs"
             >
               <SelectValue />
             </SelectTrigger>
@@ -243,7 +244,7 @@ export default function AdminUsersPage() {
           </Select>
         </div>
 
-        <div>
+        <div className="w-full sm:w-[160px]">
           <label htmlFor="admin-users-role" className="sr-only">
             Filter by platform role
           </label>
@@ -256,7 +257,7 @@ export default function AdminUsersPage() {
           >
             <SelectTrigger
               id="admin-users-role"
-              className="w-[160px] bg-white text-xs"
+              className="w-full bg-card text-xs"
             >
               <SelectValue />
             </SelectTrigger>
@@ -279,7 +280,7 @@ export default function AdminUsersPage() {
               setSuperFilter("all");
               setPage(1);
             }}
-            className="h-9 text-xs text-[#475467]"
+            className="h-10 text-xs text-muted-foreground sm:h-9"
           >
             Clear filters
           </Button>
@@ -291,10 +292,10 @@ export default function AdminUsersPage() {
       ) : usersQuery.isError ? (
         <div
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 p-5 text-sm text-red-800"
+          className="rounded-xl border border-hp-error/30 bg-hp-error-soft p-5 text-sm text-hp-error-text"
         >
           <p className="font-medium">Unable to load users</p>
-          <p className="mt-1 text-xs text-red-700">
+          <p className="mt-1 text-xs">
             {usersQuery.error instanceof ApiError
               ? usersQuery.error.message
               : "Please try again"}
@@ -304,17 +305,104 @@ export default function AdminUsersPage() {
             size="sm"
             variant="outline"
             onClick={() => void usersQuery.refetch()}
-            className="mt-3 border-red-200 bg-white text-red-700 hover:bg-red-100"
+            className="mt-3"
           >
             Retry
           </Button>
         </div>
       ) : (
         <div className="space-y-3">
-          <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white">
+          <div className="md:hidden">
+            <MobileCardList
+              items={users}
+              keyExtractor={(user) => user.id}
+              emptyMessage="No users match the current filters"
+              renderItem={(user) => {
+                const isSelf = user.id === currentUserId;
+                const nextStatus =
+                  user.account_status === "active" ? "suspended" : "active";
+                return (
+                  <div className="space-y-3 text-xs">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="truncate font-medium text-foreground">
+                          {user.full_name ?? "Unnamed user"}
+                        </p>
+                        <p className="truncate font-mono text-xs text-muted-foreground">
+                          {user.email ?? user.id.slice(0, 8)}
+                        </p>
+                      </div>
+                      <Badge
+                        variant={
+                          user.account_status === "suspended"
+                            ? "destructive"
+                            : "teal"
+                        }
+                      >
+                        {user.account_status}
+                      </Badge>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2 text-muted-foreground">
+                      {user.is_super_admin ? (
+                        <Badge variant="teal" className="gap-1">
+                          <ShieldCheck className="size-3" aria-hidden="true" />
+                          Super Admin
+                        </Badge>
+                      ) : null}
+                      <span className="tabular-nums">
+                        Orgs: {user.organization_count || user.memberships.length}
+                      </span>
+                      <span>
+                        {formatDateInTimezone(user.created_at, "UTC")}
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        onClick={() => {
+                          setSelectedUserId(user.id);
+                          setDetailOpen(true);
+                        }}
+                        className="h-10 flex-1 text-xs"
+                      >
+                        <Eye className="size-3.5" aria-hidden="true" />
+                        View
+                      </Button>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        disabled={isSelf && nextStatus === "suspended"}
+                        title={
+                          isSelf && nextStatus === "suspended"
+                            ? "You cannot suspend your own account"
+                            : undefined
+                        }
+                        onClick={() => {
+                          setConfirmUser(user);
+                          setConfirmNextStatus(nextStatus);
+                        }}
+                        className={
+                          nextStatus === "suspended"
+                            ? "h-10 flex-1 border-hp-error/30 text-xs text-hp-error-text hover:bg-hp-error-soft"
+                            : "h-10 flex-1 border-hp-teal/30 text-xs text-hp-teal-text hover:bg-hp-teal-soft"
+                        }
+                      >
+                        {nextStatus === "suspended" ? "Suspend" : "Activate"}
+                      </Button>
+                    </div>
+                  </div>
+                );
+              }}
+            />
+          </div>
+
+          <div className="hidden overflow-x-auto rounded-xl border border-border bg-card md:block">
             <Table>
               <TableHeader>
-                <TableRow className="bg-[#F8FAFC]">
+                <TableRow className="bg-background">
                   <TableHead>User</TableHead>
                   <TableHead>Status</TableHead>
                   <TableHead>Organizations</TableHead>
@@ -327,7 +415,7 @@ export default function AdminUsersPage() {
                   <TableRow>
                     <TableCell
                       colSpan={5}
-                      className="py-10 text-center text-xs text-[#667085]"
+                      className="py-10 text-center text-xs text-muted-foreground"
                     >
                       No users match the current filters
                     </TableCell>
@@ -342,18 +430,15 @@ export default function AdminUsersPage() {
                         <TableCell>
                           <div className="flex items-center gap-2">
                             <div className="min-w-0">
-                              <p className="truncate font-medium text-[#101828]">
+                              <p className="truncate font-medium text-foreground">
                                 {user.full_name ?? "Unnamed user"}
                               </p>
-                              <p className="truncate font-mono text-[11px] text-[#667085]">
+                              <p className="truncate font-mono text-xs text-muted-foreground">
                                 {user.email ?? user.id.slice(0, 8)}
                               </p>
                             </div>
                             {user.is_super_admin ? (
-                              <Badge
-                                variant="outline"
-                                className="gap-1 border-[#14B8A6]/30 bg-[#14B8A6]/10 text-[11px] text-[#0F766E]"
-                              >
+                              <Badge variant="teal" className="gap-1">
                                 <ShieldCheck className="size-3" aria-hidden="true" />
                                 Super Admin
                               </Badge>
@@ -362,20 +447,19 @@ export default function AdminUsersPage() {
                         </TableCell>
                         <TableCell>
                           <Badge
-                            variant="outline"
-                            className={
+                            variant={
                               user.account_status === "suspended"
-                                ? "border-red-200 bg-red-50 text-red-700"
-                                : "border-[#14B8A6]/30 bg-[#14B8A6]/10 text-[#0F766E]"
+                                ? "destructive"
+                                : "teal"
                             }
                           >
                             {user.account_status}
                           </Badge>
                         </TableCell>
-                        <TableCell className="text-xs text-[#475467] tabular-nums">
+                        <TableCell className="text-xs text-muted-foreground tabular-nums">
                           {user.organization_count || user.memberships.length}
                         </TableCell>
-                        <TableCell className="text-xs text-[#667085]">
+                        <TableCell className="text-xs text-muted-foreground">
                           {formatDateInTimezone(user.created_at, "UTC")}
                         </TableCell>
                         <TableCell className="text-right">
@@ -409,8 +493,8 @@ export default function AdminUsersPage() {
                               }}
                               className={
                                 nextStatus === "suspended"
-                                  ? "h-8 border-red-200 text-xs text-red-700 hover:bg-red-50"
-                                  : "h-8 border-[#14B8A6]/30 text-xs text-[#0F766E] hover:bg-[#14B8A6]/10"
+                                  ? "h-8 border-hp-error/30 text-xs text-hp-error-text hover:bg-hp-error-soft"
+                                  : "h-8 border-hp-teal/30 text-xs text-hp-teal-text hover:bg-hp-teal-soft"
                               }
                             >
                               {nextStatus === "suspended"
@@ -429,7 +513,7 @@ export default function AdminUsersPage() {
 
           <nav
             aria-label="Users pagination"
-            className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#667085]"
+            className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground"
           >
             <span className="tabular-nums">
               {total} total {total === 1 ? "user" : "users"} · Page {page} of{" "}
@@ -442,7 +526,7 @@ export default function AdminUsersPage() {
                 variant="outline"
                 disabled={page <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="h-8 text-xs"
+                className="h-10 text-xs md:h-8"
               >
                 Previous
               </Button>
@@ -452,7 +536,7 @@ export default function AdminUsersPage() {
                 variant="outline"
                 disabled={page >= totalPages}
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                className="h-8 text-xs"
+                className="h-10 text-xs md:h-8"
               >
                 Next
               </Button>
@@ -463,7 +547,7 @@ export default function AdminUsersPage() {
 
       <Sheet open={detailOpen} onOpenChange={setDetailOpen}>
         <SheetContent side="right" className="flex w-full flex-col p-0 sm:max-w-lg">
-          <SheetHeader className="border-b border-[#E2E8F0] px-5 py-4">
+          <SheetHeader className="border-b border-border px-5 py-4">
             <SheetTitle className="text-base">
               {detail?.full_name ?? "User details"}
             </SheetTitle>
@@ -472,47 +556,47 @@ export default function AdminUsersPage() {
             </SheetDescription>
           </SheetHeader>
 
-          <ScrollArea className="flex-1 min-h-0">
+          <ScrollArea className="min-h-0 flex-1">
             {detailQuery.isLoading ? (
-              <div className="flex items-center justify-center py-16 text-sm text-[#667085]">
+              <div className="flex items-center justify-center py-16 text-sm text-muted-foreground">
                 <Loader2 className="mr-2 size-4 animate-spin" aria-hidden="true" />
                 Loading user details...
               </div>
             ) : detail ? (
               <div className="space-y-5 p-5">
-                <dl className="grid grid-cols-2 gap-3 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 text-xs">
+                <dl className="grid grid-cols-2 gap-3 rounded-lg border border-border bg-background p-3.5 text-xs">
                   <div>
-                    <dt className="text-[#667085]">Account status</dt>
-                    <dd className="mt-0.5 font-medium capitalize text-[#101828]">
+                    <dt className="text-muted-foreground">Account status</dt>
+                    <dd className="mt-0.5 font-medium capitalize text-foreground">
                       {detail.account_status}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[#667085]">Platform privilege</dt>
-                    <dd className="mt-0.5 font-medium text-[#101828]">
+                    <dt className="text-muted-foreground">Platform privilege</dt>
+                    <dd className="mt-0.5 font-medium text-foreground">
                       {detail.is_super_admin ? "Super Admin" : "Standard"}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[#667085]">Created</dt>
-                    <dd className="mt-0.5 text-[#1D2939]">
+                    <dt className="text-muted-foreground">Created</dt>
+                    <dd className="mt-0.5 text-foreground">
                       {formatDateInTimezone(detail.created_at, "UTC")}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[#667085]">Last active</dt>
-                    <dd className="mt-0.5 text-[#1D2939]">
+                    <dt className="text-muted-foreground">Last active</dt>
+                    <dd className="mt-0.5 text-foreground">
                       {formatDateInTimezone(detail.last_active_at, "UTC")}
                     </dd>
                   </div>
                 </dl>
 
                 <div className="space-y-2">
-                  <h2 className="text-xs font-semibold text-[#101828]">
+                  <h2 className="text-xs font-semibold text-foreground">
                     Organization memberships
                   </h2>
                   {detail.memberships.length === 0 ? (
-                    <p className="text-xs text-[#667085]">
+                    <p className="text-xs text-muted-foreground">
                       No organization memberships
                     </p>
                   ) : (
@@ -523,17 +607,17 @@ export default function AdminUsersPage() {
                         return (
                           <li
                             key={m.organization_id}
-                            className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#E2E8F0] bg-white p-3"
+                            className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-card p-3"
                           >
                             <div className="min-w-0">
-                              <p className="truncate text-xs font-medium text-[#101828]">
+                              <p className="truncate text-xs font-medium text-foreground">
                                 {orgLabel}
                               </p>
-                              <p className="font-mono text-[11px] text-[#667085]">
+                              <p className="font-mono text-xs text-muted-foreground">
                                 {m.organization_id.slice(0, 8)}
                               </p>
                             </div>
-                            <div>
+                            <div className="w-full sm:w-auto">
                               <label htmlFor={selectId} className="sr-only">
                                 Role in {orgLabel}
                               </label>
@@ -558,7 +642,7 @@ export default function AdminUsersPage() {
                                 <SelectTrigger
                                   id={selectId}
                                   size="sm"
-                                  className="h-8 w-[148px] text-xs"
+                                  className="h-9 w-full text-xs sm:h-8 sm:w-[148px]"
                                 >
                                   <SelectValue />
                                 </SelectTrigger>
@@ -579,21 +663,21 @@ export default function AdminUsersPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <h2 className="text-xs font-semibold text-[#101828]">
+                  <h2 className="text-xs font-semibold text-foreground">
                     Recent audit events
                   </h2>
                   {detail.recent_audit.length === 0 ? (
-                    <p className="text-xs text-[#667085]">
+                    <p className="text-xs text-muted-foreground">
                       No audit events recorded for this user.
                     </p>
                   ) : (
-                    <ul className="divide-y divide-[#F1F5F9] rounded-lg border border-[#E2E8F0] bg-white px-3">
+                    <ul className="divide-y divide-border rounded-lg border border-border bg-card px-3">
                       {detail.recent_audit.map((entry) => (
                         <li key={entry.id} className="py-2 text-xs">
-                          <p className="font-medium text-[#101828]">
+                          <p className="break-all font-medium text-foreground">
                             {entry.action}
                           </p>
-                          <p className="text-[11px] text-[#667085]">
+                          <p className="text-xs text-muted-foreground">
                             {entry.outcome} ·{" "}
                             {formatDateInTimezone(entry.created_at, "UTC")}
                           </p>
@@ -634,13 +718,11 @@ export default function AdminUsersPage() {
             </AlertDialogCancel>
             <Button
               type="button"
+              variant={
+                confirmNextStatus === "suspended" ? "destructive" : "accent"
+              }
               disabled={updatingStatus}
               onClick={() => void handleConfirmStatus()}
-              className={
-                confirmNextStatus === "suspended"
-                  ? "bg-red-600 text-white hover:bg-red-700"
-                  : "bg-[#635BFF] text-white hover:bg-[#5248E5]"
-              }
             >
               {updatingStatus ? (
                 <Loader2 className="size-4 animate-spin" aria-hidden="true" />
@@ -672,9 +754,9 @@ export default function AdminUsersPage() {
             <AlertDialogCancel disabled={updatingRole}>Cancel</AlertDialogCancel>
             <Button
               type="button"
+              variant="accent"
               disabled={updatingRole}
               onClick={() => void handleConfirmRoleChange()}
-              className="bg-[#635BFF] text-white hover:bg-[#5248E5]"
             >
               {updatingRole ? (
                 <Loader2 className="size-4 animate-spin" aria-hidden="true" />

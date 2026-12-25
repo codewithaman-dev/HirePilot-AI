@@ -32,11 +32,11 @@ export interface ToolActivityTimelineProps {
 function StatusIcon({ status }: { status: ToolStepStatus }) {
   switch (status) {
     case "completed":
-      return <CheckCircle2 className="size-3.5 text-[#0F766E]" aria-hidden="true" />;
+      return <CheckCircle2 className="size-3.5 text-hp-teal-text" aria-hidden="true" />;
     case "running":
       return (
         <Loader2
-          className="size-3.5 animate-spin text-[#635BFF]"
+          className="size-3.5 animate-spin text-hp-accent-text"
           aria-hidden="true"
         />
       );
@@ -50,23 +50,23 @@ function StatusIcon({ status }: { status: ToolStepStatus }) {
       return <AlertCircle className="size-3.5 text-red-600" aria-hidden="true" />;
     case "pending":
     default:
-      return <Clock className="size-3.5 text-[#667085]" aria-hidden="true" />;
+      return <Clock className="size-3.5 text-muted-foreground" aria-hidden="true" />;
   }
 }
 
 function statusBadgeClass(tone: ReturnType<typeof getToolStatusMeta>["tone"]) {
   switch (tone) {
     case "teal":
-      return "border-[#14B8A6]/30 bg-[#14B8A6]/10 text-[#0F766E]";
+      return "border-hp-teal/30 bg-hp-teal-soft text-hp-teal-text";
     case "indigo":
-      return "border-[#635BFF]/30 bg-[#635BFF]/10 text-[#635BFF]";
+      return "border-hp-accent/30 bg-hp-accent-soft text-hp-accent-text";
     case "amber":
       return "border-amber-200 bg-amber-50 text-amber-800";
     case "red":
       return "border-red-200 bg-red-50 text-red-700";
     case "slate":
     default:
-      return "border-[#E2E8F0] bg-[#F1F5F9] text-[#475467]";
+      return "border-border bg-muted text-muted-foreground";
   }
 }
 
@@ -121,7 +121,7 @@ export function ToolActivityTimeline({
     <section
       aria-label="Tool activity timeline"
       className={cn(
-        "rounded-lg border border-[#E2E8F0] bg-[#F8FAFC]",
+        "rounded-lg border border-border bg-background",
         className
       )}
     >
@@ -129,25 +129,25 @@ export function ToolActivityTimeline({
         type="button"
         onClick={() => setExpanded((prev) => !prev)}
         aria-expanded={expanded}
-        className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-xs transition-colors hover:bg-[#F1F5F9]/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#635BFF]/30 rounded-lg"
+        className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-xs transition-colors hover:bg-muted/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/30 rounded-lg"
       >
         <div className="flex flex-wrap items-center gap-2 min-w-0">
           {expanded ? (
-            <ChevronDown className="size-3.5 shrink-0 text-[#667085]" aria-hidden="true" />
+            <ChevronDown className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
           ) : (
-            <ChevronRight className="size-3.5 shrink-0 text-[#667085]" aria-hidden="true" />
+            <ChevronRight className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
           )}
-          <Wrench className="size-3.5 shrink-0 text-[#635BFF]" aria-hidden="true" />
-          <span className="font-semibold text-[#101828]">
+          <Wrench className="size-3.5 shrink-0 text-hp-accent-text" aria-hidden="true" />
+          <span className="font-semibold text-foreground">
             Tool activity
           </span>
-          <span className="font-mono text-[11px] text-[#667085] tabular-nums">
+          <span className="font-mono text-xs text-muted-foreground tabular-nums">
             ({items.length} {items.length === 1 ? "step" : "steps"})
           </span>
           {hasRunning ? (
             <Badge
               variant="outline"
-              className="h-5 gap-1 border-[#635BFF]/30 bg-[#635BFF]/10 text-[10px] text-[#635BFF]"
+              className="h-5 gap-1 border-hp-accent/30 bg-hp-accent-soft text-xs text-hp-accent-text"
             >
               <Loader2 className="size-2.5 animate-spin" aria-hidden="true" />
               Running
@@ -156,7 +156,7 @@ export function ToolActivityTimeline({
           {hasApproval ? (
             <Badge
               variant="outline"
-              className="h-5 border-amber-200 bg-amber-50 text-[10px] text-amber-800"
+              className="h-5 border-amber-200 bg-amber-50 text-xs text-amber-800"
             >
               Approval needed
             </Badge>
@@ -164,7 +164,7 @@ export function ToolActivityTimeline({
           {failedCount > 0 ? (
             <Badge
               variant="outline"
-              className="h-5 border-red-200 bg-red-50 text-[10px] text-red-700 tabular-nums"
+              className="h-5 border-red-200 bg-red-50 text-xs text-red-700 tabular-nums"
             >
               {failedCount} issue{failedCount === 1 ? "" : "s"}
             </Badge>
@@ -172,13 +172,13 @@ export function ToolActivityTimeline({
           {hasMock ? (
             <Badge
               variant="outline"
-              className="h-5 border-amber-200 bg-amber-50 text-[10px] text-amber-800"
+              className="h-5 border-amber-200 bg-amber-50 text-xs text-amber-800"
             >
               Mock provider
             </Badge>
           ) : null}
         </div>
-        <span className="shrink-0 text-[11px] font-medium text-[#667085]">
+        <span className="shrink-0 text-xs font-medium text-muted-foreground">
           {expanded ? "Hide" : "Inspect"}
         </span>
       </button>
@@ -194,7 +194,7 @@ export function ToolActivityTimeline({
           >
             <ol
               role="list"
-              className="space-y-1.5 border-t border-[#E2E8F0] px-3 py-2.5"
+              className="space-y-1.5 border-t border-border px-3 py-2.5"
             >
               {items.map((step) => {
                 const statusMeta = getToolStatusMeta(step.status);
@@ -210,7 +210,7 @@ export function ToolActivityTimeline({
                 return (
                   <li
                     key={step.id}
-                    className="rounded-md border border-[#E2E8F0] bg-white"
+                    className="rounded-md border border-border bg-card"
                   >
                     <button
                       type="button"
@@ -220,19 +220,19 @@ export function ToolActivityTimeline({
                       className={cn(
                         "flex w-full flex-wrap items-center justify-between gap-2 px-2.5 py-2 text-left text-xs rounded-md",
                         hasDetails
-                          ? "hover:bg-[#F8FAFC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#635BFF]/30"
+                          ? "hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/30"
                           : "cursor-default"
                       )}
                     >
                       <div className="flex items-center gap-2 min-w-0">
                         <StatusIcon status={step.status} />
-                        <span className="font-medium text-[#101828] truncate">
+                        <span className="font-medium text-foreground truncate">
                           {formatToolNameLabel(step.tool_name)}
                         </span>
                         <Badge
                           variant="outline"
                           className={cn(
-                            "h-[18px] px-1.5 text-[10px]",
+                            "h-[18px] px-1.5 text-xs",
                             statusBadgeClass(statusMeta.tone)
                           )}
                         >
@@ -241,14 +241,14 @@ export function ToolActivityTimeline({
                         {step.is_mock ? (
                           <Badge
                             variant="outline"
-                            className="h-[18px] border-amber-200 bg-amber-50 px-1.5 text-[10px] text-amber-800"
+                            className="h-[18px] border-amber-200 bg-amber-50 px-1.5 text-xs text-amber-800"
                           >
                             Mock
                           </Badge>
                         ) : null}
                       </div>
 
-                      <div className="flex items-center gap-2 text-[11px] text-[#667085] tabular-nums">
+                      <div className="flex items-center gap-2 text-xs text-muted-foreground tabular-nums">
                         {step.retries > 0 ? (
                           <span className="inline-flex items-center gap-0.5">
                             <RotateCw className="size-3" aria-hidden="true" />
@@ -271,7 +271,7 @@ export function ToolActivityTimeline({
                     </button>
 
                     {hasDetails && stepOpen ? (
-                      <div className="space-y-2 border-t border-[#F1F5F9] px-2.5 py-2 text-[11px]">
+                      <div className="space-y-2 border-t border-border px-2.5 py-2 text-xs">
                         {step.error ? (
                           <div
                             role="alert"
@@ -283,14 +283,14 @@ export function ToolActivityTimeline({
 
                         {argEntries.length > 0 ? (
                           <div>
-                            <p className="mb-1 font-medium text-[#475467]">
+                            <p className="mb-1 font-medium text-muted-foreground">
                               Arguments
                             </p>
                             <dl className="grid grid-cols-1 gap-1 sm:grid-cols-2">
                               {argEntries.map(([key, value]) => (
                                 <div key={key} className="min-w-0">
-                                  <dt className="text-[#667085]">{key}</dt>
-                                  <dd className="break-words font-mono text-[#1D2939]">
+                                  <dt className="text-muted-foreground">{key}</dt>
+                                  <dd className="break-words font-mono text-foreground">
                                     {value}
                                   </dd>
                                 </div>
@@ -301,14 +301,14 @@ export function ToolActivityTimeline({
 
                         {resultEntries.length > 0 ? (
                           <div>
-                            <p className="mb-1 font-medium text-[#475467]">
+                            <p className="mb-1 font-medium text-muted-foreground">
                               Result summary
                             </p>
                             <dl className="grid grid-cols-1 gap-1 sm:grid-cols-2">
                               {resultEntries.map(([key, value]) => (
                                 <div key={key} className="min-w-0">
-                                  <dt className="text-[#667085]">{key}</dt>
-                                  <dd className="break-words font-mono text-[#1D2939]">
+                                  <dt className="text-muted-foreground">{key}</dt>
+                                  <dd className="break-words font-mono text-foreground">
                                     {value}
                                   </dd>
                                 </div>
@@ -318,9 +318,9 @@ export function ToolActivityTimeline({
                         ) : null}
 
                         {step.provider ? (
-                          <p className="text-[#667085]">
+                          <p className="text-muted-foreground">
                             Provider:{" "}
-                            <span className="font-mono text-[#1D2939]">
+                            <span className="font-mono text-foreground">
                               {step.provider}
                             </span>
                             {step.is_mock

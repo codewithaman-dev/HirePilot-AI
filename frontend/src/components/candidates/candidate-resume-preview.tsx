@@ -193,14 +193,14 @@ export function CandidateResumePreview({
   if (!selectedResume) {
     return (
       <Card>
-        <CardHeader className="border-b border-[#E2E8F0]">
+        <CardHeader className="border-b border-border">
           <CardTitle className="text-base">Source Resume Preview</CardTitle>
           <CardDescription>
             Private signed-URL viewer &amp; extracted document text
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="rounded-lg border border-dashed border-[#E2E8F0] bg-[#F8FAFC] p-6 text-center text-sm text-[#667085]">
+          <div className="rounded-lg border border-dashed border-border bg-background p-6 text-center text-sm text-muted-foreground">
             No source resume file is linked to this candidate record.
           </div>
         </CardContent>
@@ -210,11 +210,11 @@ export function CandidateResumePreview({
 
   return (
     <Card className="overflow-hidden">
-      <CardHeader className="border-b border-[#E2E8F0]">
+      <CardHeader className="border-b border-border">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="min-w-0">
             <CardTitle className="flex items-center gap-2 text-base">
-              <FileText className="size-4 text-[#635BFF]" aria-hidden="true" />
+              <FileText className="size-4 text-hp-accent-text" aria-hidden="true" />
               Source Resume Preview
             </CardTitle>
             <CardDescription className="truncate">
@@ -255,17 +255,17 @@ export function CandidateResumePreview({
       </CardHeader>
 
       <CardContent className="space-y-4">
-        <div className="grid grid-cols-2 gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-xs">
+        <div className="grid grid-cols-2 gap-2 rounded-lg border border-border bg-background p-3 text-xs">
           <div>
-            <p className="text-[#667085]">Extraction Method</p>
-            <p className="font-medium text-[#101828]">
+            <p className="text-muted-foreground">Extraction Method</p>
+            <p className="font-medium text-foreground">
               {selectedResume.extraction_method || "—"}
               {selectedResume.is_scanned ? " (Scanned)" : ""}
             </p>
           </div>
           <div>
-            <p className="text-[#667085]">OCR / Pages</p>
-            <p className="font-medium text-[#101828]">
+            <p className="text-muted-foreground">OCR / Pages</p>
+            <p className="font-medium text-foreground">
               {selectedResume.ocr_status || "not_needed"}
               {typeof selectedResume.page_count === "number"
                 ? ` · ${selectedResume.page_count}p`
@@ -273,8 +273,8 @@ export function CandidateResumePreview({
             </p>
           </div>
           <div>
-            <p className="text-[#667085]">Characters / Retries</p>
-            <p className="font-medium text-[#101828]">
+            <p className="text-muted-foreground">Characters / Retries</p>
+            <p className="font-medium text-foreground">
               {typeof selectedResume.char_count === "number"
                 ? `${selectedResume.char_count.toLocaleString()} chars`
                 : "—"}{" "}
@@ -282,8 +282,8 @@ export function CandidateResumePreview({
             </p>
           </div>
           <div>
-            <p className="text-[#667085]">Processed</p>
-            <p className="font-medium text-[#101828]">
+            <p className="text-muted-foreground">Processed</p>
+            <p className="font-medium text-foreground">
               {formatShortDateTime(
                 selectedResume.processing_completed_at ??
                   selectedResume.created_at
@@ -380,7 +380,7 @@ export function CandidateResumePreview({
               href={signedData.signed_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-xs font-medium text-[#635BFF] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-medium text-hp-accent-text hover:underline"
             >
               Open in tab
               <ExternalLink className="size-3" aria-hidden="true" />
@@ -411,8 +411,8 @@ export function CandidateResumePreview({
 
           <TabsContent value="document" className="mt-3">
             {loadingUrl ? (
-              <div className="flex h-80 items-center justify-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-xs text-[#667085]">
-                <Loader2 className="mr-2 size-4 animate-spin text-[#635BFF]" />
+              <div className="flex h-80 items-center justify-center rounded-lg border border-border bg-background text-xs text-muted-foreground">
+                <Loader2 className="mr-2 size-4 animate-spin text-hp-accent-text" />
                 Generating short-lived signed URL...
               </div>
             ) : urlError ? (
@@ -421,7 +421,7 @@ export function CandidateResumePreview({
                 <p className="mt-1">{urlError}</p>
               </div>
             ) : isPdf && signedData?.signed_url ? (
-              <div className="overflow-hidden rounded-lg border border-[#E2E8F0] bg-[#F8FAFC]">
+              <div className="overflow-hidden rounded-lg border border-border bg-background">
                 <iframe
                   src={signedData.signed_url}
                   title={`Resume preview for ${selectedResume.file_name}`}
@@ -429,11 +429,11 @@ export function CandidateResumePreview({
                 />
               </div>
             ) : (
-              <div className="space-y-3 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-5 text-center">
+              <div className="space-y-3 rounded-lg border border-border bg-background p-5 text-center">
                 <Badge variant="secondary">DOCX Document</Badge>
-                <p className="text-xs leading-relaxed text-[#667085]">
+                <p className="text-xs leading-relaxed text-muted-foreground">
                   Browsers cannot render DOCX binaries inline inside an iframe. Switch to the{" "}
-                  <strong className="text-[#101828]">Extracted Text</strong> tab to review the parsed document content, or download the original file via the private signed URL.
+                  <strong className="text-foreground">Extracted Text</strong> tab to review the parsed document content, or download the original file via the private signed URL.
                 </p>
                 <div className="flex justify-center gap-2">
                   <Button
@@ -465,20 +465,20 @@ export function CandidateResumePreview({
 
           <TabsContent value="text" className="mt-3">
             {selectedResume.raw_text ? (
-              <ScrollArea className="h-[520px] rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-4">
-                <pre className="font-mono text-xs leading-relaxed whitespace-pre-wrap text-[#1D2939]">
+              <ScrollArea className="h-[520px] rounded-lg border border-border bg-background p-4">
+                <pre className="font-mono text-xs leading-relaxed whitespace-pre-wrap text-foreground">
                   {selectedResume.raw_text}
                 </pre>
               </ScrollArea>
             ) : (
-              <div className="rounded-lg border border-dashed border-[#E2E8F0] bg-[#F8FAFC] p-6 text-center text-xs text-[#667085]">
+              <div className="rounded-lg border border-dashed border-border bg-background p-6 text-center text-xs text-muted-foreground">
                 No extracted text was stored for this document.
               </div>
             )}
           </TabsContent>
         </Tabs>
 
-        <p className="text-[11px] text-[#667085]">
+        <p className="text-xs text-muted-foreground">
           Files are stored in a private tenant-isolated bucket and accessed only via short-lived signed URLs ({signedData?.expires_in ?? 300}s TTL).
         </p>
       </CardContent>

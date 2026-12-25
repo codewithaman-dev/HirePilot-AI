@@ -26,10 +26,10 @@ import { cn } from "@/lib/utils";
 const SCORE_BUCKETS = ["0-49", "50-69", "70-84", "85-100"] as const;
 
 const BUCKET_COLORS: Record<string, string> = {
-  "0-49": "bg-[#94A3B8]",
-  "50-69": "bg-[#F59E0B]",
-  "70-84": "bg-[#635BFF]",
-  "85-100": "bg-[#14B8A6]",
+  "0-49": "bg-muted-foreground/60",
+  "50-69": "bg-hp-warning",
+  "70-84": "bg-hp-accent",
+  "85-100": "bg-hp-teal",
 };
 
 export function MatchingActivityCharts({
@@ -66,7 +66,7 @@ export function MatchingActivityCharts({
 
   return (
     <Card className="h-full">
-      <CardHeader className="border-b border-[#E2E8F0]">
+      <CardHeader className="border-b border-border">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <CardTitle className="text-base">
@@ -81,20 +81,20 @@ export function MatchingActivityCharts({
       </CardHeader>
       <CardContent className="space-y-6">
         <div className="space-y-3">
-          <div className="flex items-center justify-between text-xs font-medium text-[#667085]">
+          <div className="flex items-center justify-between text-xs font-medium text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">
-              <Target className="size-3.5 text-[#635BFF]" aria-hidden="true" />
+              <Target className="size-3.5 text-hp-accent-text" aria-hidden="true" />
               Match score buckets
             </span>
             <span className="tabular-nums">{totalMatches} scored</span>
           </div>
 
           {totalMatches === 0 ? (
-            <div className="rounded-lg border border-dashed border-[#E2E8F0] bg-[#F8FAFC] p-4 text-center">
-              <p className="text-xs font-medium text-[#101828]">
+            <div className="rounded-lg border border-dashed border-border bg-background p-4 text-center">
+              <p className="text-xs font-medium text-foreground">
                 No match scores recorded in this window
               </p>
-              <p className="mt-0.5 text-[11px] text-[#667085]">
+              <p className="mt-0.5 text-xs text-muted-foreground">
                 Score buckets (0-49, 50-69, 70-84, 85-100) populate once candidates are evaluated against job rubrics.
               </p>
             </div>
@@ -110,10 +110,10 @@ export function MatchingActivityCharts({
                     key={item.bucket}
                     className="flex flex-col items-center gap-1.5"
                   >
-                    <span className="font-mono text-xs font-semibold text-[#101828]">
+                    <span className="font-mono text-xs font-semibold text-foreground">
                       {item.count}
                     </span>
-                    <div className="flex h-24 w-full items-end rounded-md bg-[#F8FAFC] p-1.5">
+                    <div className="flex h-24 w-full items-end rounded-md bg-background p-1.5">
                       <motion.div
                         initial={{ height: 0 }}
                         animate={{ height: `${barHeightPct}%` }}
@@ -124,11 +124,11 @@ export function MatchingActivityCharts({
                         }}
                         className={cn(
                           "w-full rounded-sm",
-                          BUCKET_COLORS[item.bucket] ?? "bg-[#635BFF]"
+                          BUCKET_COLORS[item.bucket] ?? "bg-hp-accent"
                         )}
                       />
                     </div>
-                    <span className="text-[11px] font-medium text-[#667085]">
+                    <span className="text-xs font-medium text-muted-foreground">
                       {item.bucket}
                     </span>
                   </div>
@@ -138,10 +138,10 @@ export function MatchingActivityCharts({
           )}
         </div>
 
-        <div className="space-y-3 border-t border-[#E2E8F0] pt-4">
-          <div className="flex items-center justify-between text-xs font-medium text-[#667085]">
+        <div className="space-y-3 border-t border-border pt-4">
+          <div className="flex items-center justify-between text-xs font-medium text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">
-              <BarChart3 className="size-3.5 text-[#14B8A6]" aria-hidden="true" />
+              <BarChart3 className="size-3.5 text-hp-teal-text" aria-hidden="true" />
               {isBucketed
                 ? `Activity timeline (${activitySeries.length}d · weekly bins)`
                 : `Daily activity (${activitySeries.length || 0}d)`}
@@ -150,17 +150,17 @@ export function MatchingActivityCharts({
           </div>
 
           {activityBars.length === 0 || totalActivityEvents === 0 ? (
-            <div className="rounded-lg border border-dashed border-[#E2E8F0] bg-[#F8FAFC] p-4 text-center">
-              <p className="text-xs font-medium text-[#101828]">
+            <div className="rounded-lg border border-dashed border-border bg-background p-4 text-center">
+              <p className="text-xs font-medium text-foreground">
                 No activity events in selected range
               </p>
-              <p className="mt-0.5 text-[11px] text-[#667085]">
+              <p className="mt-0.5 text-xs text-muted-foreground">
                 New candidates, rubric matches, and AI runs will appear as activity bars.
               </p>
             </div>
           ) : (
             <div className="space-y-2.5">
-              <div className="flex h-24 items-end gap-1 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-2.5">
+              <div className="flex h-24 items-end gap-1 rounded-lg border border-border bg-background p-2.5">
                 {activityBars.map((bar, idx) => {
                   const heightPct = Math.max(
                     Math.round((bar.total / maxBarTotal) * 100),
@@ -188,10 +188,10 @@ export function MatchingActivityCharts({
                         className={cn(
                           "w-full rounded-xs transition-colors",
                           isSelected
-                            ? "bg-[#101828]"
+                            ? "bg-primary"
                             : bar.total > 0
-                              ? "bg-[#635BFF] group-hover:bg-[#5249F5]"
-                              : "bg-[#E2E8F0]"
+                              ? "bg-hp-accent group-hover:bg-hp-accent-hover"
+                              : "bg-border"
                         )}
                       />
                     </button>
@@ -199,10 +199,10 @@ export function MatchingActivityCharts({
                 })}
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#667085]">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
                 <span>{formatShortDate(activityBars[0]?.startDate)}</span>
                 {selectedBar ? (
-                  <span className="font-medium text-[#101828]">
+                  <span className="font-medium text-foreground">
                     {selectedBar.label}: {selectedBar.candidates} candidates ·{" "}
                     {selectedBar.matches} matches · {selectedBar.agent_runs}{" "}
                     AI runs

@@ -51,6 +51,7 @@ export default function OverviewPage() {
       ) : !workspace.configured ? (
         <div className="space-y-6">
           <EmptyState
+            headingAs="h1"
             icon={Lock}
             badge="Configuration Required"
             title="Connect Supabase to activate your workspace overview"
@@ -88,6 +89,7 @@ export default function OverviewPage() {
       ) : !workspace.user ? (
         <div className="space-y-6">
           <EmptyState
+            headingAs="h1"
             icon={ShieldCheck}
             badge="Authentication Required"
             title="Sign in to view your workspace overview"
@@ -127,6 +129,7 @@ export default function OverviewPage() {
         </div>
       ) : workspace.needsOnboarding ? (
         <EmptyState
+          headingAs="h1"
           icon={ShieldCheck}
           badge="Onboarding Step"
           title="Create your organization workspace"

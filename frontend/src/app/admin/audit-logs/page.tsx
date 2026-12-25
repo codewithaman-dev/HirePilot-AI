@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Search } from "lucide-react";
 
 import { AdminShell } from "@/components/admin/admin-shell";
+import { MobileCardList } from "@/components/shared/mobile-card-list";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -70,13 +71,13 @@ export default function AdminAuditLogsPage() {
       title="Audit logs"
       description="Immutable, redacted platform and workspace audit trail"
     >
-      <div className="flex flex-wrap items-center gap-2.5">
-        <div className="relative min-w-[220px] flex-1 sm:max-w-xs">
+      <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
+        <div className="relative w-full sm:w-auto sm:min-w-[200px] sm:flex-1 sm:max-w-xs">
           <label htmlFor="admin-audit-action" className="sr-only">
             Filter audit logs by action
           </label>
           <Search
-            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#667085]"
+            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
             aria-hidden="true"
           />
           <Input
@@ -87,10 +88,10 @@ export default function AdminAuditLogsPage() {
               setPage(1);
             }}
             placeholder="Filter by action"
-            className="bg-white pl-9 text-sm"
+            className="bg-card pl-9 text-sm"
           />
         </div>
-        <div>
+        <div className="w-full sm:w-[152px]">
           <label htmlFor="admin-audit-outcome" className="sr-only">
             Filter audit logs by outcome
           </label>
@@ -103,7 +104,7 @@ export default function AdminAuditLogsPage() {
           >
             <SelectTrigger
               id="admin-audit-outcome"
-              className="w-[152px] bg-white text-xs"
+              className="w-full bg-card text-xs"
             >
               <SelectValue />
             </SelectTrigger>
@@ -125,7 +126,7 @@ export default function AdminAuditLogsPage() {
               setOutcomeFilter("all");
               setPage(1);
             }}
-            className="h-9 text-xs text-[#475467]"
+            className="h-10 text-xs text-muted-foreground sm:h-9"
           >
             Clear filters
           </Button>
@@ -137,10 +138,10 @@ export default function AdminAuditLogsPage() {
       ) : query.isError ? (
         <div
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 p-5 text-sm text-red-800"
+          className="rounded-xl border border-hp-error/30 bg-hp-error-soft p-5 text-sm text-hp-error-text"
         >
           <p className="font-medium">Unable to load audit logs</p>
-          <p className="mt-1 text-xs text-red-700">
+          <p className="mt-1 text-xs">
             {query.error instanceof ApiError
               ? query.error.message
               : "Please try again"}
@@ -150,17 +151,56 @@ export default function AdminAuditLogsPage() {
             size="sm"
             variant="outline"
             onClick={() => void query.refetch()}
-            className="mt-3 border-red-200 bg-white text-red-700 hover:bg-red-100"
+            className="mt-3"
           >
             Retry
           </Button>
         </div>
       ) : (
         <div className="space-y-3">
-          <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white">
+          <div className="md:hidden">
+            <MobileCardList
+              items={items}
+              keyExtractor={(entry) => entry.id}
+              emptyMessage="No audit entries match the current filters."
+              renderItem={(entry) => (
+                <div className="space-y-2 text-xs">
+                  <p className="break-all font-mono font-medium text-foreground">
+                    {entry.action}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <Badge
+                      variant={entry.scope === "platform" ? "accent" : "secondary"}
+                    >
+                      {entry.scope}
+                    </Badge>
+                    <Badge
+                      variant={
+                        entry.outcome === "failure" || entry.outcome === "denied"
+                          ? "destructive"
+                          : "teal"
+                      }
+                    >
+                      {entry.outcome}
+                    </Badge>
+                  </div>
+                  <p className="text-muted-foreground">
+                    {entry.actor_email ?? entry.actor_id?.slice(0, 8) ?? "System"} ·{" "}
+                    {entry.target_type}
+                    {entry.target_id ? ` (${entry.target_id.slice(0, 8)})` : ""}
+                  </p>
+                  <p className="font-mono text-xs text-muted-foreground tabular-nums">
+                    {formatDateInTimezone(entry.created_at, "UTC")}
+                  </p>
+                </div>
+              )}
+            />
+          </div>
+
+          <div className="hidden overflow-x-auto rounded-xl border border-border bg-card md:block">
             <Table>
               <TableHeader>
-                <TableRow className="bg-[#F8FAFC]">
+                <TableRow className="bg-background">
                   <TableHead>Action</TableHead>
                   <TableHead>Scope</TableHead>
                   <TableHead>Actor</TableHead>
@@ -174,7 +214,7 @@ export default function AdminAuditLogsPage() {
                   <TableRow>
                     <TableCell
                       colSpan={6}
-                      className="py-10 text-center text-xs text-[#667085]"
+                      className="py-10 text-center text-xs text-muted-foreground"
                     >
                       No audit entries match the current filters.
                     </TableCell>
@@ -182,45 +222,41 @@ export default function AdminAuditLogsPage() {
                 ) : (
                   items.map((entry) => (
                     <TableRow key={entry.id}>
-                      <TableCell className="font-mono text-xs font-medium text-[#101828]">
+                      <TableCell className="font-mono text-xs font-medium text-foreground">
                         {entry.action}
                       </TableCell>
                       <TableCell>
                         <Badge
-                          variant="outline"
-                          className={
-                            entry.scope === "platform"
-                              ? "border-[#635BFF]/25 bg-[#635BFF]/10 text-[11px] text-[#635BFF]"
-                              : "border-[#E2E8F0] bg-[#F8FAFC] text-[11px] text-[#475467]"
+                          variant={
+                            entry.scope === "platform" ? "accent" : "secondary"
                           }
                         >
                           {entry.scope}
                         </Badge>
                       </TableCell>
-                      <TableCell className="text-xs text-[#475467]">
+                      <TableCell className="text-xs text-muted-foreground">
                         {entry.actor_email ?? entry.actor_id?.slice(0, 8) ?? "System"}
                       </TableCell>
-                      <TableCell className="text-xs text-[#475467]">
+                      <TableCell className="text-xs text-muted-foreground">
                         {entry.target_type}
                         {entry.target_id ? (
-                          <span className="ml-1 font-mono text-[11px] text-[#667085]">
+                          <span className="ml-1 font-mono text-xs text-muted-foreground">
                             ({entry.target_id.slice(0, 8)})
                           </span>
                         ) : null}
                       </TableCell>
                       <TableCell>
                         <Badge
-                          variant="outline"
-                          className={
+                          variant={
                             entry.outcome === "failure" || entry.outcome === "denied"
-                              ? "border-red-200 bg-red-50 text-[11px] text-red-700"
-                              : "border-[#14B8A6]/30 bg-[#14B8A6]/10 text-[11px] text-[#0F766E]"
+                              ? "destructive"
+                              : "teal"
                           }
                         >
                           {entry.outcome}
                         </Badge>
                       </TableCell>
-                      <TableCell className="text-xs text-[#667085] tabular-nums">
+                      <TableCell className="text-xs text-muted-foreground tabular-nums">
                         {formatDateInTimezone(entry.created_at, "UTC")}
                       </TableCell>
                     </TableRow>
@@ -232,7 +268,7 @@ export default function AdminAuditLogsPage() {
 
           <nav
             aria-label="Audit logs pagination"
-            className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#667085]"
+            className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground"
           >
             <span className="tabular-nums">
               {total} total entries · Page {page} of {totalPages}
@@ -244,7 +280,7 @@ export default function AdminAuditLogsPage() {
                 variant="outline"
                 disabled={page <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="h-8 text-xs"
+                className="h-10 text-xs md:h-8"
               >
                 Previous
               </Button>
@@ -254,7 +290,7 @@ export default function AdminAuditLogsPage() {
                 variant="outline"
                 disabled={page >= totalPages}
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                className="h-8 text-xs"
+                className="h-10 text-xs md:h-8"
               >
                 Next
               </Button>

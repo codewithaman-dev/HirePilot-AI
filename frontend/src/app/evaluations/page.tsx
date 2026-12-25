@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Activity,
@@ -20,8 +21,17 @@ import {
   FailureBreakdownList,
   LatencyTrendChart,
 } from "@/components/evaluations/eval-charts";
-import { EvalRunDetailSheet } from "@/components/evaluations/eval-run-detail-sheet";
+import { DataTableShell } from "@/components/shared/data-table-shell";
+import { MobileCardList } from "@/components/shared/mobile-card-list";
 import { AppShell } from "@/components/layout/app-shell";
+
+const EvalRunDetailSheet = dynamic(
+  () =>
+    import("@/components/evaluations/eval-run-detail-sheet").then(
+      (mod) => mod.EvalRunDetailSheet
+    ),
+  { ssr: false }
+);
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -180,22 +190,22 @@ export default function EvaluationsPage() {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <div className="flex size-8 items-center justify-center rounded-lg bg-[#635BFF]/10 text-[#635BFF]">
+              <div className="flex size-8 items-center justify-center rounded-lg bg-hp-accent-soft text-hp-accent-text">
                 <BarChart3 className="size-4" aria-hidden="true" />
               </div>
-              <h1 className="text-xl font-semibold tracking-tight text-[#101828]">
+              <h1 className="text-xl font-semibold tracking-tight text-foreground">
                 Evaluations & Monitoring
               </h1>
               {summary && !summary.telemetry_available ? (
                 <Badge
                   variant="outline"
-                  className="border-amber-200 bg-amber-50 text-[11px] text-amber-800"
+                  className="border-amber-200 bg-amber-50 text-xs text-amber-800"
                 >
                   Offline telemetry
                 </Badge>
               ) : null}
             </div>
-            <p className="text-sm text-[#667085]">
+            <p className="text-sm text-muted-foreground">
               Track real evaluation suite runs, category pass rates, measured
               latency, and redacted agent observability logs.
             </p>
@@ -211,7 +221,7 @@ export default function EvaluationsPage() {
               >
                 <SelectTrigger
                   aria-label="Select evaluation suite"
-                  className="h-9 w-[230px] bg-white text-xs"
+                  className="h-10 md:h-9 w-full sm:w-[230px] bg-card text-xs"
                 >
                   <SelectValue />
                 </SelectTrigger>
@@ -228,7 +238,7 @@ export default function EvaluationsPage() {
                 size="sm"
                 disabled={!isReady || runningSuite}
                 onClick={() => void handleTriggerRun()}
-                className="h-9 bg-[#635BFF] text-white hover:bg-[#5248E5]"
+                className="h-9 bg-hp-accent text-white hover:bg-hp-accent-hover"
               >
                 {runningSuite ? (
                   <Loader2 className="size-4 animate-spin" aria-hidden="true" />
@@ -241,7 +251,7 @@ export default function EvaluationsPage() {
           ) : (
             <Badge
               variant="outline"
-              className="border-[#E2E8F0] bg-[#F8FAFC] text-xs text-[#475467]"
+              className="border-border bg-background text-xs text-muted-foreground"
             >
               Read-only role (admin/owner required to run)
             </Badge>
@@ -249,46 +259,46 @@ export default function EvaluationsPage() {
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-xl border border-[#E2E8F0] bg-white p-4">
-            <div className="flex items-center justify-between text-xs text-[#667085]">
+          <div className="rounded-xl border border-border bg-card p-4">
+            <div className="flex items-center justify-between text-xs text-muted-foreground">
               <span>Total evaluation runs</span>
-              <BarChart3 className="size-4 text-[#635BFF]" aria-hidden="true" />
+              <BarChart3 className="size-4 text-hp-accent-text" aria-hidden="true" />
             </div>
-            <p className="mt-2 text-2xl font-semibold text-[#101828] tabular-nums">
+            <p className="mt-2 text-2xl font-semibold text-foreground tabular-nums">
               {summaryQuery.isLoading ? "…" : (summary?.total_runs ?? 0)}
             </p>
           </div>
 
-          <div className="rounded-xl border border-[#E2E8F0] bg-white p-4">
-            <div className="flex items-center justify-between text-xs text-[#667085]">
+          <div className="rounded-xl border border-border bg-card p-4">
+            <div className="flex items-center justify-between text-xs text-muted-foreground">
               <span>Overall success rate</span>
-              <ShieldCheck className="size-4 text-[#14B8A6]" aria-hidden="true" />
+              <ShieldCheck className="size-4 text-hp-teal" aria-hidden="true" />
             </div>
-            <p className="mt-2 text-2xl font-semibold text-[#101828] tabular-nums">
+            <p className="mt-2 text-2xl font-semibold text-foreground tabular-nums">
               {summaryQuery.isLoading
                 ? "…"
                 : formatPassRatePercent(summary?.overall_success_rate)}
             </p>
           </div>
 
-          <div className="rounded-xl border border-[#E2E8F0] bg-white p-4">
-            <div className="flex items-center justify-between text-xs text-[#667085]">
+          <div className="rounded-xl border border-border bg-card p-4">
+            <div className="flex items-center justify-between text-xs text-muted-foreground">
               <span>Avg latency</span>
-              <Clock className="size-4 text-[#475467]" aria-hidden="true" />
+              <Clock className="size-4 text-muted-foreground" aria-hidden="true" />
             </div>
-            <p className="mt-2 text-2xl font-semibold text-[#101828] tabular-nums">
+            <p className="mt-2 text-2xl font-semibold text-foreground tabular-nums">
               {summaryQuery.isLoading
                 ? "…"
                 : formatLatencyMs(summary?.avg_latency_ms)}
             </p>
           </div>
 
-          <div className="rounded-xl border border-[#E2E8F0] bg-white p-4">
-            <div className="flex items-center justify-between text-xs text-[#667085]">
+          <div className="rounded-xl border border-border bg-card p-4">
+            <div className="flex items-center justify-between text-xs text-muted-foreground">
               <span>Est. API cost</span>
-              <DollarSign className="size-4 text-[#475467]" aria-hidden="true" />
+              <DollarSign className="size-4 text-muted-foreground" aria-hidden="true" />
             </div>
-            <p className="mt-2 text-base font-semibold leading-8 text-[#101828] tabular-nums">
+            <p className="mt-2 text-base font-semibold leading-8 text-foreground tabular-nums">
               {summaryQuery.isLoading
                 ? "…"
                 : formatEstimatedCostUsd(
@@ -341,21 +351,21 @@ export default function EvaluationsPage() {
                   size="sm"
                   variant="outline"
                   onClick={() => void summaryQuery.refetch()}
-                  className="mt-3 border-red-200 bg-white text-red-700 hover:bg-red-100"
+                  className="mt-3 border-red-200 bg-card text-red-700 hover:bg-red-100"
                 >
                   Retry
                 </Button>
               </div>
             ) : (summary?.total_runs ?? 0) === 0 ? (
-              <div className="rounded-xl border border-dashed border-[#CBD5E1] bg-white p-10 text-center">
+              <div className="rounded-xl border border-dashed border-border bg-card p-10 text-center">
                 <BarChart3
-                  className="mx-auto size-8 text-[#94A3B8]"
+                  className="mx-auto size-8 text-muted-foreground"
                   aria-hidden="true"
                 />
-                <h2 className="mt-3 text-sm font-semibold text-[#101828]">
+                <h2 className="mt-3 text-sm font-semibold text-foreground">
                   No evaluation runs yet
                 </h2>
-                <p className="mx-auto mt-1 max-w-md text-xs text-[#667085]">
+                <p className="mx-auto mt-1 max-w-md text-xs text-muted-foreground">
                   {canRunEvals
                     ? "Run the 54-case Phase 8 suite to measure real category pass rates, latency, and failure diagnostics across this workspace."
                     : "An owner or admin needs to execute the first evaluation suite."}
@@ -366,7 +376,7 @@ export default function EvaluationsPage() {
                     size="sm"
                     disabled={runningSuite}
                     onClick={() => void handleTriggerRun()}
-                    className="mt-4 bg-[#635BFF] text-white hover:bg-[#5248E5]"
+                    className="mt-4 bg-hp-accent text-white hover:bg-hp-accent-hover"
                   >
                     <Play className="size-3.5" aria-hidden="true" />
                     Run first evaluation
@@ -396,93 +406,139 @@ export default function EvaluationsPage() {
             {runsQuery.isLoading ? (
               <Skeleton className="h-64 rounded-xl" />
             ) : runs.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-[#CBD5E1] bg-white p-10 text-center text-xs text-[#667085]">
+              <div className="rounded-xl border border-dashed border-border bg-card p-10 text-center text-xs text-muted-foreground">
                 No evaluation runs persisted yet.
               </div>
             ) : (
-              <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white">
-                <Table>
-                  <TableHeader>
-                    <TableRow className="bg-[#F8FAFC]">
-                      <TableHead>Suite</TableHead>
-                      <TableHead>Status</TableHead>
-                      <TableHead>Passed</TableHead>
-                      <TableHead>Latency</TableHead>
-                      <TableHead>Est. cost</TableHead>
-                      <TableHead>Executed</TableHead>
-                      <TableHead className="text-right">Details</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {runs.map((run) => (
-                      <TableRow
-                        key={run.id}
-                        className="cursor-pointer hover:bg-[#F8FAFC]"
-                        onClick={() => openRunDetail(run.id)}
-                      >
-                        <TableCell className="text-xs">
-                          <p className="font-medium text-[#101828]">
-                            {formatCategoryLabel(run.suite_name)}
-                          </p>
-                          <p className="font-mono text-[10px] text-[#667085]">
-                            {run.model_name}
-                          </p>
-                        </TableCell>
-                        <TableCell>
+              <DataTableShell
+                table={
+                  <Table>
+                    <TableHeader>
+                      <TableRow className="bg-background">
+                        <TableHead>Suite</TableHead>
+                        <TableHead>Status</TableHead>
+                        <TableHead>Passed</TableHead>
+                        <TableHead>Latency</TableHead>
+                        <TableHead>Est. cost</TableHead>
+                        <TableHead>Executed</TableHead>
+                        <TableHead className="text-right">Details</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {runs.map((run) => (
+                        <TableRow
+                          key={run.id}
+                          className="cursor-pointer hover:bg-background"
+                          onClick={() => openRunDetail(run.id)}
+                        >
+                          <TableCell className="text-xs">
+                            <p className="font-medium text-foreground">
+                              {formatCategoryLabel(run.suite_name)}
+                            </p>
+                            <p className="font-mono text-xs text-muted-foreground">
+                              {run.model_name}
+                            </p>
+                          </TableCell>
+                          <TableCell>
+                            <Badge
+                              variant={
+                                run.status === "failed" ? "destructive" : "teal"
+                              }
+                            >
+                              {run.status}
+                            </Badge>
+                          </TableCell>
+                          <TableCell className="font-mono text-xs tabular-nums">
+                            {run.passed_cases}/{run.total_cases} (
+                            {formatPassRatePercent(run.pass_rate)})
+                          </TableCell>
+                          <TableCell className="font-mono text-xs tabular-nums">
+                            {formatLatencyMs(run.latency_ms)}
+                          </TableCell>
+                          <TableCell className="text-xs text-muted-foreground">
+                            {formatEstimatedCostUsd(
+                              run.estimated_cost_usd,
+                              run.telemetry_available
+                            )}
+                          </TableCell>
+                          <TableCell className="text-xs text-muted-foreground">
+                            {formatDateInTimezone(run.created_at, "UTC")}
+                          </TableCell>
+                          <TableCell className="text-right">
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="outline"
+                              onClick={(event) => {
+                                event.stopPropagation();
+                                openRunDetail(run.id);
+                              }}
+                              className="h-9 md:h-7 text-xs"
+                            >
+                              <Eye className="size-3.5" aria-hidden="true" />
+                              Inspect
+                            </Button>
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                }
+                mobileCards={
+                  <MobileCardList
+                    items={runs}
+                    keyExtractor={(run) => run.id}
+                    renderItem={(run) => (
+                      <div className="space-y-2.5">
+                        <div className="flex flex-wrap items-start justify-between gap-2">
+                          <div className="min-w-0">
+                            <p className="text-sm font-semibold text-foreground">
+                              {formatCategoryLabel(run.suite_name)}
+                            </p>
+                            <p className="font-mono text-xs text-muted-foreground truncate">
+                              {run.model_name}
+                            </p>
+                          </div>
                           <Badge
-                            variant="outline"
-                            className={
-                              run.status === "failed"
-                                ? "border-red-200 bg-red-50 text-red-700"
-                                : "border-[#14B8A6]/30 bg-[#14B8A6]/10 text-[#0F766E]"
+                            variant={
+                              run.status === "failed" ? "destructive" : "teal"
                             }
                           >
                             {run.status}
                           </Badge>
-                        </TableCell>
-                        <TableCell className="font-mono text-xs tabular-nums">
-                          {run.passed_cases}/{run.total_cases} (
-                          {formatPassRatePercent(run.pass_rate)})
-                        </TableCell>
-                        <TableCell className="font-mono text-xs tabular-nums">
-                          {formatLatencyMs(run.latency_ms)}
-                        </TableCell>
-                        <TableCell className="text-xs text-[#667085]">
-                          {formatEstimatedCostUsd(
-                            run.estimated_cost_usd,
-                            run.telemetry_available
-                          )}
-                        </TableCell>
-                        <TableCell className="text-xs text-[#667085]">
-                          {formatDateInTimezone(run.created_at, "UTC")}
-                        </TableCell>
-                        <TableCell className="text-right">
-                          <Button
-                            type="button"
-                            size="sm"
-                            variant="outline"
-                            onClick={(event) => {
-                              event.stopPropagation();
-                              openRunDetail(run.id);
-                            }}
-                            className="h-7 text-xs"
-                          >
-                            <Eye className="size-3.5" aria-hidden="true" />
-                            Inspect
-                          </Button>
-                        </TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </div>
+                        </div>
+                        <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground tabular-nums">
+                          <span>
+                            {run.passed_cases}/{run.total_cases} (
+                            {formatPassRatePercent(run.pass_rate)})
+                          </span>
+                          <span className="font-mono">
+                            {formatLatencyMs(run.latency_ms)}
+                          </span>
+                          <span>{formatDateInTimezone(run.created_at, "UTC")}</span>
+                        </div>
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="outline"
+                          onClick={() => openRunDetail(run.id)}
+                          className="w-full"
+                        >
+                          <Eye className="size-3.5" aria-hidden="true" />
+                          Inspect run
+                        </Button>
+                      </div>
+                    )}
+                  />
+                }
+              />
             )}
           </TabsContent>
 
           <TabsContent value="observability" className="mt-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-xs text-[#475467]">
-                <Activity className="size-4 text-[#635BFF]" aria-hidden="true" />
+              <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                <Activity className="size-4 text-hp-accent-text" aria-hidden="true" />
                 <span>
                   Redacted agent execution logs scoped to this organization.
                 </span>
@@ -494,7 +550,7 @@ export default function EvaluationsPage() {
                 <SelectTrigger
                   size="sm"
                   aria-label="Filter observability runs by status"
-                  className="h-8 w-[150px] bg-white text-xs"
+                  className="h-9 md:h-8 w-full sm:w-[150px] bg-card text-xs"
                 >
                   <SelectValue />
                 </SelectTrigger>
@@ -512,82 +568,143 @@ export default function EvaluationsPage() {
             {observabilityQuery.isLoading ? (
               <Skeleton className="h-64 rounded-xl" />
             ) : obsItems.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-[#CBD5E1] bg-white p-10 text-center text-xs text-[#667085]">
+              <div className="rounded-xl border border-dashed border-border bg-card p-10 text-center text-xs text-muted-foreground">
                 No agent runs recorded yet. Use the AI Recruiter Assistant to
                 generate observability logs.
               </div>
             ) : (
-              <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white">
-                <Table>
-                  <TableHeader>
-                    <TableRow className="bg-[#F8FAFC]">
-                      <TableHead>Workflow & Run ID</TableHead>
-                      <TableHead>Tools</TableHead>
-                      <TableHead>Status</TableHead>
-                      <TableHead>Duration</TableHead>
-                      <TableHead>Telemetry</TableHead>
-                      <TableHead>Error</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {obsItems.map((item) => (
-                      <TableRow key={item.id}>
-                        <TableCell className="text-xs">
-                          <p className="font-medium text-[#101828]">
-                            {formatCategoryLabel(item.workflow_name)}
-                          </p>
-                          <p className="font-mono text-[10px] text-[#667085]">
-                            {item.id.slice(0, 8)}
-                          </p>
-                        </TableCell>
-                        <TableCell className="text-xs">
-                          <div className="flex flex-wrap gap-1 max-w-[240px]">
-                            {item.tool_calls.length === 0 ? (
-                              <span className="text-[#667085]">—</span>
-                            ) : (
-                              item.tool_calls.map((tc) => (
-                                <Badge
-                                  key={tc.id}
-                                  variant="outline"
-                                  className="border-[#E2E8F0] bg-[#F8FAFC] font-mono text-[10px] text-[#1D2939]"
-                                >
-                                  {tc.tool_name}
-                                </Badge>
-                              ))
+              <DataTableShell
+                table={
+                  <Table>
+                    <TableHeader>
+                      <TableRow className="bg-background">
+                        <TableHead>Workflow &amp; Run ID</TableHead>
+                        <TableHead>Tools</TableHead>
+                        <TableHead>Status</TableHead>
+                        <TableHead>Duration</TableHead>
+                        <TableHead>Telemetry</TableHead>
+                        <TableHead>Error</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {obsItems.map((item) => (
+                        <TableRow key={item.id}>
+                          <TableCell className="text-xs">
+                            <p className="font-medium text-foreground">
+                              {formatCategoryLabel(item.workflow_name)}
+                            </p>
+                            <p className="font-mono text-xs text-muted-foreground">
+                              {item.id.slice(0, 8)}
+                            </p>
+                          </TableCell>
+                          <TableCell className="text-xs">
+                            <div className="flex max-w-[240px] flex-wrap gap-1">
+                              {item.tool_calls.length === 0 ? (
+                                <span className="text-muted-foreground">—</span>
+                              ) : (
+                                item.tool_calls.map((tc) => (
+                                  <Badge
+                                    key={tc.id}
+                                    variant="outline"
+                                    className="font-mono text-xs"
+                                  >
+                                    {tc.tool_name}
+                                  </Badge>
+                                ))
+                              )}
+                            </div>
+                          </TableCell>
+                          <TableCell>
+                            <Badge
+                              variant={
+                                item.status === "failed"
+                                  ? "destructive"
+                                  : item.status === "awaiting_approval"
+                                    ? "warning"
+                                    : "teal"
+                              }
+                            >
+                              {item.status}
+                            </Badge>
+                          </TableCell>
+                          <TableCell className="font-mono text-xs tabular-nums">
+                            {formatLatencyMs(item.latency_ms)}
+                          </TableCell>
+                          <TableCell className="text-xs text-muted-foreground">
+                            {formatEstimatedCostUsd(
+                              item.estimated_cost_usd,
+                              observabilityQuery.data?.telemetry_available
                             )}
+                          </TableCell>
+                          <TableCell className="max-w-[220px] truncate text-xs text-hp-error-text">
+                            {item.error_message || "—"}
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                }
+                mobileCards={
+                  <MobileCardList
+                    items={obsItems}
+                    keyExtractor={(item) => item.id}
+                    renderItem={(item) => (
+                      <div className="space-y-2">
+                        <div className="flex flex-wrap items-start justify-between gap-2">
+                          <div className="min-w-0">
+                            <p className="text-sm font-semibold text-foreground">
+                              {formatCategoryLabel(item.workflow_name)}
+                            </p>
+                            <p className="font-mono text-xs text-muted-foreground">
+                              {item.id.slice(0, 8)}
+                            </p>
                           </div>
-                        </TableCell>
-                        <TableCell>
                           <Badge
-                            variant="outline"
-                            className={
+                            variant={
                               item.status === "failed"
-                                ? "border-red-200 bg-red-50 text-red-700"
+                                ? "destructive"
                                 : item.status === "awaiting_approval"
-                                  ? "border-amber-200 bg-amber-50 text-amber-800"
-                                  : "border-[#14B8A6]/30 bg-[#14B8A6]/10 text-[#0F766E]"
+                                  ? "warning"
+                                  : "teal"
                             }
                           >
                             {item.status}
                           </Badge>
-                        </TableCell>
-                        <TableCell className="font-mono text-xs tabular-nums">
-                          {formatLatencyMs(item.latency_ms)}
-                        </TableCell>
-                        <TableCell className="text-[11px] text-[#667085]">
-                          {formatEstimatedCostUsd(
-                            item.estimated_cost_usd,
-                            observabilityQuery.data?.telemetry_available
-                          )}
-                        </TableCell>
-                        <TableCell className="max-w-[220px] truncate text-[11px] text-red-700">
-                          {item.error_message || "—"}
-                        </TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </div>
+                        </div>
+                        {item.tool_calls.length > 0 ? (
+                          <div className="flex flex-wrap gap-1">
+                            {item.tool_calls.map((tc) => (
+                              <Badge
+                                key={tc.id}
+                                variant="outline"
+                                className="font-mono text-xs"
+                              >
+                                {tc.tool_name}
+                              </Badge>
+                            ))}
+                          </div>
+                        ) : null}
+                        <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground tabular-nums">
+                          <span className="font-mono">
+                            {formatLatencyMs(item.latency_ms)}
+                          </span>
+                          <span>
+                            {formatEstimatedCostUsd(
+                              item.estimated_cost_usd,
+                              observabilityQuery.data?.telemetry_available
+                            )}
+                          </span>
+                        </div>
+                        {item.error_message ? (
+                          <p className="text-xs text-hp-error-text break-words">
+                            {item.error_message}
+                          </p>
+                        ) : null}
+                      </div>
+                    )}
+                  />
+                }
+              />
             )}
           </TabsContent>
         </Tabs>

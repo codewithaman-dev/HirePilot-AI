@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -14,15 +15,26 @@ import {
 import { motion } from "motion/react";
 import { toast } from "sonner";
 
-import { JobDetailSheet } from "@/components/jobs/job-detail-sheet";
 import {
   JobFilters,
   parseSortOption,
   type SortOptionValue,
 } from "@/components/jobs/job-filters";
-import { JobFormSheet } from "@/components/jobs/job-form-sheet";
 import { JobsSummaryCards } from "@/components/jobs/jobs-summary-cards";
 import { JobsTable } from "@/components/jobs/jobs-table";
+
+const JobDetailSheet = dynamic(
+  () =>
+    import("@/components/jobs/job-detail-sheet").then(
+      (mod) => mod.JobDetailSheet
+    ),
+  { ssr: false }
+);
+const JobFormSheet = dynamic(
+  () =>
+    import("@/components/jobs/job-form-sheet").then((mod) => mod.JobFormSheet),
+  { ssr: false }
+);
 import { AppShell } from "@/components/layout/app-shell";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { EmptyState } from "@/components/shared/empty-state";
@@ -218,6 +230,7 @@ export default function JobsPage() {
         <LoadingSkeleton variant="page" />
       ) : !workspace.configured ? (
         <EmptyState
+          headingAs="h1"
           icon={Lock}
           badge="Configuration required"
           title="Configure Supabase to manage jobs"
@@ -225,6 +238,7 @@ export default function JobsPage() {
         />
       ) : !workspace.user ? (
         <EmptyState
+          headingAs="h1"
           icon={ShieldCheck}
           badge="Authentication required"
           title="Sign in to view Jobs & Rubrics"
@@ -242,6 +256,7 @@ export default function JobsPage() {
         />
       ) : workspace.needsOnboarding || !profile ? (
         <EmptyState
+          headingAs="h1"
           icon={ShieldCheck}
           badge="Onboarding required"
           title="Create your organization workspace first"
@@ -271,10 +286,10 @@ export default function JobsPage() {
           transition={{ duration: 0.16, ease: "easeOut" }}
           className="space-y-5"
         >
-          <div className="flex flex-col gap-4 rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.04)] sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-4 rounded-xl border border-border bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.04)] sm:flex-row sm:items-center sm:justify-between">
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2.5">
-                <h1 className="text-xl font-semibold tracking-tight text-[#101828]">
+                <h1 className="text-xl font-semibold tracking-tight text-foreground">
                   Jobs &amp; Rubrics
                 </h1>
                 <Badge variant="accent" className="tabular-nums">
@@ -282,7 +297,7 @@ export default function JobsPage() {
                   {total} requisition{total === 1 ? "" : "s"}
                 </Badge>
               </div>
-              <p className="text-sm text-[#667085]">
+              <p className="text-sm text-muted-foreground">
                 Author role requisitions, separate mandatory vs. preferred criteria, and configure deterministic rubric weights.
               </p>
             </div>
@@ -326,7 +341,7 @@ export default function JobsPage() {
           {!canWrite ? (
             <div
               role="status"
-              className="flex items-center gap-2.5 rounded-xl border border-amber-200 bg-amber-50/70 px-4 py-3 text-xs text-[#101828]"
+              className="flex items-center gap-2.5 rounded-xl border border-amber-200 bg-amber-50/70 px-4 py-3 text-xs text-foreground"
             >
               <Lock
                 className="size-4 shrink-0 text-amber-600"

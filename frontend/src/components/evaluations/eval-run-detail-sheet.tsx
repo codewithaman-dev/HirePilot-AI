@@ -86,39 +86,39 @@ function EvalRunDetailBody({
           className={
             run.status === "failed"
               ? "border-red-200 bg-red-50 text-red-700"
-              : "border-[#14B8A6]/30 bg-[#14B8A6]/10 text-[#0F766E]"
+              : "border-hp-teal/30 bg-hp-teal-soft text-hp-teal-text"
           }
         >
           {run.status}
         </Badge>
-        <Badge variant="secondary" className="font-mono text-[11px] tabular-nums">
+        <Badge variant="secondary" className="font-mono text-xs tabular-nums">
           {run.passed_cases}/{run.total_cases} passed (
           {formatPassRatePercent(run.pass_rate)})
         </Badge>
         {loading ? (
           <Loader2
-            className="size-3.5 animate-spin text-[#667085]"
+            className="size-3.5 animate-spin text-muted-foreground"
             aria-hidden="true"
           />
         ) : null}
       </div>
 
-      <dl className="grid grid-cols-2 gap-3 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 text-xs sm:grid-cols-4">
+      <dl className="grid grid-cols-2 gap-3 rounded-lg border border-border bg-background p-3.5 text-xs sm:grid-cols-4">
         <div>
-          <dt className="text-[#667085]">Model</dt>
-          <dd className="truncate font-mono text-[11px] text-[#101828]">
+          <dt className="text-muted-foreground">Model</dt>
+          <dd className="truncate font-mono text-xs text-foreground">
             {run.model_name}
           </dd>
         </div>
         <div>
-          <dt className="text-[#667085]">Latency</dt>
-          <dd className="font-mono text-[11px] text-[#101828] tabular-nums">
+          <dt className="text-muted-foreground">Latency</dt>
+          <dd className="font-mono text-xs text-foreground tabular-nums">
             {formatLatencyMs(run.latency_ms)}
           </dd>
         </div>
         <div>
-          <dt className="text-[#667085]">Est. cost</dt>
-          <dd className="text-[11px] text-[#101828]">
+          <dt className="text-muted-foreground">Est. cost</dt>
+          <dd className="text-xs text-foreground">
             {formatEstimatedCostUsd(
               run.estimated_cost_usd,
               run.telemetry_available
@@ -126,15 +126,15 @@ function EvalRunDetailBody({
           </dd>
         </div>
         <div>
-          <dt className="text-[#667085]">Executed</dt>
-          <dd className="text-[11px] text-[#101828]">
+          <dt className="text-muted-foreground">Executed</dt>
+          <dd className="text-xs text-foreground">
             {formatDateInTimezone(run.created_at, "UTC")}
           </dd>
         </div>
       </dl>
 
       {run.report_summary ? (
-        <p className="rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-xs leading-relaxed text-[#475467]">
+        <p className="rounded-lg border border-border bg-card px-3 py-2 text-xs leading-relaxed text-muted-foreground">
           {run.report_summary}
         </p>
       ) : null}
@@ -158,19 +158,19 @@ function EvalRunDetailBody({
           </SelectContent>
         </Select>
 
-        <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-[#1D2939]">
+        <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-foreground">
           <input
             type="checkbox"
             checked={failedOnly}
             onChange={(e) => setFailedOnly(e.target.checked)}
-            className="size-3.5 rounded border-[#CBD5E1] accent-[#635BFF]"
+            className="size-3.5 rounded border-border accent-hp-accent"
           />
           Failed cases only
         </label>
       </div>
 
       {filteredCases.length === 0 ? (
-        <p className="rounded-lg border border-dashed border-[#CBD5E1] bg-[#F8FAFC] p-6 text-center text-xs text-[#667085]">
+        <p className="rounded-lg border border-dashed border-border bg-background p-6 text-center text-xs text-muted-foreground">
           No cases match the current filters.
         </p>
       ) : (
@@ -180,29 +180,29 @@ function EvalRunDetailBody({
             return (
               <li
                 key={c.id}
-                className="overflow-hidden rounded-lg border border-[#E2E8F0] bg-white"
+                className="overflow-hidden rounded-lg border border-border bg-card"
               >
                 <button
                   type="button"
                   onClick={() => toggleCase(c.id, isOpen)}
                   aria-expanded={isOpen}
-                  className="flex w-full flex-wrap items-center justify-between gap-2 px-3 py-2.5 text-left text-xs hover:bg-[#F8FAFC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#635BFF]/30"
+                  className="flex w-full flex-wrap items-center justify-between gap-2 px-3 py-2.5 text-left text-xs hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/30"
                 >
                   <div className="flex items-center gap-2 min-w-0">
                     {isOpen ? (
                       <ChevronDown
-                        className="size-3.5 shrink-0 text-[#667085]"
+                        className="size-3.5 shrink-0 text-muted-foreground"
                         aria-hidden="true"
                       />
                     ) : (
                       <ChevronRight
-                        className="size-3.5 shrink-0 text-[#667085]"
+                        className="size-3.5 shrink-0 text-muted-foreground"
                         aria-hidden="true"
                       />
                     )}
                     {c.passed ? (
                       <CheckCircle2
-                        className="size-3.5 shrink-0 text-[#0F766E]"
+                        className="size-3.5 shrink-0 text-hp-teal-text"
                         aria-hidden="true"
                       />
                     ) : (
@@ -211,20 +211,20 @@ function EvalRunDetailBody({
                         aria-hidden="true"
                       />
                     )}
-                    <span className="truncate font-medium text-[#101828]">
+                    <span className="truncate font-medium text-foreground">
                       {c.case_name}
                     </span>
                     {c.category ? (
                       <Badge
                         variant="outline"
-                        className="border-[#E2E8F0] bg-[#F8FAFC] text-[10px] text-[#475467]"
+                        className="border-border bg-background text-xs text-muted-foreground"
                       >
                         {formatCategoryLabel(c.category)}
                       </Badge>
                     ) : null}
                   </div>
 
-                  <div className="flex items-center gap-2 font-mono text-[11px] text-[#667085] tabular-nums">
+                  <div className="flex items-center gap-2 font-mono text-xs text-muted-foreground tabular-nums">
                     {typeof c.score === "number" ? (
                       <span>score {c.score.toFixed(2)}</span>
                     ) : null}
@@ -233,22 +233,22 @@ function EvalRunDetailBody({
                 </button>
 
                 {isOpen ? (
-                  <div className="space-y-2 border-t border-[#F1F5F9] bg-[#F8FAFC] p-3 text-[11px]">
+                  <div className="space-y-2 border-t border-border bg-background p-3 text-xs">
                     {c.notes ? (
-                      <p className="text-[#1D2939]">{c.notes}</p>
+                      <p className="text-foreground">{c.notes}</p>
                     ) : null}
                     <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                       <div>
-                        <p className="mb-1 font-medium text-[#475467]">
+                        <p className="mb-1 font-medium text-muted-foreground">
                           Expected
                         </p>
-                        <pre className="max-h-40 overflow-auto rounded border border-[#E2E8F0] bg-white p-2 font-mono text-[10px] text-[#1D2939]">
+                        <pre className="max-h-40 overflow-auto rounded border border-border bg-card p-2 font-mono text-xs text-foreground">
                           {JSON.stringify(c.expected_output, null, 2)}
                         </pre>
                       </div>
                       <div>
-                        <p className="mb-1 font-medium text-[#475467]">Actual</p>
-                        <pre className="max-h-40 overflow-auto rounded border border-[#E2E8F0] bg-white p-2 font-mono text-[10px] text-[#1D2939]">
+                        <p className="mb-1 font-medium text-muted-foreground">Actual</p>
+                        <pre className="max-h-40 overflow-auto rounded border border-border bg-card p-2 font-mono text-xs text-foreground">
                           {JSON.stringify(c.actual_output, null, 2)}
                         </pre>
                       </div>
@@ -273,8 +273,8 @@ export function EvalRunDetailSheet({
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side="right" className="flex w-full flex-col p-0 sm:max-w-2xl">
-        <SheetHeader className="border-b border-[#E2E8F0] px-5 py-4">
-          <SheetTitle className="text-base text-[#101828]">
+        <SheetHeader className="border-b border-border px-5 py-4">
+          <SheetTitle className="text-base text-foreground">
             {detail ? formatCategoryLabel(detail.run.suite_name) : "Evaluation run"}
           </SheetTitle>
           <SheetDescription>
@@ -285,7 +285,7 @@ export function EvalRunDetailSheet({
 
         <ScrollArea className="flex-1 min-h-0">
           {loading && !detail ? (
-            <div className="flex items-center justify-center py-16 text-sm text-[#667085]">
+            <div className="flex items-center justify-center py-16 text-sm text-muted-foreground">
               <Loader2 className="mr-2 size-4 animate-spin" aria-hidden="true" />
               Loading evaluation run...
             </div>

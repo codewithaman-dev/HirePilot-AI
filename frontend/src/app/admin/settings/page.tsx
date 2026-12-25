@@ -81,13 +81,13 @@ function SettingsForm({
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
       <form
         onSubmit={(e) => void handleSave(e)}
-        className="space-y-5 rounded-xl border border-[#E2E8F0] bg-white p-5 lg:col-span-2"
+        className="space-y-5 rounded-xl border border-border bg-card p-5 lg:col-span-2"
       >
-        <div className="space-y-1 border-b border-[#E2E8F0] pb-3">
-          <h2 className="text-sm font-semibold text-[#101828]">
-            Branding & operations
+        <div className="space-y-1 border-b border-border pb-3">
+          <h2 className="text-sm font-semibold text-foreground">
+            Branding &amp; operations
           </h2>
-          <p className="text-xs text-[#667085]">
+          <p className="text-xs text-muted-foreground">
             Changes are audited in platform_audit_logs. Secrets are never
             stored or displayed here.
           </p>
@@ -118,12 +118,12 @@ function SettingsForm({
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-4 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3">
+        <div className="flex min-h-11 items-center justify-between gap-4 rounded-lg border border-border bg-background px-4 py-3">
           <label htmlFor="maintenance-mode" className="cursor-pointer">
-            <p className="text-xs font-medium text-[#101828]">
+            <p className="text-xs font-medium text-foreground">
               Maintenance mode
             </p>
-            <p className="text-xs text-[#667085]">
+            <p className="text-xs text-muted-foreground">
               Marks the platform as undergoing maintenance for workspace users.
             </p>
           </label>
@@ -132,12 +132,12 @@ function SettingsForm({
             type="checkbox"
             checked={maintenanceMode}
             onChange={(e) => setMaintenanceMode(e.target.checked)}
-            className="size-4 shrink-0 cursor-pointer accent-[#635BFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#635BFF]/40"
+            className="size-5 shrink-0 cursor-pointer accent-hp-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 md:size-4"
           />
         </div>
 
         <div className="space-y-2.5">
-          <h3 className="text-xs font-medium text-[#101828]">Feature flags</h3>
+          <h3 className="text-xs font-medium text-foreground">Feature flags</h3>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {Object.entries(featureFlags).map(([flag, enabled]) => {
               const flagId = `feature-flag-${flag}`;
@@ -145,11 +145,11 @@ function SettingsForm({
               return (
                 <div
                   key={flag}
-                  className="flex items-center justify-between gap-3 rounded-lg border border-[#E2E8F0] px-3.5 py-2.5 text-xs"
+                  className="flex min-h-11 items-center justify-between gap-3 rounded-lg border border-border px-3.5 py-2.5 text-xs"
                 >
                   <label
                     htmlFor={flagId}
-                    className="cursor-pointer font-medium text-[#1D2939]"
+                    className="cursor-pointer font-medium text-foreground"
                   >
                     {labelText.charAt(0).toUpperCase() + labelText.slice(1)}
                   </label>
@@ -163,7 +163,7 @@ function SettingsForm({
                         [flag]: e.target.checked,
                       }))
                     }
-                    className="size-4 shrink-0 cursor-pointer accent-[#14B8A6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14B8A6]/40"
+                    className="size-5 shrink-0 cursor-pointer accent-hp-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hp-teal/40 md:size-4"
                   />
                 </div>
               );
@@ -171,12 +171,8 @@ function SettingsForm({
           </div>
         </div>
 
-        <div className="flex justify-end border-t border-[#E2E8F0] pt-4">
-          <Button
-            type="submit"
-            disabled={saving || !isDirty}
-            className="bg-[#635BFF] text-white hover:bg-[#5248E5]"
-          >
+        <div className="flex justify-end border-t border-border pt-4">
+          <Button type="submit" variant="accent" disabled={saving || !isDirty}>
             {saving ? (
               <Loader2 className="size-4 animate-spin" aria-hidden="true" />
             ) : (
@@ -189,36 +185,34 @@ function SettingsForm({
 
       <section
         aria-label="Integration readiness"
-        className="space-y-3 rounded-xl border border-[#E2E8F0] bg-white p-5"
+        className="space-y-3 rounded-xl border border-border bg-card p-5"
       >
         <div>
-          <h2 className="text-sm font-semibold text-[#101828]">
+          <h2 className="text-sm font-semibold text-foreground">
             Integration status
           </h2>
-          <p className="text-xs text-[#667085]">
+          <p className="text-xs text-muted-foreground">
             Read-only configuration flags (zero secrets exposed).
           </p>
         </div>
 
         {integrationEntries.length === 0 ? (
-          <p className="text-xs text-[#667085]">No integration flags reported.</p>
+          <p className="text-xs text-muted-foreground">
+            No integration flags reported.
+          </p>
         ) : (
-          <ul className="divide-y divide-[#F1F5F9]">
+          <ul className="divide-y divide-border">
             {integrationEntries.map(([name, configured]) => (
               <li
                 key={name}
                 className="flex items-center justify-between gap-2 py-2.5 text-xs"
               >
-                <span className="font-medium capitalize text-[#101828]">
+                <span className="font-medium capitalize text-foreground">
                   {name.replace(/_/g, " ")}
                 </span>
                 <Badge
-                  variant="outline"
-                  className={
-                    configured
-                      ? "gap-1 border-[#14B8A6]/30 bg-[#14B8A6]/10 text-[11px] text-[#0F766E]"
-                      : "gap-1 border-[#E2E8F0] bg-[#F8FAFC] text-[11px] text-[#667085]"
-                  }
+                  variant={configured ? "teal" : "secondary"}
+                  className="gap-1"
                 >
                   {configured ? (
                     <CheckCircle2 className="size-3" aria-hidden="true" />
@@ -261,10 +255,10 @@ export default function AdminSettingsPage() {
       ) : settingsQuery.isError ? (
         <div
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 p-5 text-sm text-red-800"
+          className="rounded-xl border border-hp-error/30 bg-hp-error-soft p-5 text-sm text-hp-error-text"
         >
           <p className="font-medium">Unable to load system settings</p>
-          <p className="mt-1 text-xs text-red-700">
+          <p className="mt-1 text-xs">
             {settingsQuery.error instanceof ApiError
               ? settingsQuery.error.message
               : "Please try again"}
@@ -274,7 +268,7 @@ export default function AdminSettingsPage() {
             size="sm"
             variant="outline"
             onClick={() => void settingsQuery.refetch()}
-            className="mt-3 border-red-200 bg-white text-red-700 hover:bg-red-100"
+            className="mt-3"
           >
             Retry
           </Button>

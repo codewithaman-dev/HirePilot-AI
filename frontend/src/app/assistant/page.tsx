@@ -669,22 +669,22 @@ export default function AssistantPage() {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <div className="flex size-8 items-center justify-center rounded-lg bg-[#635BFF]/10 text-[#635BFF]">
+              <div className="flex size-8 items-center justify-center rounded-lg bg-hp-accent-soft text-hp-accent-text">
                 <Bot className="size-4" aria-hidden="true" />
               </div>
-              <h1 className="text-xl font-semibold tracking-tight text-[#101828]">
+              <h1 className="text-xl font-semibold tracking-tight text-foreground">
                 AI Recruiter Assistant
               </h1>
               {hasMockTools ? (
                 <Badge
                   variant="outline"
-                  className="border-amber-200 bg-amber-50 text-[11px] text-amber-800"
+                  className="border-amber-200 bg-amber-50 text-xs text-amber-800"
                 >
                   Mock calendar/email mode
                 </Badge>
               ) : null}
             </div>
-            <p className="text-sm text-[#667085]">
+            <p className="text-sm text-muted-foreground">
               Run grounded candidate search, matching, comparisons, and
               approval-gated interview workflows with live tool visibility.
             </p>
@@ -708,7 +708,7 @@ export default function AssistantPage() {
               size="sm"
               onClick={() => setMobileCitationsOpen(true)}
               aria-label="Open source citations"
-              className="xl:hidden"
+              className="2xl:hidden"
             >
               <BookOpen className="size-4" aria-hidden="true" />
               Sources ({panelSources.length})
@@ -726,12 +726,12 @@ export default function AssistantPage() {
           onRetry={() => void ragStatusQuery.refetch()}
         />
 
-        <div className="grid h-[calc(100dvh-220px)] min-h-[460px] max-h-[820px] grid-cols-1 overflow-hidden rounded-xl border border-[#E2E8F0] bg-white sm:h-[calc(100dvh-250px)] sm:min-h-[540px] lg:grid-cols-[260px_minmax(0,1fr)] xl:grid-cols-[260px_minmax(0,1fr)_330px]">
-          <div className="hidden min-h-0 border-r border-[#E2E8F0] lg:block">
+        <div className="grid h-[calc(100dvh-220px)] min-h-[320px] max-h-[820px] grid-cols-1 overflow-hidden rounded-xl border border-border bg-card sm:h-[calc(100dvh-250px)] sm:min-h-[480px] lg:grid-cols-[260px_minmax(0,1fr)] 2xl:grid-cols-[260px_minmax(0,1fr)_330px]">
+          <div className="hidden min-h-0 border-r border-border lg:block">
             {sidebarNode}
           </div>
 
-          <div className="flex min-h-0 min-w-0 flex-col bg-[#F8FAFC]">
+          <div className="flex min-h-0 min-w-0 flex-col bg-background">
             <Tabs
               value={activeTab}
               onValueChange={(val) =>
@@ -739,7 +739,7 @@ export default function AssistantPage() {
               }
               className="flex h-full min-h-0 flex-col gap-0"
             >
-              <div className="flex items-center justify-between gap-3 border-b border-[#E2E8F0] bg-white px-4 py-2.5">
+              <div className="flex items-center justify-between gap-3 border-b border-border bg-card px-4 py-2.5">
                 <TabsList>
                   <TabsTrigger value="chat">
                     <MessageSquareText className="size-3.5" aria-hidden="true" />
@@ -752,7 +752,7 @@ export default function AssistantPage() {
                 </TabsList>
 
                 {effectiveConversationId && activeTab === "chat" ? (
-                  <span className="hidden truncate text-xs text-[#667085] sm:inline">
+                  <span className="hidden truncate text-xs text-muted-foreground sm:inline">
                     {conversations.find((c) => c.id === effectiveConversationId)
                       ?.title ?? ""}
                   </span>
@@ -814,7 +814,7 @@ export default function AssistantPage() {
                             setErrorBanner(null);
                             if (retry) void handleSendMessage(retry);
                           }}
-                          className="h-7 border-red-200 bg-white px-2 text-xs text-red-700 hover:bg-red-100"
+                          className="h-7 border-red-200 bg-card px-2 text-xs text-red-700 hover:bg-red-100"
                         >
                           <RotateCw className="size-3" aria-hidden="true" />
                           Retry
@@ -865,7 +865,7 @@ export default function AssistantPage() {
             </Tabs>
           </div>
 
-          <div className="hidden min-h-0 border-l border-[#E2E8F0] xl:block">
+          <div className="hidden min-h-0 border-l border-border 2xl:block">
             {citationNode}
           </div>
         </div>

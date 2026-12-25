@@ -82,7 +82,7 @@ export function CandidateStructuredProfile({
                   <Badge
                     key={flag}
                     variant="outline"
-                    className="border-amber-300 bg-white font-mono text-[11px] text-amber-900"
+                    className="border-amber-300 bg-white font-mono text-xs text-amber-900"
                   >
                     {flag}
                   </Badge>
@@ -94,7 +94,7 @@ export function CandidateStructuredProfile({
       ) : null}
 
       <Card>
-        <CardHeader className="border-b border-[#E2E8F0]">
+        <CardHeader className="border-b border-border">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <CardTitle className="text-base">
@@ -120,32 +120,32 @@ export function CandidateStructuredProfile({
         </CardHeader>
         <CardContent className="space-y-5">
           {candidate.summary ? (
-            <p className="text-sm leading-relaxed text-[#1D2939]">
+            <p className="text-sm leading-relaxed text-foreground">
               {candidate.summary}
             </p>
           ) : (
-            <p className="text-sm text-[#667085]">
+            <p className="text-sm text-muted-foreground">
               No professional summary extracted or provided yet.
             </p>
           )}
 
-          <div className="grid gap-3 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 sm:grid-cols-2">
+          <div className="grid gap-3 rounded-lg border border-border bg-background p-3.5 sm:grid-cols-2">
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
-                <p className="text-xs font-medium text-[#667085]">
+                <p className="text-xs font-medium text-muted-foreground">
                   Total experience
                 </p>
                 <ConfidenceIndicatorBadge
                   confidence={fieldConfidence.years_experience}
                 />
               </div>
-              <p className="text-base font-semibold text-[#101828]">
+              <p className="text-base font-semibold text-foreground">
                 {typeof candidate.years_experience === "number"
                   ? `${candidate.years_experience} years`
                   : "Not verified"}
               </p>
               {candidate.years_experience_evidence ? (
-                <p className="text-xs text-[#667085]">
+                <p className="text-xs text-muted-foreground">
                   Evidence: {candidate.years_experience_evidence}
                 </p>
               ) : null}
@@ -153,7 +153,7 @@ export function CandidateStructuredProfile({
 
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
-                <p className="text-xs font-medium text-[#667085]">
+                <p className="text-xs font-medium text-muted-foreground">
                   Contact &amp; location confidence
                 </p>
               </div>
@@ -180,8 +180,8 @@ export function CandidateStructuredProfile({
 
           <div className="space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-xs font-medium text-[#667085]">
-                <Layers className="size-3.5 text-[#635BFF]" aria-hidden="true" />
+              <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
+                <Layers className="size-3.5 text-hp-accent-text" aria-hidden="true" />
                 Skills ({candidate.skills.length})
               </div>
               <ConfidenceIndicatorBadge
@@ -196,24 +196,24 @@ export function CandidateStructuredProfile({
                   <Badge
                     key={skill}
                     variant="secondary"
-                    className="border border-[#E2E8F0] bg-[#F8FAFC] text-[#101828]"
+                    className="border border-border bg-background text-foreground"
                   >
                     {skill}
                   </Badge>
                 ))}
               </div>
             ) : (
-              <p className="text-xs text-[#667085]">No skills recorded.</p>
+              <p className="text-xs text-muted-foreground">No skills recorded.</p>
             )}
           </div>
         </CardContent>
       </Card>
 
       <Card>
-        <CardHeader className="border-b border-[#E2E8F0]">
+        <CardHeader className="border-b border-border">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Briefcase className="size-4 text-[#635BFF]" aria-hidden="true" />
+              <Briefcase className="size-4 text-hp-accent-text" aria-hidden="true" />
               <CardTitle className="text-base">Work Experience Timeline</CardTitle>
             </div>
             <ConfidenceIndicatorBadge
@@ -224,45 +224,45 @@ export function CandidateStructuredProfile({
         </CardHeader>
         <CardContent>
           {candidate.work_history.length === 0 ? (
-            <p className="text-sm text-[#667085]">
+            <p className="text-sm text-muted-foreground">
               No work experience entries extracted yet.
             </p>
           ) : (
-            <ol className="relative space-y-5 border-l border-[#E2E8F0] pl-5">
+            <ol className="relative space-y-5 border-l border-border pl-5">
               {candidate.work_history.map((role, index) => (
                 <li key={`${role.company ?? "role"}-${index}`} className="relative">
                   <span
-                    className="absolute top-1.5 -left-[25px] size-2.5 rounded-full border-2 border-white bg-[#635BFF]"
+                    className="absolute top-1.5 -left-[25px] size-2.5 rounded-full border-2 border-white bg-hp-accent"
                     aria-hidden="true"
                   />
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
-                      <h3 className="text-sm font-semibold text-[#101828]">
+                      <h3 className="text-sm font-semibold text-foreground">
                         {role.title || "Untitled Role"}
                       </h3>
-                      <p className="text-xs font-medium text-[#1D2939]">
+                      <p className="text-xs font-medium text-foreground">
                         {role.company || "Company not specified"}
                         {role.location ? ` · ${role.location}` : ""}
                       </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <Badge variant="outline" className="text-[11px] text-[#667085]">
+                      <Badge variant="outline" className="text-xs text-muted-foreground">
                         {formatDateRange(role.start_date, role.end_date, role.is_current)}
                       </Badge>
                       {typeof role.duration_months === "number" ? (
-                        <Badge variant="secondary" className="text-[11px]">
+                        <Badge variant="secondary" className="text-xs">
                           {role.duration_months} mo
                         </Badge>
                       ) : null}
                     </div>
                   </div>
                   {role.summary ? (
-                    <p className="mt-2 text-xs leading-relaxed text-[#667085]">
+                    <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
                       {role.summary}
                     </p>
                   ) : null}
                   {role.highlights && role.highlights.length > 0 ? (
-                    <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-[#1D2939]">
+                    <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-foreground">
                       {role.highlights.map((item, hIdx) => (
                         <li key={hIdx}>{item}</li>
                       ))}
@@ -277,11 +277,11 @@ export function CandidateStructuredProfile({
 
       <div className="grid gap-5 md:grid-cols-2">
         <Card>
-          <CardHeader className="border-b border-[#E2E8F0]">
+          <CardHeader className="border-b border-border">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <GraduationCap
-                  className="size-4 text-[#14B8A6]"
+                  className="size-4 text-hp-teal-text"
                   aria-hidden="true"
                 />
                 <CardTitle className="text-base">Education</CardTitle>
@@ -291,22 +291,22 @@ export function CandidateStructuredProfile({
           </CardHeader>
           <CardContent>
             {candidate.education.length === 0 ? (
-              <p className="text-sm text-[#667085]">No education records extracted.</p>
+              <p className="text-sm text-muted-foreground">No education records extracted.</p>
             ) : (
               <div className="space-y-4">
                 {candidate.education.map((edu, index) => (
                   <div
                     key={`${edu.institution ?? "edu"}-${index}`}
-                    className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3.5"
+                    className="rounded-lg border border-border bg-background p-3.5"
                   >
-                    <p className="text-sm font-semibold text-[#101828]">
+                    <p className="text-sm font-semibold text-foreground">
                       {edu.institution || "Institution not specified"}
                     </p>
-                    <p className="mt-0.5 text-xs font-medium text-[#1D2939]">
+                    <p className="mt-0.5 text-xs font-medium text-foreground">
                       {[edu.degree, edu.field_of_study].filter(Boolean).join(" · ") ||
                         "Degree details not specified"}
                     </p>
-                    <div className="mt-1.5 flex flex-wrap gap-2 text-[11px] text-[#667085]">
+                    <div className="mt-1.5 flex flex-wrap gap-2 text-xs text-muted-foreground">
                       <span>{formatDateRange(edu.start_date, edu.end_date)}</span>
                       {edu.gpa ? <span>· GPA {edu.gpa}</span> : null}
                       {edu.location ? <span>· {edu.location}</span> : null}
@@ -319,24 +319,24 @@ export function CandidateStructuredProfile({
         </Card>
 
         <Card>
-          <CardHeader className="border-b border-[#E2E8F0]">
+          <CardHeader className="border-b border-border">
             <div className="flex items-center gap-2">
-              <Award className="size-4 text-[#635BFF]" aria-hidden="true" />
+              <Award className="size-4 text-hp-accent-text" aria-hidden="true" />
               <CardTitle className="text-base">Certifications</CardTitle>
             </div>
           </CardHeader>
           <CardContent>
             {candidate.certifications.length === 0 ? (
-              <p className="text-sm text-[#667085]">No certifications extracted.</p>
+              <p className="text-sm text-muted-foreground">No certifications extracted.</p>
             ) : (
               <div className="space-y-3">
                 {candidate.certifications.map((cert, index) => (
                   <div
                     key={`${cert.name ?? "cert"}-${index}`}
-                    className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3.5"
+                    className="rounded-lg border border-border bg-background p-3.5"
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <p className="text-sm font-semibold text-[#101828]">
+                      <p className="text-sm font-semibold text-foreground">
                         {cert.name || "Unnamed Certification"}
                       </p>
                       {isSafeHttpUrl(cert.credential_url) ? (
@@ -344,19 +344,19 @@ export function CandidateStructuredProfile({
                           href={cert.credential_url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-xs font-medium text-[#635BFF] hover:underline"
+                          className="text-xs font-medium text-hp-accent-text hover:underline"
                         >
                           Verify
                         </a>
                       ) : null}
                     </div>
-                    <p className="mt-0.5 text-xs text-[#667085]">
+                    <p className="mt-0.5 text-xs text-muted-foreground">
                       {cert.issuer || "Issuer not specified"}
                       {cert.issue_date ? ` · Issued ${cert.issue_date}` : ""}
                       {cert.expiry_date ? ` · Expires ${cert.expiry_date}` : ""}
                     </p>
                     {cert.credential_id ? (
-                      <p className="mt-1 font-mono text-[11px] text-[#667085]">
+                      <p className="mt-1 font-mono text-xs text-muted-foreground">
                         ID: {cert.credential_id}
                       </p>
                     ) : null}
@@ -370,10 +370,10 @@ export function CandidateStructuredProfile({
 
       {candidate.projects.length > 0 ? (
         <Card>
-          <CardHeader className="border-b border-[#E2E8F0]">
+          <CardHeader className="border-b border-border">
             <div className="flex items-center gap-2">
               <FolderKanban
-                className="size-4 text-[#635BFF]"
+                className="size-4 text-hp-accent-text"
                 aria-hidden="true"
               />
               <CardTitle className="text-base">
@@ -385,15 +385,15 @@ export function CandidateStructuredProfile({
             {candidate.projects.map((project, index) => (
               <div
                 key={`${project.name ?? "project"}-${index}`}
-                className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3.5"
+                className="rounded-lg border border-border bg-background p-3.5"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <p className="text-sm font-semibold text-[#101828]">
+                    <p className="text-sm font-semibold text-foreground">
                       {project.name || "Untitled Project"}
                     </p>
                     {project.role ? (
-                      <p className="text-xs text-[#667085]">{project.role}</p>
+                      <p className="text-xs text-muted-foreground">{project.role}</p>
                     ) : null}
                   </div>
                   {isSafeHttpUrl(project.url) ? (
@@ -401,7 +401,7 @@ export function CandidateStructuredProfile({
                       href={project.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-medium text-[#635BFF] hover:underline"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-hp-accent-text hover:underline"
                     >
                       Link
                       <ExternalLink className="size-3" aria-hidden="true" />
@@ -409,14 +409,14 @@ export function CandidateStructuredProfile({
                   ) : null}
                 </div>
                 {project.description ? (
-                  <p className="mt-2 text-xs leading-relaxed text-[#1D2939]">
+                  <p className="mt-2 text-xs leading-relaxed text-foreground">
                     {project.description}
                   </p>
                 ) : null}
                 {project.technologies && project.technologies.length > 0 ? (
                   <div className="mt-2.5 flex flex-wrap gap-1">
                     {project.technologies.map((tech) => (
-                      <Badge key={tech} variant="outline" className="text-[11px]">
+                      <Badge key={tech} variant="outline" className="text-xs">
                         {tech}
                       </Badge>
                     ))}
@@ -429,7 +429,7 @@ export function CandidateStructuredProfile({
       ) : null}
 
       <Card>
-        <CardHeader className="border-b border-[#E2E8F0]">
+        <CardHeader className="border-b border-border">
           <div className="flex items-center gap-2">
             <AlertTriangle
               className="size-4 text-amber-600"
@@ -449,22 +449,22 @@ export function CandidateStructuredProfile({
               {confidenceEntries.map(([fieldName, item]) => (
                 <div
                   key={fieldName}
-                  className="flex flex-col gap-1 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3"
+                  className="flex flex-col gap-1 rounded-lg border border-border bg-background p-3"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold capitalize text-[#101828]">
+                    <span className="text-xs font-semibold capitalize text-foreground">
                       {fieldName.replace(/_/g, " ")}
                     </span>
                     <ConfidenceIndicatorBadge confidence={item} />
                   </div>
                   {item.note ? (
-                    <p className="text-xs text-[#667085]">{item.note}</p>
+                    <p className="text-xs text-muted-foreground">{item.note}</p>
                   ) : null}
                 </div>
               ))}
             </div>
           ) : (
-            <p className="text-xs text-[#667085]">
+            <p className="text-xs text-muted-foreground">
               No field-level confidence metadata recorded for this candidate yet.
             </p>
           )}
@@ -474,10 +474,10 @@ export function CandidateStructuredProfile({
             <>
               <Separator />
               <div className="space-y-2">
-                <p className="text-xs font-medium text-[#667085]">
+                <p className="text-xs font-medium text-muted-foreground">
                   Uncertainty &amp; extraction notes
                 </p>
-                <ul className="space-y-1.5 text-xs text-[#1D2939]">
+                <ul className="space-y-1.5 text-xs text-foreground">
                   {[...candidate.uncertainty_notes, ...candidate.extraction_notes].map(
                     (note, idx) => (
                       <li
@@ -501,17 +501,17 @@ export function CandidateStructuredProfile({
             <>
               <Separator />
               <div className="space-y-2">
-                <p className="text-xs font-medium text-[#667085]">
+                <p className="text-xs font-medium text-muted-foreground">
                   Verbatim evidence snippets
                 </p>
                 <div className="space-y-2">
                   {candidate.evidence_snippets.map((snippet, idx) => (
                     <blockquote
                       key={idx}
-                      className="flex items-start gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-xs text-[#1D2939]"
+                      className="flex items-start gap-2 rounded-lg border border-border bg-background p-3 text-xs text-foreground"
                     >
                       <Quote
-                        className="mt-0.5 size-3.5 shrink-0 text-[#635BFF]"
+                        className="mt-0.5 size-3.5 shrink-0 text-hp-accent-text"
                         aria-hidden="true"
                       />
                       <span>{snippet}</span>

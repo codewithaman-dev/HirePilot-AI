@@ -101,10 +101,10 @@ export default function AdminOverviewPage() {
       ) : overviewQuery.isError ? (
         <div
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 p-5 text-sm text-red-800"
+          className="rounded-xl border border-hp-error/30 bg-hp-error-soft p-5 text-sm text-hp-error-text"
         >
           <p className="font-medium">Unable to load platform overview</p>
-          <p className="mt-1 text-xs text-red-700">
+          <p className="mt-1 text-xs">
             {overviewQuery.error instanceof ApiError
               ? overviewQuery.error.message
               : "Please try again"}
@@ -114,7 +114,7 @@ export default function AdminOverviewPage() {
             size="sm"
             variant="outline"
             onClick={() => void overviewQuery.refetch()}
-            className="mt-3 border-red-200 bg-white text-red-700 hover:bg-red-100"
+            className="mt-3"
           >
             Retry
           </Button>
@@ -125,13 +125,13 @@ export default function AdminOverviewPage() {
             {kpis.map((kpi) => (
               <div
                 key={kpi.label}
-                className="rounded-xl border border-[#E2E8F0] bg-white p-4"
+                className="rounded-xl border border-border bg-card p-4"
               >
-                <p className="text-xs text-[#667085]">{kpi.label}</p>
-                <p className="mt-2 text-2xl font-medium text-[#101828] tabular-nums">
+                <p className="text-xs text-muted-foreground">{kpi.label}</p>
+                <p className="mt-2 text-2xl font-medium text-foreground tabular-nums">
                   {kpi.value}
                 </p>
-                <p className="mt-1 text-xs text-[#667085] tabular-nums">
+                <p className="mt-1 text-xs text-muted-foreground tabular-nums">
                   {kpi.context}
                 </p>
               </div>
@@ -143,59 +143,59 @@ export default function AdminOverviewPage() {
               title="User growth"
               subtitle="Daily account registrations recorded across the platform"
               points={data.user_growth}
-              accentClass="bg-[#635BFF]"
+              accentClass="bg-hp-accent"
             />
             <AdminTimeSeriesChart
               title="Organization growth"
               subtitle="Daily tenant workspaces created"
               points={data.org_growth}
-              accentClass="bg-[#14B8A6]"
+              accentClass="bg-hp-teal"
             />
             <AdminTimeSeriesChart
               title="Agent usage"
               subtitle="Daily LangGraph recruiting agent executions"
               points={data.agent_usage}
-              accentClass="bg-[#101828]"
+              accentClass="bg-primary"
             />
             <AdminTimeSeriesChart
               title="Platform activity"
               subtitle="Daily audited actions across platform and workspaces"
               points={data.platform_activity}
-              accentClass="bg-[#475467]"
+              accentClass="bg-muted-foreground"
             />
           </div>
 
           <section
             aria-label="Recent platform activity"
-            className="rounded-xl border border-[#E2E8F0] bg-white p-5"
+            className="rounded-xl border border-border bg-card p-5"
           >
             <div className="mb-3 flex items-center justify-between gap-2">
-              <h2 className="text-sm font-medium text-[#101828]">
+              <h2 className="text-sm font-medium text-foreground">
                 Recent activity
               </h2>
               <Link
                 href="/admin/audit-logs"
-                className="rounded text-xs font-medium text-[#635BFF] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#635BFF]/40"
+                className="inline-flex min-h-9 items-center rounded text-xs font-medium text-hp-accent-text hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
               >
                 View audit logs
               </Link>
             </div>
             {data.recent_activity.length === 0 ? (
-              <p className="rounded-lg border border-dashed border-[#CBD5E1] bg-[#F8FAFC] p-6 text-center text-xs text-[#667085]">
+              <p className="rounded-lg border border-dashed border-border bg-background p-6 text-center text-xs text-muted-foreground">
                 No audit events recorded yet
               </p>
             ) : (
-              <ul className="divide-y divide-[#F1F5F9]">
+              <ul className="divide-y divide-border">
                 {data.recent_activity.slice(0, 10).map((entry) => (
                   <li
                     key={entry.id}
                     className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-xs"
                   >
                     <div className="min-w-0">
-                      <p className="font-mono font-medium text-[#101828]">
+                      <p className="break-all font-mono font-medium text-foreground">
                         {entry.action}
                       </p>
-                      <p className="truncate text-[#667085]">
+                      <p className="truncate text-muted-foreground">
                         {entry.actor_email ?? entry.actor_id ?? "System"} ·{" "}
                         {entry.target_type}
                         {entry.target_id ? ` (${entry.target_id})` : ""}
@@ -203,16 +203,15 @@ export default function AdminOverviewPage() {
                     </div>
                     <div className="flex shrink-0 items-center gap-2">
                       <Badge
-                        variant="outline"
-                        className={
+                        variant={
                           entry.outcome === "failure" || entry.outcome === "denied"
-                            ? "border-red-200 bg-red-50 text-[11px] text-red-700"
-                            : "border-[#E2E8F0] bg-[#F8FAFC] text-[11px] text-[#475467]"
+                            ? "destructive"
+                            : "secondary"
                         }
                       >
                         {entry.outcome}
                       </Badge>
-                      <span className="font-mono text-[11px] text-[#667085] tabular-nums">
+                      <span className="font-mono text-xs text-muted-foreground tabular-nums">
                         {formatDateInTimezone(entry.created_at, "UTC")}
                       </span>
                     </div>

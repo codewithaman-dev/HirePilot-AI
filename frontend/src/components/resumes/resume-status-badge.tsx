@@ -189,7 +189,7 @@ export function ResumeStatusBadge({
     ) : status === "parsed" ? (
       <CheckCircle2 className="size-3" aria-hidden="true" />
     ) : status === "duplicate" ? (
-      <CopyCheck className="size-3 text-[#635BFF]" aria-hidden="true" />
+      <CopyCheck className="size-3 text-hp-accent-text" aria-hidden="true" />
     ) : status === "failed" ? (
       <XCircle className="size-3" aria-hidden="true" />
     ) : (

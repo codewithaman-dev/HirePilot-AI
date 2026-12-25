@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -15,10 +16,17 @@ import {
 import { motion } from "motion/react";
 import { toast } from "sonner";
 
-import { CandidateEditDrawer } from "@/components/candidates/candidate-edit-drawer";
 import { CandidateProfileHeader } from "@/components/candidates/candidate-profile-header";
 import { CandidateResumePreview } from "@/components/candidates/candidate-resume-preview";
 import { CandidateStructuredProfile } from "@/components/candidates/candidate-structured-profile";
+
+const CandidateEditDrawer = dynamic(
+  () =>
+    import("@/components/candidates/candidate-edit-drawer").then(
+      (mod) => mod.CandidateEditDrawer
+    ),
+  { ssr: false }
+);
 import { AppShell } from "@/components/layout/app-shell";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { EmptyState } from "@/components/shared/empty-state";
@@ -113,6 +121,7 @@ export default function CandidateProfilePage() {
         <LoadingSkeleton variant="page" />
       ) : !workspace.configured ? (
         <EmptyState
+          headingAs="h1"
           icon={Lock}
           badge="Configuration Required"
           title="Configure Supabase to view candidate profiles"
@@ -120,6 +129,7 @@ export default function CandidateProfilePage() {
         />
       ) : !workspace.user ? (
         <EmptyState
+          headingAs="h1"
           icon={ShieldCheck}
           badge="Authentication Required"
           title="Sign in to view candidate profile"
@@ -137,6 +147,7 @@ export default function CandidateProfilePage() {
         />
       ) : workspace.needsOnboarding || !profile ? (
         <EmptyState
+          headingAs="h1"
           icon={ShieldCheck}
           badge="Onboarding Required"
           title="Complete workspace onboarding"
@@ -156,7 +167,7 @@ export default function CandidateProfilePage() {
         <LoadingSkeleton variant="page" />
       ) : candidateQuery.isError ? (
         <div className="space-y-4">
-          <Button asChild variant="ghost" size="sm" className="-ml-2 text-[#667085]">
+          <Button asChild variant="ghost" size="sm" className="-ml-2 text-muted-foreground">
             <Link href="/candidates">
               <ArrowLeft className="size-4" aria-hidden="true" />
               Back to Candidates
@@ -201,18 +212,18 @@ export default function CandidateProfilePage() {
             onDelete={() => setDeleteOpen(true)}
           />
 
-          {/* Desktop workspace mode selector */}
-          <div className="hidden items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-white px-4 py-2.5 lg:flex">
-            <p className="text-xs text-[#667085]">
+          {/* Desktop workspace mode selector (xl+ only to keep 1024px tablets spacious) */}
+          <div className="hidden items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-2.5 xl:flex">
+            <p className="text-xs text-muted-foreground">
               Workspace layout — inspect extracted structure alongside the private source resume.
             </p>
-            <div className="inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-1">
+            <div className="inline-flex items-center gap-1 rounded-lg border border-border bg-background p-1">
               <Button
                 type="button"
                 size="sm"
                 variant={workspaceLayout === "split" ? "default" : "ghost"}
                 onClick={() => setWorkspaceLayout("split")}
-                className="h-7 px-2.5 text-xs"
+                className="h-8 px-2.5 text-xs"
               >
                 <Columns2 className="size-3.5" aria-hidden="true" />
                 Split View
@@ -222,7 +233,7 @@ export default function CandidateProfilePage() {
                 size="sm"
                 variant={workspaceLayout === "profile" ? "default" : "ghost"}
                 onClick={() => setWorkspaceLayout("profile")}
-                className="h-7 px-2.5 text-xs"
+                className="h-8 px-2.5 text-xs"
               >
                 <UserCheck className="size-3.5" aria-hidden="true" />
                 Structured Profile
@@ -232,7 +243,7 @@ export default function CandidateProfilePage() {
                 size="sm"
                 variant={workspaceLayout === "preview" ? "default" : "ghost"}
                 onClick={() => setWorkspaceLayout("preview")}
-                className="h-7 px-2.5 text-xs"
+                className="h-8 px-2.5 text-xs"
               >
                 <FileText className="size-3.5" aria-hidden="true" />
                 Resume Preview
@@ -241,7 +252,7 @@ export default function CandidateProfilePage() {
           </div>
 
           {/* Mobile/tablet tabbed workspace */}
-          <div className="lg:hidden">
+          <div className="xl:hidden">
             <Tabs defaultValue="profile" className="space-y-4">
               <TabsList className="w-full">
                 <TabsTrigger value="profile">
@@ -271,13 +282,13 @@ export default function CandidateProfilePage() {
           </div>
 
           {/* Desktop two-column / focused workspace */}
-          <div className="hidden lg:block">
+          <div className="hidden xl:block">
             {workspaceLayout === "split" ? (
-              <div className="grid items-start gap-6 lg:grid-cols-12">
-                <div className="lg:col-span-7">
+              <div className="grid items-start gap-6 xl:grid-cols-12">
+                <div className="xl:col-span-7">
                   <CandidateStructuredProfile candidate={candidate} />
                 </div>
-                <div className="lg:sticky lg:top-6 lg:col-span-5">
+                <div className="xl:sticky xl:top-6 xl:col-span-5">
                   <CandidateResumePreview
                     candidateId={candidate.id}
                     resumes={candidate.resumes}

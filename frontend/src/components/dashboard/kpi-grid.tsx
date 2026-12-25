@@ -73,10 +73,10 @@ export function KpiGrid({ counts }: { counts: DashboardCounts }) {
             ease: [0.22, 1, 0.36, 1],
           }}
         >
-          <Link href={kpi.href} className="block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#635BFF]/40">
-            <Card className="h-full border-[#E2E8F0] shadow-none transition-colors hover:border-[#101828]/20">
+          <Link href={kpi.href} className="block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40">
+            <Card className="h-full border-border shadow-none transition-colors hover:border-primary/20">
               <CardHeader className="pb-2">
-                <CardTitle className="text-xs font-normal text-[#667085]">
+                <CardTitle className="text-xs font-normal text-muted-foreground">
                   {kpi.label}
                 </CardTitle>
               </CardHeader>
@@ -84,13 +84,13 @@ export function KpiGrid({ counts }: { counts: DashboardCounts }) {
                 <div
                   className={
                     kpi.accent && counts.pending_approvals > 0
-                      ? "text-3xl font-medium tracking-tight tabular-nums text-[#635BFF]"
-                      : "text-3xl font-medium tracking-tight tabular-nums text-[#101828]"
+                      ? "text-3xl font-medium tracking-tight tabular-nums text-hp-accent-text"
+                      : "text-3xl font-medium tracking-tight tabular-nums text-foreground"
                   }
                 >
                   {kpi.value}
                 </div>
-                <p className="mt-2 text-xs text-[#667085]">{kpi.helper}</p>
+                <p className="mt-2 text-xs text-muted-foreground">{kpi.helper}</p>
               </CardContent>
             </Card>
           </Link>

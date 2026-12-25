@@ -118,7 +118,7 @@ export function OrganizationTab({ workspace }: { workspace: WorkspaceState }) {
 
   return (
     <Card>
-      <CardHeader className="border-b border-[#E2E8F0]">
+      <CardHeader className="border-b border-border">
         <div className="flex items-center justify-between gap-2">
           <div>
             <CardTitle className="text-base">Organization Profile</CardTitle>
@@ -126,13 +126,13 @@ export function OrganizationTab({ workspace }: { workspace: WorkspaceState }) {
               Tenant metadata, organization type, and team size
             </CardDescription>
           </div>
-          <Building2 className="size-4 text-[#635BFF]" aria-hidden="true" />
+          <Building2 className="size-4 text-hp-accent-text" aria-hidden="true" />
         </div>
       </CardHeader>
       <CardContent className="space-y-5">
         {!workspace.configured || !workspace.user ? (
           <div className="space-y-3">
-            <p className="text-sm text-[#667085]">
+            <p className="text-sm text-muted-foreground">
               Sign in to view your organization configuration.
             </p>
             <Button asChild size="sm" variant="accent">
@@ -141,7 +141,7 @@ export function OrganizationTab({ workspace }: { workspace: WorkspaceState }) {
           </div>
         ) : workspace.needsOnboarding || !profile || !org ? (
           <div className="space-y-3">
-            <p className="text-sm text-[#667085]">
+            <p className="text-sm text-muted-foreground">
               Provision an organization workspace during onboarding first.
             </p>
             <Button asChild size="sm" variant="accent">
@@ -153,7 +153,7 @@ export function OrganizationTab({ workspace }: { workspace: WorkspaceState }) {
             {!canEditOrganization ? (
               <div
                 role="status"
-                className="flex items-start gap-2.5 rounded-lg border border-amber-200 bg-amber-50/70 p-3.5 text-xs text-[#101828]"
+                className="flex items-start gap-2.5 rounded-lg border border-amber-200 bg-amber-50/70 p-3.5 text-xs text-foreground"
               >
                 <Lock
                   className="mt-0.5 size-4 shrink-0 text-amber-600"
@@ -161,9 +161,9 @@ export function OrganizationTab({ workspace }: { workspace: WorkspaceState }) {
                 />
                 <div className="space-y-0.5">
                   <p className="font-semibold">Read-only organization view</p>
-                  <p className="leading-relaxed text-[#667085]">
+                  <p className="leading-relaxed text-muted-foreground">
                     Your current role is{" "}
-                    <span className="font-medium text-[#101828]">
+                    <span className="font-medium text-foreground">
                       {formatRoleLabel(profile.role)}
                     </span>
                     . Only organization Owners and Admins can edit organization settings.
@@ -172,16 +172,16 @@ export function OrganizationTab({ workspace }: { workspace: WorkspaceState }) {
               </div>
             ) : null}
 
-            <div className="grid gap-3 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 text-xs sm:grid-cols-2">
+            <div className="grid gap-3 rounded-lg border border-border bg-background p-3.5 text-xs sm:grid-cols-2">
               <div>
-                <p className="text-[#667085]">Organization slug</p>
-                <p className="mt-0.5 font-mono font-medium text-[#101828]">
+                <p className="text-muted-foreground">Organization slug</p>
+                <p className="mt-0.5 font-mono font-medium text-foreground">
                   {org.slug}
                 </p>
               </div>
               <div>
-                <p className="text-[#667085]">Organization ID</p>
-                <p className="mt-0.5 truncate font-mono text-[#101828]">
+                <p className="text-muted-foreground">Organization ID</p>
+                <p className="mt-0.5 truncate font-mono text-foreground">
                   {org.id}
                 </p>
               </div>

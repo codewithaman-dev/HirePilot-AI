@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ChevronDown, ChevronRight } from "lucide-react";
 
 import { AdminShell } from "@/components/admin/admin-shell";
+import { MobileCardList } from "@/components/shared/mobile-card-list";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -26,12 +27,84 @@ import {
 } from "@/components/ui/table";
 import { useWorkspace } from "@/hooks/use-workspace";
 import { adminQueryKeys, listAdminAgentLogs } from "@/lib/admin-api";
+import type { AdminAgentRunItem } from "@/lib/admin-types";
 import { ApiError } from "@/lib/api";
 import { formatDateInTimezone } from "@/lib/approvals-api";
 import {
   formatEstimatedCostUsd,
   formatLatencyMs,
 } from "@/lib/evaluations-api";
+
+function runBadgeVariant(status: string) {
+  if (status === "failed") return "destructive" as const;
+  if (status === "awaiting_approval") return "warning" as const;
+  return "teal" as const;
+}
+
+function RunExpandedDetails({ run }: { run: AdminAgentRunItem }) {
+  return (
+    <div className="space-y-3 text-xs">
+      {run.error_message ? (
+        <p
+          role="alert"
+          className="rounded border border-hp-error/30 bg-hp-error-soft px-3 py-2 text-hp-error-text"
+        >
+          {run.error_message}
+        </p>
+      ) : null}
+      {run.input_summary ? (
+        <div>
+          <p className="font-medium text-muted-foreground">
+            Input summary (redacted)
+          </p>
+          <p className="text-foreground">{run.input_summary}</p>
+        </div>
+      ) : null}
+      {run.tool_calls.length === 0 ? (
+        <p className="text-muted-foreground">
+          No tool calls logged for this run.
+        </p>
+      ) : (
+        <ul className="space-y-2">
+          {run.tool_calls.map((tc) => (
+            <li
+              key={tc.id}
+              className="rounded-lg border border-border bg-card p-3"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="break-all font-mono font-semibold text-foreground">
+                  {tc.tool_name}
+                </span>
+                <div className="flex items-center gap-2 text-xs text-muted-foreground tabular-nums">
+                  <Badge variant="outline">{tc.status}</Badge>
+                  <span>{formatLatencyMs(tc.duration_ms)}</span>
+                </div>
+              </div>
+              <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <div>
+                  <p className="mb-1 text-xs font-medium text-muted-foreground">
+                    Input (redacted)
+                  </p>
+                  <pre className="max-h-32 overflow-auto rounded border border-border bg-background p-2 font-mono text-xs text-foreground">
+                    {JSON.stringify(tc.tool_input, null, 2)}
+                  </pre>
+                </div>
+                <div>
+                  <p className="mb-1 text-xs font-medium text-muted-foreground">
+                    Output (redacted)
+                  </p>
+                  <pre className="max-h-32 overflow-auto rounded border border-border bg-background p-2 font-mono text-xs text-foreground">
+                    {JSON.stringify(tc.tool_output, null, 2)}
+                  </pre>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
 
 export default function AdminAgentLogsPage() {
   const workspace = useWorkspace();
@@ -80,8 +153,8 @@ export default function AdminAgentLogsPage() {
       title="Agent logs"
       description="Paginated, redacted LangGraph executions and tool invocations across all organizations"
     >
-      <div className="flex flex-wrap items-center gap-2.5">
-        <div className="min-w-[220px] flex-1 sm:max-w-xs">
+      <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
+        <div className="w-full sm:w-auto sm:min-w-[200px] sm:flex-1 sm:max-w-xs">
           <label htmlFor="admin-agent-workflow" className="sr-only">
             Filter by workflow name
           </label>
@@ -93,10 +166,10 @@ export default function AdminAgentLogsPage() {
               setPage(1);
             }}
             placeholder="Filter by workflow name"
-            className="bg-white text-sm"
+            className="bg-card text-sm"
           />
         </div>
-        <div>
+        <div className="w-full sm:w-[172px]">
           <label htmlFor="admin-agent-status" className="sr-only">
             Filter agent logs by status
           </label>
@@ -109,7 +182,7 @@ export default function AdminAgentLogsPage() {
           >
             <SelectTrigger
               id="admin-agent-status"
-              className="w-[172px] bg-white text-xs"
+              className="w-full bg-card text-xs"
             >
               <SelectValue />
             </SelectTrigger>
@@ -131,7 +204,7 @@ export default function AdminAgentLogsPage() {
               setStatusFilter("all");
               setPage(1);
             }}
-            className="h-9 text-xs text-[#475467]"
+            className="h-10 text-xs text-muted-foreground sm:h-9"
           >
             Clear filters
           </Button>
@@ -143,10 +216,10 @@ export default function AdminAgentLogsPage() {
       ) : query.isError ? (
         <div
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 p-5 text-sm text-red-800"
+          className="rounded-xl border border-hp-error/30 bg-hp-error-soft p-5 text-sm text-hp-error-text"
         >
           <p className="font-medium">Unable to load agent logs</p>
-          <p className="mt-1 text-xs text-red-700">
+          <p className="mt-1 text-xs">
             {query.error instanceof ApiError
               ? query.error.message
               : "Please try again"}
@@ -156,19 +229,78 @@ export default function AdminAgentLogsPage() {
             size="sm"
             variant="outline"
             onClick={() => void query.refetch()}
-            className="mt-3 border-red-200 bg-white text-red-700 hover:bg-red-100"
+            className="mt-3"
           >
             Retry
           </Button>
         </div>
       ) : (
         <div className="space-y-3">
-          <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white">
+          <div className="md:hidden">
+            <MobileCardList
+              items={items}
+              keyExtractor={(run) => run.id}
+              emptyMessage="No agent logs match the current filters."
+              renderItem={(run) => {
+                const isOpen = Boolean(expandedIds[run.id]);
+                return (
+                  <div className="space-y-3 text-xs">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="font-medium text-foreground">
+                          {run.workflow_name}
+                        </p>
+                        <p className="font-mono text-xs text-muted-foreground">
+                          {run.id.slice(0, 8)} · org {run.organization_id.slice(0, 8)}
+                        </p>
+                      </div>
+                      <Badge variant={runBadgeVariant(run.status)}>
+                        {run.status}
+                      </Badge>
+                    </div>
+                    <div className="flex flex-wrap gap-x-4 gap-y-1 text-muted-foreground tabular-nums">
+                      <span>Tools: {run.tool_calls.length}</span>
+                      <span>{formatLatencyMs(run.latency_ms)}</span>
+                      <span>
+                        {telemetryAvailable && run.estimated_cost_usd != null
+                          ? formatEstimatedCostUsd(
+                              run.estimated_cost_usd,
+                              telemetryAvailable
+                            )
+                          : "Telemetry unavailable"}
+                      </span>
+                    </div>
+                    <p className="font-mono text-xs text-muted-foreground tabular-nums">
+                      {formatDateInTimezone(run.created_at, "UTC")}
+                    </p>
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      onClick={() => toggleExpand(run.id)}
+                      aria-expanded={isOpen}
+                      className="w-full"
+                    >
+                      {isOpen ? (
+                        <ChevronDown className="size-4" aria-hidden="true" />
+                      ) : (
+                        <ChevronRight className="size-4" aria-hidden="true" />
+                      )}
+                      {isOpen ? "Hide run details" : "Inspect run details"}
+                    </Button>
+                    {isOpen ? <RunExpandedDetails run={run} /> : null}
+                  </div>
+                );
+              }}
+            />
+          </div>
+
+          <div className="hidden overflow-x-auto rounded-xl border border-border bg-card md:block">
             <Table>
               <TableHeader>
-                <TableRow className="bg-[#F8FAFC]">
+                <TableRow className="bg-background">
                   <TableHead className="w-10" />
-                  <TableHead>Workflow & Run</TableHead>
+                  <TableHead>Workflow &amp; Run</TableHead>
                   <TableHead>Status</TableHead>
                   <TableHead>Tools</TableHead>
                   <TableHead>Duration</TableHead>
@@ -181,7 +313,7 @@ export default function AdminAgentLogsPage() {
                   <TableRow>
                     <TableCell
                       colSpan={7}
-                      className="py-10 text-center text-xs text-[#667085]"
+                      className="py-10 text-center text-xs text-muted-foreground"
                     >
                       No agent logs match the current filters.
                     </TableCell>
@@ -191,14 +323,14 @@ export default function AdminAgentLogsPage() {
                     const isOpen = Boolean(expandedIds[run.id]);
                     return (
                       <Fragment key={run.id}>
-                        <TableRow className="hover:bg-[#F8FAFC]">
+                        <TableRow className="hover:bg-background">
                           <TableCell>
                             <button
                               type="button"
                               onClick={() => toggleExpand(run.id)}
                               aria-expanded={isOpen}
                               aria-label={`${isOpen ? "Collapse" : "Expand"} run ${run.id.slice(0, 8)}`}
-                              className="flex size-8 cursor-pointer items-center justify-center rounded-md text-[#667085] transition-colors hover:bg-[#F1F5F9] hover:text-[#101828] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#635BFF]/40"
+                              className="flex size-9 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                             >
                               {isOpen ? (
                                 <ChevronDown className="size-4" aria-hidden="true" />
@@ -208,24 +340,15 @@ export default function AdminAgentLogsPage() {
                             </button>
                           </TableCell>
                           <TableCell className="text-xs">
-                            <p className="font-medium text-[#101828]">
+                            <p className="font-medium text-foreground">
                               {run.workflow_name}
                             </p>
-                            <p className="font-mono text-[11px] text-[#667085]">
+                            <p className="font-mono text-xs text-muted-foreground">
                               {run.id.slice(0, 8)} · org {run.organization_id.slice(0, 8)}
                             </p>
                           </TableCell>
                           <TableCell>
-                            <Badge
-                              variant="outline"
-                              className={
-                                run.status === "failed"
-                                  ? "border-red-200 bg-red-50 text-red-700"
-                                  : run.status === "awaiting_approval"
-                                    ? "border-amber-200 bg-amber-50 text-amber-800"
-                                    : "border-[#14B8A6]/30 bg-[#14B8A6]/10 text-[#0F766E]"
-                              }
-                            >
+                            <Badge variant={runBadgeVariant(run.status)}>
                               {run.status}
                             </Badge>
                           </TableCell>
@@ -235,7 +358,7 @@ export default function AdminAgentLogsPage() {
                           <TableCell className="font-mono text-xs tabular-nums">
                             {formatLatencyMs(run.latency_ms)}
                           </TableCell>
-                          <TableCell className="text-xs text-[#667085] tabular-nums">
+                          <TableCell className="text-xs text-muted-foreground tabular-nums">
                             {telemetryAvailable && run.estimated_cost_usd != null
                               ? formatEstimatedCostUsd(
                                   run.estimated_cost_usd,
@@ -243,79 +366,14 @@ export default function AdminAgentLogsPage() {
                                 )
                               : "Telemetry unavailable"}
                           </TableCell>
-                          <TableCell className="text-xs text-[#667085]">
+                          <TableCell className="text-xs text-muted-foreground">
                             {formatDateInTimezone(run.created_at, "UTC")}
                           </TableCell>
                         </TableRow>
                         {isOpen ? (
-                          <TableRow className="bg-[#F8FAFC]">
+                          <TableRow className="bg-background">
                             <TableCell colSpan={7} className="p-4">
-                              <div className="space-y-3 text-xs">
-                                {run.error_message ? (
-                                  <p
-                                    role="alert"
-                                    className="rounded border border-red-200 bg-red-50 px-3 py-2 text-red-700"
-                                  >
-                                    {run.error_message}
-                                  </p>
-                                ) : null}
-                                {run.input_summary ? (
-                                  <div>
-                                    <p className="font-medium text-[#475467]">
-                                      Input summary (redacted)
-                                    </p>
-                                    <p className="text-[#1D2939]">
-                                      {run.input_summary}
-                                    </p>
-                                  </div>
-                                ) : null}
-                                {run.tool_calls.length === 0 ? (
-                                  <p className="text-[#667085]">
-                                    No tool calls logged for this run.
-                                  </p>
-                                ) : (
-                                  <ul className="space-y-2">
-                                    {run.tool_calls.map((tc) => (
-                                      <li
-                                        key={tc.id}
-                                        className="rounded-lg border border-[#E2E8F0] bg-white p-3"
-                                      >
-                                        <div className="flex flex-wrap items-center justify-between gap-2">
-                                          <span className="font-mono font-semibold text-[#101828]">
-                                            {tc.tool_name}
-                                          </span>
-                                          <div className="flex items-center gap-2 text-[11px] text-[#667085] tabular-nums">
-                                            <Badge variant="outline" className="text-[11px]">
-                                              {tc.status}
-                                            </Badge>
-                                            <span>
-                                              {formatLatencyMs(tc.duration_ms)}
-                                            </span>
-                                          </div>
-                                        </div>
-                                        <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                                          <div>
-                                            <p className="mb-1 text-[11px] font-medium text-[#667085]">
-                                              Input (redacted)
-                                            </p>
-                                            <pre className="max-h-32 overflow-auto rounded border border-[#E2E8F0] bg-[#F8FAFC] p-2 font-mono text-[11px] text-[#1D2939]">
-                                              {JSON.stringify(tc.tool_input, null, 2)}
-                                            </pre>
-                                          </div>
-                                          <div>
-                                            <p className="mb-1 text-[11px] font-medium text-[#667085]">
-                                              Output (redacted)
-                                            </p>
-                                            <pre className="max-h-32 overflow-auto rounded border border-[#E2E8F0] bg-[#F8FAFC] p-2 font-mono text-[11px] text-[#1D2939]">
-                                              {JSON.stringify(tc.tool_output, null, 2)}
-                                            </pre>
-                                          </div>
-                                        </div>
-                                      </li>
-                                    ))}
-                                  </ul>
-                                )}
-                              </div>
+                              <RunExpandedDetails run={run} />
                             </TableCell>
                           </TableRow>
                         ) : null}
@@ -329,7 +387,7 @@ export default function AdminAgentLogsPage() {
 
           <nav
             aria-label="Agent logs pagination"
-            className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#667085]"
+            className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground"
           >
             <span className="tabular-nums">
               {total} total runs · Page {page} of {totalPages}
@@ -341,7 +399,7 @@ export default function AdminAgentLogsPage() {
                 variant="outline"
                 disabled={page <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="h-8 text-xs"
+                className="h-10 text-xs md:h-8"
               >
                 Previous
               </Button>
@@ -351,7 +409,7 @@ export default function AdminAgentLogsPage() {
                 variant="outline"
                 disabled={page >= totalPages}
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                className="h-8 text-xs"
+                className="h-10 text-xs md:h-8"
               >
                 Next
               </Button>

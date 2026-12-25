@@ -97,7 +97,7 @@ function CitedText({
   const segments = text.split(/(\[\d{1,3}\])/g);
 
   return (
-    <p className="whitespace-pre-wrap break-words text-sm leading-relaxed text-[#1D2939]">
+    <p className="whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground">
       {segments.map((segment, index) => {
         const match = /^\[(\d{1,3})\]$/.exec(segment);
         if (!match) {
@@ -114,7 +114,7 @@ function CitedText({
           return (
             <span
               key={index}
-              className="mx-0.5 inline-flex items-center rounded bg-[#F1F5F9] px-1 py-0.5 font-mono text-[11px] text-[#667085] tabular-nums"
+              className="mx-0.5 inline-flex items-center rounded bg-muted px-1 py-0.5 font-mono text-xs text-muted-foreground tabular-nums"
             >
               {segment}
             </span>
@@ -131,10 +131,10 @@ function CitedText({
             }}
             aria-label={`Open citation ${citationNum}`}
             className={cn(
-              "mx-0.5 inline-flex items-center rounded px-1.5 py-0.5 align-baseline font-mono text-[11px] font-semibold tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#635BFF]/40",
+              "mx-0.5 inline-flex items-center rounded px-1.5 py-0.5 align-baseline font-mono text-xs font-semibold tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
               isSelected
-                ? "bg-[#635BFF] text-white"
-                : "bg-[#635BFF]/10 text-[#635BFF] hover:bg-[#635BFF]/20"
+                ? "bg-hp-accent text-white"
+                : "bg-hp-accent-soft text-hp-accent-text hover:bg-hp-accent/20"
             )}
           >
             [{citationNum}]
@@ -154,12 +154,12 @@ function EvidenceStatusBadge({
   const meta = getEvidenceStatusMeta(status);
   const className =
     meta.tone === "teal"
-      ? "border-[#14B8A6]/30 bg-[#14B8A6]/10 text-[#0F766E]"
+      ? "border-hp-teal/30 bg-hp-teal-soft text-hp-teal-text"
       : meta.tone === "amber"
         ? "border-amber-200 bg-amber-50 text-amber-800"
         : meta.tone === "red"
           ? "border-red-200 bg-red-50 text-red-700"
-          : "border-[#E2E8F0] bg-[#F1F5F9] text-[#475467]";
+          : "border-border bg-muted text-muted-foreground";
 
   const Icon =
     meta.tone === "teal"
@@ -169,7 +169,7 @@ function EvidenceStatusBadge({
         : BookOpen;
 
   return (
-    <Badge variant="outline" className={cn("h-5 gap-1 text-[11px]", className)}>
+    <Badge variant="outline" className={cn("h-5 gap-1 text-xs", className)}>
       <Icon className="size-3" aria-hidden="true" />
       {meta.label}
     </Badge>
@@ -219,14 +219,14 @@ export function ChatMessageList({
         {showEmpty ? (
           <div className="space-y-5 py-4">
             <div className="space-y-1.5">
-              <div className="inline-flex items-center gap-1.5 rounded-md border border-[#635BFF]/20 bg-[#635BFF]/5 px-2.5 py-1 text-xs font-medium text-[#635BFF]">
+              <div className="inline-flex items-center gap-1.5 rounded-md border border-hp-accent/20 bg-hp-accent-soft px-2.5 py-1 text-xs font-medium text-hp-accent-text">
                 <Sparkles className="size-3.5" aria-hidden="true" />
                 Grounded recruiting agent
               </div>
-              <h2 className="text-lg font-semibold tracking-tight text-[#101828]">
+              <h2 className="text-lg font-semibold tracking-tight text-foreground">
                 Search, match, compare, or draft interview workflows
               </h2>
-              <p className="text-sm text-[#667085]">
+              <p className="text-sm text-muted-foreground">
                 Every step runs through typed workspace tools, cites exact
                 indexed resume excerpts, and pauses for approval before external
                 actions.
@@ -239,12 +239,12 @@ export function ChatMessageList({
                   key={starter.id}
                   type="button"
                   onClick={() => onSelectStarterPrompt(starter.prompt)}
-                  className="group rounded-lg border border-[#E2E8F0] bg-white p-3.5 text-left transition-colors hover:border-[#635BFF]/40 hover:bg-[#F8FAFC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#635BFF]/30"
+                  className="group rounded-lg border border-border bg-card p-3.5 text-left transition-colors hover:border-hp-accent/40 hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/30"
                 >
-                  <p className="text-sm font-semibold text-[#101828] group-hover:text-[#635BFF]">
+                  <p className="text-sm font-semibold text-foreground group-hover:text-hp-accent-text">
                     {starter.title}
                   </p>
-                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#667085]">
+                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
                     {starter.prompt}
                   </p>
                 </button>
@@ -267,14 +267,14 @@ export function ChatMessageList({
                 transition={{ duration: 0.16 }}
                 className="flex justify-end gap-2.5"
               >
-                <div className="max-w-[85%] rounded-2xl rounded-tr-sm bg-[#101828] px-4 py-2.5 text-sm leading-relaxed text-white">
+                <div className="max-w-[85%] rounded-2xl rounded-tr-sm bg-primary px-4 py-2.5 text-sm leading-relaxed text-white">
                   <p className="whitespace-pre-wrap break-words">
                     {message.content}
                   </p>
                 </div>
                 <div
                   aria-hidden="true"
-                  className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full border border-[#E2E8F0] bg-white text-[#1D2939]"
+                  className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full border border-border bg-card text-foreground"
                 >
                   <User className="size-3.5" />
                 </div>
@@ -320,28 +320,28 @@ export function ChatMessageList({
             >
               <div
                 aria-hidden="true"
-                className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-[#635BFF]/10 text-[#635BFF]"
+                className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-hp-accent-soft text-hp-accent-text"
               >
                 <Bot className="size-4" />
               </div>
 
               <div
                 className={cn(
-                  "min-w-0 flex-1 space-y-3 rounded-xl border bg-white p-4 transition-colors",
+                  "min-w-0 flex-1 space-y-3 rounded-xl border bg-card p-4 transition-colors",
                   isActive
-                    ? "border-[#635BFF]/40 shadow-xs"
-                    : "border-[#E2E8F0]"
+                    ? "border-hp-accent/40 shadow-xs"
+                    : "border-border"
                 )}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-semibold text-[#101828]">
+                    <span className="text-xs font-semibold text-foreground">
                       HirePilot Assistant
                     </span>
                     {intent && intent !== "general" ? (
                       <Badge
                         variant="accent"
-                        className="h-5 px-1.5 text-[11px]"
+                        className="h-5 px-1.5 text-xs"
                       >
                         {formatAgentIntentLabel(intent)}
                       </Badge>
@@ -355,7 +355,7 @@ export function ChatMessageList({
                         event.stopPropagation();
                         onSelectMessageCitations(message.id, sources);
                       }}
-                      className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-medium text-[#635BFF] hover:bg-[#635BFF]/10 tabular-nums"
+                      className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-xs font-medium text-hp-accent-text hover:bg-hp-accent-soft tabular-nums"
                     >
                       <BookOpen className="size-3" aria-hidden="true" />
                       {sources.length}{" "}
@@ -417,15 +417,15 @@ export function ChatMessageList({
 
                 {message.explicit_evidence &&
                 message.explicit_evidence.length > 0 ? (
-                  <div className="rounded-lg border border-[#14B8A6]/25 bg-[#14B8A6]/[0.05] p-3">
-                    <p className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-[#0F766E]">
+                  <div className="rounded-lg border border-hp-teal/25 bg-hp-teal/[0.05] p-3">
+                    <p className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-hp-teal-text">
                       <CheckCircle2 className="size-3.5" aria-hidden="true" />
                       Explicit evidence
                     </p>
-                    <ul className="space-y-1 text-xs leading-relaxed text-[#1D2939]">
+                    <ul className="space-y-1 text-xs leading-relaxed text-foreground">
                       {message.explicit_evidence.map((item, i) => (
                         <li key={i} className="flex gap-2">
-                          <span className="mt-1.5 size-1 shrink-0 rounded-full bg-[#14B8A6]" />
+                          <span className="mt-1.5 size-1 shrink-0 rounded-full bg-hp-teal" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -434,18 +434,18 @@ export function ChatMessageList({
                 ) : null}
 
                 {message.interpretation && message.interpretation.length > 0 ? (
-                  <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3">
-                    <p className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-[#1D2939]">
+                  <div className="rounded-lg border border-border bg-background p-3">
+                    <p className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-foreground">
                       <Lightbulb
-                        className="size-3.5 text-[#635BFF]"
+                        className="size-3.5 text-hp-accent-text"
                         aria-hidden="true"
                       />
                       Interpretation
                     </p>
-                    <ul className="space-y-1 text-xs leading-relaxed text-[#475467]">
+                    <ul className="space-y-1 text-xs leading-relaxed text-muted-foreground">
                       {message.interpretation.map((item, i) => (
                         <li key={i} className="flex gap-2">
-                          <span className="mt-1.5 size-1 shrink-0 rounded-full bg-[#635BFF]" />
+                          <span className="mt-1.5 size-1 shrink-0 rounded-full bg-hp-accent" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -454,7 +454,7 @@ export function ChatMessageList({
                 ) : null}
 
                 {sources.length > 0 ? (
-                  <div className="flex flex-wrap items-center gap-1.5 border-t border-[#F1F5F9] pt-2.5">
+                  <div className="flex flex-wrap items-center gap-1.5 border-t border-border pt-2.5">
                     {sources.map((src, idx) => {
                       const num = src.citation_number ?? idx + 1;
                       const isSelected =
@@ -468,10 +468,10 @@ export function ChatMessageList({
                             onClickCitation(message.id, num, sources);
                           }}
                           className={cn(
-                            "inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#635BFF]/30",
+                            "inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/30",
                             isSelected
-                              ? "border-[#635BFF] bg-[#635BFF] text-white"
-                              : "border-[#E2E8F0] bg-[#F8FAFC] text-[#1D2939] hover:border-[#635BFF]/40"
+                              ? "border-hp-accent bg-hp-accent text-white"
+                              : "border-border bg-background text-foreground hover:border-hp-accent/40"
                           )}
                         >
                           <span className="font-mono tabular-nums">
@@ -494,13 +494,13 @@ export function ChatMessageList({
           <div className="flex gap-2.5">
             <div
               aria-hidden="true"
-              className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-[#635BFF]/10 text-[#635BFF]"
+              className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-hp-accent-soft text-hp-accent-text"
             >
               <Bot className="size-4" />
             </div>
-            <div className="min-w-0 flex-1 space-y-3 rounded-xl border border-[#635BFF]/30 bg-white p-4">
-              <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#635BFF]">
-                <span className="size-2 animate-pulse rounded-full bg-[#635BFF]" />
+            <div className="min-w-0 flex-1 space-y-3 rounded-xl border border-hp-accent/30 bg-card p-4">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-hp-accent-text">
+                <span className="size-2 animate-pulse rounded-full bg-hp-accent" />
                 <span>
                   {streamingStatus ||
                     (streamingSources.length > 0
@@ -508,7 +508,7 @@ export function ChatMessageList({
                       : "Running recruiting agent workflow...")}
                 </span>
                 {streamingIntent && streamingIntent !== "general" ? (
-                  <Badge variant="accent" className="h-5 px-1.5 text-[10px]">
+                  <Badge variant="accent" className="h-5 px-1.5 text-xs">
                     {formatAgentIntentLabel(streamingIntent)}
                   </Badge>
                 ) : null}

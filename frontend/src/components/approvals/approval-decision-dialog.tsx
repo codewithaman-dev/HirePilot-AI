@@ -97,7 +97,7 @@ function ApprovalDecisionBody({
               ? "Explain why this request is rejected..."
               : "Optional context saved to the audit log..."
           }
-          className="w-full rounded-md border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#101828] placeholder:text-[#667085] outline-none focus-visible:border-[#635BFF] focus-visible:ring-2 focus-visible:ring-[#635BFF]/20"
+          className="w-full rounded-md border border-border bg-card px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground outline-none focus-visible:border-hp-accent focus-visible:ring-2 focus-visible:ring-ring/20"
         />
         {error ? (
           <p role="alert" className="text-xs text-red-600">
@@ -115,7 +115,7 @@ function ApprovalDecisionBody({
           className={
             isReject
               ? "bg-red-600 text-white hover:bg-red-700"
-              : "bg-[#635BFF] text-white hover:bg-[#5248E5]"
+              : "bg-hp-accent text-white hover:bg-hp-accent-hover"
           }
         >
           {submitting ? (

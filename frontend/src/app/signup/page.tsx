@@ -79,17 +79,17 @@ export default function SignupPage() {
     >
       {verificationEmailSent ? (
         <div className="space-y-4">
-          <div className="rounded-lg border border-[#14B8A6]/30 bg-[#14B8A6]/10 p-4 text-sm text-[#101828]">
+          <div className="rounded-lg border border-hp-teal/30 bg-hp-teal-soft p-4 text-sm text-foreground">
             <div className="flex items-start gap-2.5">
               <CheckCircle2
-                className="mt-0.5 size-4 shrink-0 text-[#0F766E]"
+                className="mt-0.5 size-4 shrink-0 text-hp-teal-text"
                 aria-hidden="true"
               />
               <div className="space-y-1">
                 <p className="font-semibold">Check your email to confirm</p>
-                <p className="text-xs leading-relaxed text-[#667085]">
+                <p className="text-xs leading-relaxed text-muted-foreground">
                   We sent a confirmation link to{" "}
-                  <span className="font-medium text-[#101828]">
+                  <span className="font-medium text-foreground">
                     {verificationEmailSent}
                   </span>
                   . After confirming, sign in to create your workspace.
@@ -204,11 +204,11 @@ export default function SignupPage() {
         </form>
       )}
 
-      <p className="mt-5 text-center text-xs text-[#667085]">
+      <p className="mt-5 text-center text-xs text-muted-foreground">
         Already have an account?{" "}
         <Link
           href="/login"
-          className="font-medium text-[#635BFF] hover:underline"
+          className="font-medium text-hp-accent-text hover:underline"
         >
           Sign in
         </Link>

@@ -57,15 +57,15 @@ export function ScoringWeightsEditor({
   }
 
   return (
-    <Card className="border-[#E2E8F0] bg-white">
-      <CardHeader className="flex flex-col gap-3 border-b border-[#E2E8F0] pb-4 sm:flex-row sm:items-center sm:justify-between">
+    <Card className="border-border bg-card">
+      <CardHeader className="flex flex-col gap-3 border-b border-border pb-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <SlidersHorizontal
-              className="size-4 text-[#635BFF]"
+              className="size-4 text-hp-accent-text"
               aria-hidden="true"
             />
-            <CardTitle className="text-sm font-semibold text-[#101828]">
+            <CardTitle className="text-sm font-semibold text-foreground">
               Scoring rubric weights
             </CardTitle>
             <Badge
@@ -73,14 +73,14 @@ export function ScoringWeightsEditor({
               className={cn(
                 "tabular-nums",
                 isNormalized
-                  ? "border-[#14B8A6]/30 bg-[#14B8A6]/10 text-[#0F766E]"
+                  ? "border-hp-teal/30 bg-hp-teal-soft text-hp-teal-text"
                   : "border-amber-200 bg-amber-50 text-amber-800"
               )}
             >
               Total: {total.toFixed(1)}%
             </Badge>
           </div>
-          <p className="text-xs text-[#667085]">
+          <p className="text-xs text-muted-foreground">
             Adjust how each evidence criterion contributes to the overall score.
             Weights normalize automatically to 100% when matching runs.
           </p>
@@ -134,16 +134,16 @@ export function ScoringWeightsEditor({
             return (
               <div
                 key={key}
-                className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3"
+                className="rounded-lg border border-border bg-background p-3"
               >
                 <div className="flex items-center justify-between gap-2">
                   <Label
                     htmlFor={inputId}
-                    className="text-xs font-medium text-[#101828]"
+                    className="text-xs font-medium text-foreground"
                   >
                     {SCORING_WEIGHT_LABELS[key]}
                   </Label>
-                  <span className="text-[11px] text-[#667085] tabular-nums">
+                  <span className="text-xs text-muted-foreground tabular-nums">
                     Default {defaultPct}%
                   </span>
                 </div>
@@ -159,12 +159,12 @@ export function ScoringWeightsEditor({
                       handleFieldChange(key, event.target.value)
                     }
                     disabled={!canRun || isRunning}
-                    className="h-8 bg-white text-right text-sm font-semibold tabular-nums"
+                    className="h-8 bg-card text-right text-sm font-semibold tabular-nums"
                   />
-                  <span className="text-xs font-medium text-[#667085]">%</span>
+                  <span className="text-xs font-medium text-muted-foreground">%</span>
                 </div>
                 {!isNormalized && hasPositiveTotal ? (
-                  <p className="mt-1.5 text-[11px] text-[#667085] tabular-nums">
+                  <p className="mt-1.5 text-xs text-muted-foreground tabular-nums">
                     Normalized: {effectivePct.toFixed(1)}%
                   </p>
                 ) : null}

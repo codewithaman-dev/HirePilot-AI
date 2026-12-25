@@ -18,7 +18,7 @@ export const PasswordInput = forwardRef<
         ref={ref}
         type={visible ? "text" : "password"}
         disabled={disabled}
-        className={cn("pr-10", className)}
+        className={cn("pr-11", className)}
         {...props}
       />
       <button
@@ -27,7 +27,7 @@ export const PasswordInput = forwardRef<
         onClick={() => setVisible((prev) => !prev)}
         aria-label={visible ? "Hide password" : "Show password"}
         aria-pressed={visible}
-        className="absolute inset-y-0 right-0 flex w-9 items-center justify-center rounded-r-md text-[#667085] transition-colors hover:text-[#101828] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#635BFF]/40 disabled:pointer-events-none disabled:opacity-50"
+        className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-md text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:pointer-events-none disabled:opacity-50"
       >
         {visible ? (
           <EyeOff className="size-4" aria-hidden="true" />

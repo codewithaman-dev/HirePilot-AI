@@ -100,10 +100,10 @@ export function ConversationSidebar({
   return (
     <aside
       aria-label="Conversation history"
-      className={cn("flex h-full min-h-0 flex-col bg-white", className)}
+      className={cn("flex h-full min-h-0 flex-col bg-card", className)}
     >
-      <div className="flex items-center justify-between gap-2 border-b border-[#E2E8F0] p-3">
-        <span className="text-xs font-medium text-[#667085]">
+      <div className="flex items-center justify-between gap-2 border-b border-border p-3">
+        <span className="text-xs font-medium text-muted-foreground">
           Conversations
         </span>
         <Button
@@ -111,7 +111,7 @@ export function ConversationSidebar({
           size="sm"
           onClick={onCreateConversation}
           disabled={isCreating}
-          className="h-8 bg-[#101828] px-2.5 text-xs text-white hover:bg-[#1D2939]"
+          className="h-8 bg-primary px-2.5 text-xs text-white hover:bg-secondary"
         >
           <MessageSquarePlus className="size-3.5" aria-hidden="true" />
           New chat
@@ -127,23 +127,23 @@ export function ConversationSidebar({
               <Skeleton className="h-10 w-full rounded-md" />
             </div>
           ) : isError ? (
-            <div className="space-y-2 rounded-lg border border-red-200 bg-red-50/60 p-3 text-xs text-[#101828]">
+            <div className="space-y-2 rounded-lg border border-red-200 bg-red-50/60 p-3 text-xs text-foreground">
               <p>Could not load conversations.</p>
               <Button
                 type="button"
                 variant="outline"
                 size="sm"
                 onClick={onRetry}
-                className="h-7 text-xs"
+                className="h-9 md:h-7 text-xs"
               >
                 <RefreshCw className="size-3" aria-hidden="true" />
                 Retry
               </Button>
             </div>
           ) : conversations.length === 0 ? (
-            <div className="rounded-lg border border-dashed border-[#E2E8F0] bg-[#F8FAFC] p-4 text-center text-xs text-[#667085]">
+            <div className="rounded-lg border border-dashed border-border bg-background p-4 text-center text-xs text-muted-foreground">
               <MessageSquareText
-                className="mx-auto mb-1.5 size-4 text-[#98A2B3]"
+                className="mx-auto mb-1.5 size-4 text-muted-foreground"
                 aria-hidden="true"
               />
               No conversations yet. Start a new chat to query indexed resumes.
@@ -161,7 +161,7 @@ export function ConversationSidebar({
                       event.preventDefault();
                       void submitRename(conv.id);
                     }}
-                    className="flex items-center gap-1 rounded-md border border-[#635BFF]/40 bg-[#F8FAFC] p-1.5"
+                    className="flex items-center gap-1 rounded-md border border-hp-accent/40 bg-background p-1.5"
                   >
                     <Input
                       value={draftTitle}
@@ -169,7 +169,7 @@ export function ConversationSidebar({
                       aria-label="Conversation title"
                       autoFocus
                       maxLength={200}
-                      className="h-7 text-xs"
+                      className="h-9 md:h-7 text-xs"
                     />
                     <Button
                       type="submit"
@@ -177,7 +177,7 @@ export function ConversationSidebar({
                       variant="ghost"
                       disabled={!draftTitle.trim() || savingId === conv.id}
                       aria-label="Save title"
-                      className="size-7 shrink-0 text-[#14B8A6]"
+                      className="size-9 md:size-7 shrink-0 text-hp-teal"
                     >
                       <Check className="size-3.5" aria-hidden="true" />
                     </Button>
@@ -187,7 +187,7 @@ export function ConversationSidebar({
                       variant="ghost"
                       onClick={cancelRename}
                       aria-label="Cancel rename"
-                      className="size-7 shrink-0 text-[#667085]"
+                      className="size-9 md:size-7 shrink-0 text-muted-foreground"
                     >
                       <X className="size-3.5" aria-hidden="true" />
                     </Button>
@@ -201,19 +201,19 @@ export function ConversationSidebar({
                   className={cn(
                     "group flex items-center gap-1 rounded-md px-2 py-2 transition-colors",
                     isActive
-                      ? "bg-[#635BFF]/10 text-[#101828]"
-                      : "text-[#1D2939] hover:bg-[#F8FAFC]"
+                      ? "bg-hp-accent-soft text-foreground"
+                      : "text-foreground hover:bg-background"
                   )}
                 >
                   <button
                     type="button"
                     onClick={() => onSelectConversation(conv.id)}
-                    className="flex min-w-0 flex-1 items-center gap-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#635BFF]/30 rounded"
+                    className="flex min-w-0 flex-1 items-center gap-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/30 rounded"
                   >
                     <MessageSquareText
                       className={cn(
                         "size-3.5 shrink-0",
-                        isActive ? "text-[#635BFF]" : "text-[#667085]"
+                        isActive ? "text-hp-accent-text" : "text-muted-foreground"
                       )}
                       aria-hidden="true"
                     />
@@ -222,16 +222,16 @@ export function ConversationSidebar({
                     </span>
                   </button>
 
-                  <div className="flex shrink-0 items-center gap-0.5 opacity-80 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 transition-opacity">
+                  <div className="flex shrink-0 items-center gap-0.5 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 transition-opacity">
                     <Button
                       type="button"
                       variant="ghost"
                       size="icon"
                       onClick={() => startRename(conv)}
                       aria-label={`Rename ${conv.title}`}
-                      className="size-6 text-[#667085] hover:text-[#101828]"
+                      className="size-9 md:size-7 text-muted-foreground hover:text-foreground"
                     >
-                      <Pencil className="size-3" aria-hidden="true" />
+                      <Pencil className="size-3.5" aria-hidden="true" />
                     </Button>
                     <Button
                       type="button"
@@ -239,9 +239,9 @@ export function ConversationSidebar({
                       size="icon"
                       onClick={() => setDeleteTarget(conv)}
                       aria-label={`Delete ${conv.title}`}
-                      className="size-6 text-[#667085] hover:text-red-600"
+                      className="size-9 md:size-7 text-muted-foreground hover:text-hp-error-text"
                     >
-                      <Trash2 className="size-3" aria-hidden="true" />
+                      <Trash2 className="size-3.5" aria-hidden="true" />
                     </Button>
                   </div>
                 </div>
@@ -262,7 +262,7 @@ export function ConversationSidebar({
             <AlertDialogTitle>Delete conversation?</AlertDialogTitle>
             <AlertDialogDescription>
               This permanently removes{" "}
-              <span className="font-medium text-[#101828]">
+              <span className="font-medium text-foreground">
                 {deleteTarget?.title ?? "this conversation"}
               </span>{" "}
               and its messages. Candidate resumes and index chunks are not affected.

@@ -6,19 +6,19 @@ import { cn } from "@/lib/utils";
 
 const TONE_CLASSES = {
   high: {
-    bar: "bg-[#14B8A6]",
-    badge: "border-[#14B8A6]/30 bg-[#14B8A6]/10 text-[#0F766E]",
-    text: "text-[#0F766E]",
+    bar: "bg-hp-teal",
+    badge: "border-hp-teal/30 bg-hp-teal-soft text-hp-teal-text",
+    text: "text-hp-teal-text",
   },
   medium: {
-    bar: "bg-[#635BFF]",
-    badge: "border-[#635BFF]/25 bg-[#635BFF]/10 text-[#4F46E5]",
-    text: "text-[#4F46E5]",
+    bar: "bg-hp-accent",
+    badge: "border-hp-accent/25 bg-hp-accent-soft text-hp-accent-text",
+    text: "text-hp-accent-text",
   },
   low: {
-    bar: "bg-[#64748B]",
-    badge: "border-[#E2E8F0] bg-[#F8FAFC] text-[#475467]",
-    text: "text-[#475467]",
+    bar: "bg-muted-foreground",
+    badge: "border-border bg-background text-muted-foreground",
+    text: "text-muted-foreground",
   },
 } as const;
 
@@ -59,7 +59,7 @@ export function ScoreBar({
       {label || showValue ? (
         <div className="flex items-center justify-between gap-2 text-xs">
           {label ? (
-            <span className="font-medium text-[#344054]">{label}</span>
+            <span className="font-medium text-foreground">{label}</span>
           ) : (
             <span />
           )}
@@ -71,7 +71,7 @@ export function ScoreBar({
         </div>
       ) : null}
       <div
-        className="h-2 w-full overflow-hidden rounded-full bg-[#E2E8F0]"
+        className="h-2 w-full overflow-hidden rounded-full bg-border"
         role="progressbar"
         aria-valuenow={Math.round(clamped)}
         aria-valuemin={0}

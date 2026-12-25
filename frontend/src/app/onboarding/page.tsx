@@ -113,17 +113,17 @@ export default function OnboardingPage() {
       description="Create an isolated organization workspace for candidates, job rubrics, and audited AI workflows."
     >
       {workspace.authLoading || workspace.profileLoading ? (
-        <div className="flex items-center gap-2 py-4 text-sm text-[#667085]">
-          <Loader2 className="size-4 animate-spin text-[#635BFF]" />
+        <div className="flex items-center gap-2 py-4 text-sm text-muted-foreground">
+          <Loader2 className="size-4 animate-spin text-hp-accent" />
           Checking workspace status...
         </div>
       ) : !workspace.configured ? (
-        <p className="text-sm text-[#667085]">
+        <p className="text-sm text-muted-foreground">
           Configure Supabase environment variables above to continue onboarding.
         </p>
       ) : !workspace.user ? (
         <div className="space-y-4">
-          <p className="text-sm text-[#667085]">
+          <p className="text-sm text-muted-foreground">
             Sign in with your account before provisioning an organization workspace.
           </p>
           <Button asChild variant="accent" className="w-full">
@@ -169,14 +169,14 @@ export default function OnboardingPage() {
         />
       ) : workspace.profile ? (
         <div className="space-y-4">
-          <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+          <div className="rounded-lg border border-border bg-background p-4">
             <div className="flex items-center gap-2.5">
-              <Building2 className="size-4 text-[#635BFF]" />
+              <Building2 className="size-4 text-hp-accent" />
               <div>
-                <p className="text-sm font-semibold text-[#101828]">
+                <p className="text-sm font-semibold text-foreground">
                   {workspace.profile.organization?.name || "Active Organization"}
                 </p>
-                <p className="text-xs text-[#667085]">
+                <p className="text-xs text-muted-foreground">
                   Role: {workspace.profile.role} · Redirecting to dashboard...
                 </p>
               </div>
@@ -348,7 +348,7 @@ export default function OnboardingPage() {
               aria-invalid={Boolean(form.formState.errors.slug)}
               {...form.register("slug")}
             />
-            <p className="text-[11px] text-[#667085]">
+            <p className="text-xs text-muted-foreground">
               Lowercase letters, numbers, and hyphens only. Leave blank to auto-generate.
             </p>
             {form.formState.errors.slug ? (

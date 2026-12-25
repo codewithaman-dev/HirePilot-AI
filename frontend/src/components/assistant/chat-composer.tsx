@@ -75,7 +75,7 @@ export function ChatComposer({
   };
 
   return (
-    <div className="border-t border-[#E2E8F0] bg-white px-4 py-3 sm:px-6">
+    <div className="border-t border-border bg-card px-4 py-3 sm:px-6">
       <div className="mx-auto max-w-3xl space-y-2.5">
         <div className="flex flex-wrap items-center gap-2">
           <Select
@@ -87,9 +87,9 @@ export function ChatComposer({
             <SelectTrigger
               size="sm"
               aria-label="Filter by candidate"
-              className="h-7 w-auto max-w-[190px] text-xs"
+              className="h-9 md:h-7 w-auto max-w-[190px] text-xs"
             >
-              <User className="size-3 text-[#667085]" aria-hidden="true" />
+              <User className="size-3 text-muted-foreground" aria-hidden="true" />
               <SelectValue placeholder="All candidates" />
             </SelectTrigger>
             <SelectContent>
@@ -111,9 +111,9 @@ export function ChatComposer({
             <SelectTrigger
               size="sm"
               aria-label="Filter by job context"
-              className="h-7 w-auto max-w-[200px] text-xs"
+              className="h-9 md:h-7 w-auto max-w-[200px] text-xs"
             >
-              <Briefcase className="size-3 text-[#667085]" aria-hidden="true" />
+              <Briefcase className="size-3 text-muted-foreground" aria-hidden="true" />
               <SelectValue placeholder="Any job" />
             </SelectTrigger>
             <SelectContent>
@@ -126,7 +126,7 @@ export function ChatComposer({
             </SelectContent>
           </Select>
 
-          <label className="ml-auto flex items-center gap-2 text-[11px] text-[#667085]">
+          <label className="ml-auto flex items-center gap-2 text-xs text-muted-foreground">
             <span>Top K</span>
             <input
               type="range"
@@ -136,19 +136,19 @@ export function ChatComposer({
               value={topK}
               onChange={(event) => onTopKChange(Number(event.target.value))}
               aria-label="Top K retrieved chunks"
-              className="h-1.5 w-20 cursor-pointer accent-[#635BFF]"
+              className="h-1.5 w-20 cursor-pointer accent-hp-accent"
             />
-            <span className="w-4 text-right font-mono font-semibold text-[#101828] tabular-nums">
+            <span className="w-4 text-right font-mono font-semibold text-foreground tabular-nums">
               {topK}
             </span>
           </label>
         </div>
 
         <div
-          className={`flex items-end gap-2 rounded-xl border bg-white p-2 transition-shadow ${
+          className={`flex items-end gap-2 rounded-xl border bg-card p-2 transition-shadow ${
             focused
-              ? "border-[#635BFF] ring-3 ring-[#635BFF]/15"
-              : "border-[#E2E8F0]"
+              ? "border-hp-accent ring-3 ring-ring/15"
+              : "border-border"
           }`}
         >
           <textarea
@@ -161,7 +161,7 @@ export function ChatComposer({
             rows={2}
             disabled={disabled}
             aria-label="Message assistant"
-            className="max-h-40 min-h-[44px] flex-1 resize-none bg-transparent px-2 py-1 text-sm text-[#101828] placeholder:text-[#667085] outline-none disabled:opacity-50"
+            className="max-h-40 min-h-[44px] flex-1 resize-none bg-transparent px-2 py-1 text-sm text-foreground placeholder:text-muted-foreground outline-none disabled:opacity-50"
           />
 
           {isStreaming ? (
@@ -183,7 +183,7 @@ export function ChatComposer({
               onClick={onSend}
               disabled={!canSubmit}
               aria-label="Send message"
-              className="h-9 shrink-0 bg-[#635BFF] text-white hover:bg-[#5248E5] disabled:bg-[#E2E8F0] disabled:text-[#667085]"
+              className="h-9 shrink-0 bg-hp-accent text-white hover:bg-hp-accent-hover disabled:bg-border disabled:text-muted-foreground"
             >
               <Send className="size-3.5" aria-hidden="true" />
               Send
@@ -191,8 +191,8 @@ export function ChatComposer({
           )}
         </div>
 
-        <p className="text-[11px] text-[#667085]">
-          Scope: <span className="font-medium text-[#1D2939]">{contextSummary}</span>
+        <p className="text-xs text-muted-foreground">
+          Scope: <span className="font-medium text-foreground">{contextSummary}</span>
         </p>
       </div>
     </div>

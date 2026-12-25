@@ -274,7 +274,7 @@ function InterviewFormBody({
     <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
       <div
         role="note"
-        className="flex items-center gap-1.5 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] font-medium text-amber-800"
+        className="flex items-center gap-1.5 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-800"
       >
         <Info className="size-3.5 shrink-0" aria-hidden="true" />
         Demo Calendar mode — events are stored locally and not synced to an
@@ -346,7 +346,7 @@ function InterviewFormBody({
       </div>
 
       {checkingConflicts ? (
-        <p className="flex items-center gap-1.5 text-xs text-[#667085]">
+        <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
           <Loader2 className="size-3 animate-spin" aria-hidden="true" />
           Checking calendar conflicts...
         </p>
@@ -360,7 +360,7 @@ function InterviewFormBody({
             {activeConflicts.length} scheduling{" "}
             {activeConflicts.length === 1 ? "conflict" : "conflicts"} detected
           </p>
-          <ul className="space-y-1 text-[11px]">
+          <ul className="space-y-1 text-xs">
             {activeConflicts.map((conflict) => (
               <li key={conflict.id}>
                 {conflict.candidate_name ?? "Interview"} —{" "}
@@ -474,7 +474,7 @@ function InterviewFormBody({
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
           placeholder="Focus areas or rubric reminders"
-          className="w-full rounded-md border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#101828] placeholder:text-[#667085] outline-none focus-visible:border-[#635BFF] focus-visible:ring-2 focus-visible:ring-[#635BFF]/20"
+          className="w-full rounded-md border border-border bg-card px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground outline-none focus-visible:border-hp-accent focus-visible:ring-2 focus-visible:ring-ring/20"
         />
       </div>
 
@@ -499,7 +499,7 @@ function InterviewFormBody({
         <Button
           type="submit"
           disabled={submitting}
-          className="bg-[#635BFF] text-white hover:bg-[#5248E5]"
+          className="bg-hp-accent text-white hover:bg-hp-accent-hover"
         >
           {submitting ? (
             <Loader2 className="size-4 animate-spin" aria-hidden="true" />

@@ -36,7 +36,7 @@ export function PipelineStageBadge({
   const key = stage ?? "new";
   const meta = PIPELINE_STAGE_META[key] ?? {
     label: formatStageLabel(key),
-    colorClass: "bg-[#667085]",
+    colorClass: "bg-muted-foreground",
     badgeVariant: "secondary" as const,
   };
 
@@ -63,7 +63,7 @@ export function ParseStatusBadge({
 }) {
   if (!status) {
     return (
-      <Badge variant="outline" className={cn("text-[#667085]", className)}>
+      <Badge variant="outline" className={cn("text-muted-foreground", className)}>
         No resume
       </Badge>
     );
@@ -128,7 +128,7 @@ export function ConfidenceIndicatorBadge({
       <span
         title={confidence.note ?? undefined}
         className={cn(
-          "inline-flex items-center gap-1 rounded-md border border-[#14B8A6]/30 bg-[#14B8A6]/10 px-2 py-0.5 text-[11px] font-medium text-[#0F766E]",
+          "inline-flex items-center gap-1 rounded-md border border-hp-teal/30 bg-hp-teal-soft px-2 py-0.5 text-xs font-medium text-hp-teal-text",
           className
         )}
       >
@@ -145,7 +145,7 @@ export function ConfidenceIndicatorBadge({
       <span
         title={confidence.note ?? undefined}
         className={cn(
-          "inline-flex items-center gap-1 rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-800",
+          "inline-flex items-center gap-1 rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-800",
           className
         )}
       >
@@ -161,7 +161,7 @@ export function ConfidenceIndicatorBadge({
     <span
       title={confidence.note ?? undefined}
       className={cn(
-        "inline-flex items-center gap-1 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 text-[11px] font-medium text-[#667085]",
+        "inline-flex items-center gap-1 rounded-md border border-border bg-background px-2 py-0.5 text-xs font-medium text-muted-foreground",
         className
       )}
     >
@@ -196,7 +196,7 @@ export function PromptInjectionBadge({
           : "Prompt injection pattern detected on source resume"
       }
       className={cn(
-        "inline-flex items-center gap-1 rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-900",
+        "inline-flex items-center gap-1 rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-900",
         className
       )}
     >

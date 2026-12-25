@@ -37,7 +37,7 @@ export function PendingApprovalsPanel({
 }) {
   return (
     <Card className="h-full">
-      <CardHeader className="border-b border-[#E2E8F0]">
+      <CardHeader className="border-b border-border">
         <div className="flex items-center justify-between gap-2">
           <div>
             <CardTitle className="text-base">Pending Approvals</CardTitle>
@@ -52,12 +52,12 @@ export function PendingApprovalsPanel({
       </CardHeader>
       <CardContent className="space-y-3">
         {approvals.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-[#E2E8F0] bg-[#F8FAFC] p-6 text-center">
-            <CheckCircle2 className="mx-auto size-5 text-[#14B8A6]" />
-            <p className="mt-2 text-sm font-medium text-[#101828]">
+          <div className="rounded-lg border border-dashed border-border bg-background p-6 text-center">
+            <CheckCircle2 className="mx-auto size-5 text-hp-teal-text" />
+            <p className="mt-2 text-sm font-medium text-foreground">
               Approval queue is clear
             </p>
-            <p className="mt-1 text-xs text-[#667085]">
+            <p className="mt-1 text-xs text-muted-foreground">
               No pending AI-proposed outreach, stage changes, or interview invites require review right now.
             </p>
           </div>
@@ -66,20 +66,20 @@ export function PendingApprovalsPanel({
             {approvals.map((approval) => (
               <li
                 key={approval.id}
-                className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3.5"
+                className="rounded-lg border border-border bg-background p-3.5"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-medium text-[#101828]">
+                  <span className="text-sm font-medium text-foreground">
                     {approval.action_type}
                   </span>
                   <Badge variant="accent">{approval.status}</Badge>
                 </div>
                 {approval.rationale ? (
-                  <p className="mt-1 text-xs leading-relaxed text-[#667085]">
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                     {approval.rationale}
                   </p>
                 ) : null}
-                <p className="mt-2 text-[11px] text-[#667085]">
+                <p className="mt-2 text-xs text-muted-foreground">
                   Created {formatShortDateTime(approval.created_at)}
                 </p>
               </li>
@@ -107,7 +107,7 @@ export function UpcomingInterviewsPanel({
 }) {
   return (
     <Card className="h-full">
-      <CardHeader className="border-b border-[#E2E8F0]">
+      <CardHeader className="border-b border-border">
         <div className="flex items-center justify-between gap-2">
           <div>
             <CardTitle className="text-base">Upcoming Interviews</CardTitle>
@@ -122,34 +122,34 @@ export function UpcomingInterviewsPanel({
       </CardHeader>
       <CardContent className="space-y-3">
         {interviews.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-[#E2E8F0] bg-[#F8FAFC] p-6 text-center">
-            <CalendarClock className="mx-auto size-5 text-[#667085]" />
-            <p className="mt-2 text-sm font-medium text-[#101828]">
+          <div className="rounded-lg border border-dashed border-border bg-background p-6 text-center">
+            <CalendarClock className="mx-auto size-5 text-muted-foreground" />
+            <p className="mt-2 text-sm font-medium text-foreground">
               No upcoming interviews scheduled
             </p>
-            <p className="mt-1 text-xs text-[#667085]">
+            <p className="mt-1 text-xs text-muted-foreground">
               Approved interview invitations and panel sessions will appear here.
             </p>
           </div>
         ) : (
-          <ul className="divide-y divide-[#E2E8F0]">
+          <ul className="divide-y divide-border">
             {interviews.map((interview) => (
               <li
                 key={interview.id}
                 className="flex items-center justify-between gap-3 py-3 first:pt-1 last:pb-1"
               >
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-medium text-[#101828]">
+                  <p className="truncate text-sm font-medium text-foreground">
                     {interview.interview_type || "Interview session"}
                   </p>
-                  <p className="truncate text-xs text-[#667085]">
+                  <p className="truncate text-xs text-muted-foreground">
                     {interview.candidate_name ||
                       `Ref ${interview.id.slice(0, 8)}`}
                   </p>
                 </div>
                 <div className="shrink-0 text-right">
                   <Badge variant="teal">{interview.status}</Badge>
-                  <p className="mt-1 text-xs text-[#667085]">
+                  <p className="mt-1 text-xs text-muted-foreground">
                     {formatShortDateTime(interview.scheduled_start)}
                   </p>
                 </div>
@@ -178,7 +178,7 @@ export function RecentAiActivityFeed({
 }) {
   return (
     <Card className="h-full">
-      <CardHeader className="border-b border-[#E2E8F0]">
+      <CardHeader className="border-b border-border">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <CardTitle className="text-base">
@@ -210,17 +210,17 @@ export function RecentAiActivityFeed({
 
           <TabsContent value="all" className="pt-2">
             {agentRuns.length === 0 && auditLogs.length === 0 ? (
-              <div className="rounded-lg border border-dashed border-[#E2E8F0] bg-[#F8FAFC] p-6 text-center">
-                <FileClock className="mx-auto size-5 text-[#667085]" />
-                <p className="mt-2 text-sm font-medium text-[#101828]">
+              <div className="rounded-lg border border-dashed border-border bg-background p-6 text-center">
+                <FileClock className="mx-auto size-5 text-muted-foreground" />
+                <p className="mt-2 text-sm font-medium text-foreground">
                   No activity recorded in this window
                 </p>
-                <p className="mt-1 text-xs text-[#667085]">
+                <p className="mt-1 text-xs text-muted-foreground">
                   Workspace settings updates, candidate actions, and AI runs appear here automatically.
                 </p>
               </div>
             ) : (
-              <ul className="divide-y divide-[#E2E8F0]">
+              <ul className="divide-y divide-border">
                 {[
                   ...agentRuns.map((run) => ({
                     kind: "agent" as const,
@@ -259,8 +259,8 @@ export function RecentAiActivityFeed({
                           <span
                             className={
                               entry.kind === "audit"
-                                ? "truncate font-mono text-xs font-semibold text-[#101828]"
-                                : "truncate text-sm font-medium text-[#101828]"
+                                ? "truncate font-mono text-xs font-semibold text-foreground"
+                                : "truncate text-sm font-medium text-foreground"
                             }
                           >
                             {entry.title}
@@ -273,11 +273,11 @@ export function RecentAiActivityFeed({
                             {entry.badge}
                           </Badge>
                         </div>
-                        <p className="line-clamp-1 text-xs text-[#667085]">
+                        <p className="line-clamp-1 text-xs text-muted-foreground">
                           {entry.detail}
                         </p>
                       </div>
-                      <span className="shrink-0 text-xs text-[#667085]">
+                      <span className="shrink-0 text-xs text-muted-foreground">
                         {formatShortDateTime(entry.created_at)}
                       </span>
                     </li>
@@ -288,17 +288,17 @@ export function RecentAiActivityFeed({
 
           <TabsContent value="agents" className="pt-2">
             {agentRuns.length === 0 ? (
-              <div className="rounded-lg border border-dashed border-[#E2E8F0] bg-[#F8FAFC] p-6 text-center">
-                <Bot className="mx-auto size-5 text-[#667085]" />
-                <p className="mt-2 text-sm font-medium text-[#101828]">
+              <div className="rounded-lg border border-dashed border-border bg-background p-6 text-center">
+                <Bot className="mx-auto size-5 text-muted-foreground" />
+                <p className="mt-2 text-sm font-medium text-foreground">
                   No AI workflow runs recorded yet
                 </p>
-                <p className="mt-1 text-xs text-[#667085]">
+                <p className="mt-1 text-xs text-muted-foreground">
                   Resume extraction, rubric matching, and assistant executions are logged here with latency and status.
                 </p>
               </div>
             ) : (
-              <ul className="divide-y divide-[#E2E8F0]">
+              <ul className="divide-y divide-border">
                 {agentRuns.map((run) => (
                   <li
                     key={run.id}
@@ -306,22 +306,22 @@ export function RecentAiActivityFeed({
                   >
                     <div className="min-w-0 space-y-0.5">
                       <div className="flex items-center gap-2">
-                        <span className="truncate text-sm font-medium text-[#101828]">
+                        <span className="truncate text-sm font-medium text-foreground">
                           {run.workflow_name}
                         </span>
                         <Badge variant="outline">{run.status}</Badge>
                       </div>
                       {run.output_summary ? (
-                        <p className="line-clamp-2 text-xs text-[#667085]">
+                        <p className="line-clamp-2 text-xs text-muted-foreground">
                           {run.output_summary}
                         </p>
                       ) : null}
                     </div>
-                    <div className="shrink-0 text-right text-xs text-[#667085]">
+                    <div className="shrink-0 text-right text-xs text-muted-foreground">
                       <p>{formatShortDateTime(run.created_at)}</p>
                       {run.latency_ms !== null &&
                       run.latency_ms !== undefined ? (
-                        <p className="font-mono text-[11px]">
+                        <p className="font-mono text-xs">
                           {run.latency_ms} ms
                         </p>
                       ) : null}
@@ -334,16 +334,16 @@ export function RecentAiActivityFeed({
 
           <TabsContent value="audit" className="pt-2">
             {auditLogs.length === 0 ? (
-              <div className="rounded-lg border border-dashed border-[#E2E8F0] bg-[#F8FAFC] p-6 text-center">
-                <p className="text-sm font-medium text-[#101828]">
+              <div className="rounded-lg border border-dashed border-border bg-background p-6 text-center">
+                <p className="text-sm font-medium text-foreground">
                   No audit log entries yet
                 </p>
-                <p className="mt-1 text-xs text-[#667085]">
+                <p className="mt-1 text-xs text-muted-foreground">
                   Actions such as workspace onboarding, settings updates, and approval decisions appear here automatically.
                 </p>
               </div>
             ) : (
-              <ul className="divide-y divide-[#E2E8F0]">
+              <ul className="divide-y divide-border">
                 {auditLogs.map((item) => (
                   <li
                     key={item.id}
@@ -351,16 +351,16 @@ export function RecentAiActivityFeed({
                   >
                     <div className="min-w-0 space-y-0.5">
                       <div className="flex items-center gap-2">
-                        <span className="truncate font-mono text-xs font-semibold text-[#101828]">
+                        <span className="truncate font-mono text-xs font-semibold text-foreground">
                           {item.action}
                         </span>
                         <Badge variant="secondary">{item.entity_type}</Badge>
                       </div>
-                      <p className="text-xs text-[#667085]">
+                      <p className="text-xs text-muted-foreground">
                         Actor type: {item.actor_type}
                       </p>
                     </div>
-                    <span className="shrink-0 text-xs text-[#667085]">
+                    <span className="shrink-0 text-xs text-muted-foreground">
                       {formatShortDateTime(item.created_at)}
                     </span>
                   </li>

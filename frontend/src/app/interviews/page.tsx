@@ -17,6 +17,8 @@ import { toast } from "sonner";
 
 import { InterviewCalendarGrid } from "@/components/interviews/interview-calendar-grid";
 import { InterviewFormDialog } from "@/components/interviews/interview-form-dialog";
+import { DataTableShell } from "@/components/shared/data-table-shell";
+import { MobileCardList } from "@/components/shared/mobile-card-list";
 import { AppShell } from "@/components/layout/app-shell";
 import {
   AlertDialog,
@@ -246,23 +248,23 @@ export default function InterviewsPage() {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <div className="flex size-8 items-center justify-center rounded-lg bg-[#635BFF]/10 text-[#635BFF]">
+              <div className="flex size-8 items-center justify-center rounded-lg bg-hp-accent-soft text-hp-accent-text">
                 <CalendarClock className="size-4" aria-hidden="true" />
               </div>
-              <h1 className="text-xl font-semibold tracking-tight text-[#101828]">
+              <h1 className="text-xl font-semibold tracking-tight text-foreground">
                 Interviews
               </h1>
               {hasDemoEvents || interviews.length === 0 ? (
                 <Badge
                   variant="outline"
-                  className="gap-1 border-amber-200 bg-amber-50 text-[11px] text-amber-800"
+                  className="gap-1 border-amber-200 bg-amber-50 text-xs text-amber-800"
                 >
                   <Info className="size-3" aria-hidden="true" />
                   Demo Calendar — not synced externally
                 </Badge>
               ) : null}
             </div>
-            <p className="text-sm text-[#667085]">
+            <p className="text-sm text-muted-foreground">
               Coordinate candidate interviews with timezone awareness, conflict
               detection, and approval-linked auditability.
             </p>
@@ -272,16 +274,16 @@ export default function InterviewsPage() {
             <div
               role="group"
               aria-label="Interview view mode"
-              className="inline-flex rounded-lg border border-[#E2E8F0] bg-white p-0.5"
+              className="inline-flex rounded-lg border border-border bg-card p-0.5"
             >
               <button
                 type="button"
                 onClick={() => setViewMode("list")}
                 aria-pressed={viewMode === "list"}
-                className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#635BFF]/30 ${
+                className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/30 ${
                   viewMode === "list"
-                    ? "bg-[#101828] text-white"
-                    : "text-[#475467] hover:text-[#101828]"
+                    ? "bg-primary text-white"
+                    : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 <List className="size-3.5" aria-hidden="true" />
@@ -291,10 +293,10 @@ export default function InterviewsPage() {
                 type="button"
                 onClick={() => setViewMode("calendar")}
                 aria-pressed={viewMode === "calendar"}
-                className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#635BFF]/30 ${
+                className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/30 ${
                   viewMode === "calendar"
-                    ? "bg-[#101828] text-white"
-                    : "text-[#475467] hover:text-[#101828]"
+                    ? "bg-primary text-white"
+                    : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 <CalendarDays className="size-3.5" aria-hidden="true" />
@@ -307,7 +309,7 @@ export default function InterviewsPage() {
                 type="button"
                 size="sm"
                 onClick={() => openCreate()}
-                className="bg-[#635BFF] text-white hover:bg-[#5248E5]"
+                className="bg-hp-accent text-white hover:bg-hp-accent-hover"
               >
                 <Plus className="size-4" aria-hidden="true" />
                 Schedule interview
@@ -332,12 +334,12 @@ export default function InterviewsPage() {
             </TabsList>
           </Tabs>
 
-          <p className="text-xs text-[#667085] tabular-nums">
-            <span className="font-semibold text-[#101828]">
+          <p className="text-xs text-muted-foreground tabular-nums">
+            <span className="font-semibold text-foreground">
               {scheduledCount}
             </span>{" "}
             upcoming ·{" "}
-            <span className="font-semibold text-[#101828]">
+            <span className="font-semibold text-foreground">
               {interviews.length}
             </span>{" "}
             shown
@@ -345,7 +347,7 @@ export default function InterviewsPage() {
         </div>
 
         {interviewsQuery.isLoading ? (
-          <div className="space-y-2.5 rounded-xl border border-[#E2E8F0] bg-white p-5">
+          <div className="space-y-2.5 rounded-xl border border-border bg-card p-5">
             <Skeleton className="h-9 w-full" />
             <Skeleton className="h-12 w-full" />
             <Skeleton className="h-12 w-full" />
@@ -367,7 +369,7 @@ export default function InterviewsPage() {
               size="sm"
               variant="outline"
               onClick={() => void interviewsQuery.refetch()}
-              className="mt-3 border-red-200 bg-white text-red-700 hover:bg-red-100"
+              className="mt-3 border-red-200 bg-card text-red-700 hover:bg-red-100"
             >
               Retry
             </Button>
@@ -387,15 +389,15 @@ export default function InterviewsPage() {
             onSelectDay={canManage ? (iso) => openCreate(iso) : undefined}
           />
         ) : interviews.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-[#CBD5E1] bg-white p-10 text-center">
+          <div className="rounded-xl border border-dashed border-border bg-card p-10 text-center">
             <CalendarClock
-              className="mx-auto size-8 text-[#94A3B8]"
+              className="mx-auto size-8 text-muted-foreground"
               aria-hidden="true"
             />
-            <h2 className="mt-3 text-sm font-semibold text-[#101828]">
+            <h2 className="mt-3 text-sm font-semibold text-foreground">
               No interviews found
             </h2>
-            <p className="mt-1 text-xs text-[#667085]">
+            <p className="mt-1 text-xs text-muted-foreground">
               {statusFilter === "all"
                 ? "Schedule an interview or approve a scheduling request from the AI assistant."
                 : "Try switching status filters to view other interviews."}
@@ -405,7 +407,7 @@ export default function InterviewsPage() {
                 type="button"
                 size="sm"
                 onClick={() => openCreate()}
-                className="mt-4 bg-[#635BFF] text-white hover:bg-[#5248E5]"
+                className="mt-4 bg-hp-accent text-white hover:bg-hp-accent-hover"
               >
                 <Plus className="size-4" aria-hidden="true" />
                 Schedule interview
@@ -413,127 +415,221 @@ export default function InterviewsPage() {
             ) : null}
           </div>
         ) : (
-          <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white">
-            <Table>
-              <TableHeader>
-                <TableRow className="bg-[#F8FAFC]">
-                  <TableHead>Candidate & Job</TableHead>
-                  <TableHead>Time & Timezone</TableHead>
-                  <TableHead>Type & Interviewer</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead className="text-right">Actions</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {interviews.map((item) => {
+          <DataTableShell
+            table={
+              <Table>
+                <TableHeader>
+                  <TableRow className="bg-background">
+                    <TableHead>Candidate &amp; Job</TableHead>
+                    <TableHead>Time &amp; Timezone</TableHead>
+                    <TableHead>Type &amp; Interviewer</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead className="text-right">Actions</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {interviews.map((item) => {
+                    const statusMeta = getInterviewStatusMeta(item.status);
+                    const tz = item.timezone || "UTC";
+                    return (
+                      <TableRow key={item.id}>
+                        <TableCell>
+                          <div className="space-y-0.5">
+                            <p className="font-medium text-foreground">
+                              {item.candidate_name ?? "Candidate"}
+                            </p>
+                            <p className="text-xs text-muted-foreground">
+                              {item.job_title ?? "General interview"}
+                            </p>
+                            {item.is_demo_event ? (
+                              <Badge variant="warning">Demo calendar</Badge>
+                            ) : null}
+                          </div>
+                        </TableCell>
+                        <TableCell className="text-xs text-foreground">
+                          <p className="font-medium tabular-nums">
+                            {formatDateInTimezone(item.scheduled_start, tz)}
+                          </p>
+                          <p className="text-muted-foreground">{tz}</p>
+                        </TableCell>
+                        <TableCell className="text-xs text-foreground">
+                          <p className="capitalize">{item.interview_type}</p>
+                          {item.interviewer_name || item.interviewer_email ? (
+                            <p className="max-w-[180px] truncate text-muted-foreground">
+                              {item.interviewer_name ?? item.interviewer_email}
+                            </p>
+                          ) : null}
+                          {item.meeting_link ? (
+                            <a
+                              href={item.meeting_link}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1 text-hp-accent-text hover:underline"
+                            >
+                              Meeting link
+                              <ExternalLink className="size-3" aria-hidden="true" />
+                            </a>
+                          ) : null}
+                        </TableCell>
+                        <TableCell>
+                          <Badge
+                            variant="outline"
+                            className={statusMeta.className}
+                          >
+                            {statusMeta.label}
+                          </Badge>
+                        </TableCell>
+                        <TableCell className="text-right">
+                          {canManage ? (
+                            <div className="inline-flex items-center gap-1">
+                              {item.status === "scheduled" ||
+                              item.status === "rescheduled" ? (
+                                <Button
+                                  type="button"
+                                  size="icon-sm"
+                                  variant="ghost"
+                                  onClick={() =>
+                                    void handleQuickStatus(item, "completed")
+                                  }
+                                  title="Mark completed"
+                                  aria-label={`Mark interview with ${item.candidate_name ?? "candidate"} completed`}
+                                  className="text-hp-teal-text hover:bg-hp-teal-soft"
+                                >
+                                  <CheckCircle2 className="size-4" aria-hidden="true" />
+                                </Button>
+                              ) : null}
+                              <Button
+                                type="button"
+                                size="icon-sm"
+                                variant="ghost"
+                                onClick={() => openEdit(item)}
+                                title="Edit or reschedule"
+                                aria-label={`Edit interview with ${item.candidate_name ?? "candidate"}`}
+                                className="text-muted-foreground hover:text-foreground"
+                              >
+                                <Pencil className="size-3.5" aria-hidden="true" />
+                              </Button>
+                              {canDelete ? (
+                                <Button
+                                  type="button"
+                                  size="icon-sm"
+                                  variant="ghost"
+                                  onClick={() => setDeleteTarget(item)}
+                                  title="Delete interview"
+                                  aria-label={`Delete interview with ${item.candidate_name ?? "candidate"}`}
+                                  className="text-muted-foreground hover:bg-hp-error-soft hover:text-hp-error-text"
+                                >
+                                  <Trash2 className="size-3.5" aria-hidden="true" />
+                                </Button>
+                              ) : null}
+                            </div>
+                          ) : (
+                            <span className="text-xs text-muted-foreground">
+                              Read-only
+                            </span>
+                          )}
+                        </TableCell>
+                      </TableRow>
+                    );
+                  })}
+                </TableBody>
+              </Table>
+            }
+            mobileCards={
+              <MobileCardList
+                items={interviews}
+                keyExtractor={(item) => item.id}
+                renderItem={(item) => {
                   const statusMeta = getInterviewStatusMeta(item.status);
                   const tz = item.timezone || "UTC";
                   return (
-                    <TableRow key={item.id}>
-                      <TableCell>
-                        <div className="space-y-0.5">
-                          <p className="font-medium text-[#101828]">
+                    <div className="space-y-3">
+                      <div className="flex flex-wrap items-start justify-between gap-2">
+                        <div className="min-w-0 space-y-0.5">
+                          <p className="text-sm font-semibold text-foreground">
                             {item.candidate_name ?? "Candidate"}
                           </p>
-                          <p className="text-xs text-[#667085]">
+                          <p className="text-xs text-muted-foreground">
                             {item.job_title ?? "General interview"}
                           </p>
-                          {item.is_demo_event ? (
-                            <span className="inline-flex items-center rounded border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-[10px] font-medium text-amber-800">
-                              Demo calendar
-                            </span>
-                          ) : null}
                         </div>
-                      </TableCell>
-                      <TableCell className="text-xs text-[#1D2939]">
-                        <p className="font-medium tabular-nums">
-                          {formatDateInTimezone(item.scheduled_start, tz)}
-                        </p>
-                        <p className="text-[#667085]">{tz}</p>
-                      </TableCell>
-                      <TableCell className="text-xs text-[#1D2939]">
-                        <p className="capitalize">{item.interview_type}</p>
-                        {item.interviewer_name || item.interviewer_email ? (
-                          <p className="truncate text-[#667085] max-w-[180px]">
-                            {item.interviewer_name ?? item.interviewer_email}
-                          </p>
-                        ) : null}
-                        {item.meeting_link ? (
-                          <a
-                            href={item.meeting_link}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-1 text-[#635BFF] hover:underline"
-                          >
-                            Meeting link
-                            <ExternalLink className="size-3" aria-hidden="true" />
-                          </a>
-                        ) : null}
-                      </TableCell>
-                      <TableCell>
-                        <Badge
-                          variant="outline"
-                          className={statusMeta.className}
-                        >
+                        <Badge variant="outline" className={statusMeta.className}>
                           {statusMeta.label}
                         </Badge>
-                      </TableCell>
-                      <TableCell className="text-right">
-                        {canManage ? (
-                          <div className="inline-flex items-center gap-1">
-                            {item.status === "scheduled" ||
-                            item.status === "rescheduled" ? (
-                              <Button
-                                type="button"
-                                size="icon"
-                                variant="ghost"
-                                onClick={() =>
-                                  void handleQuickStatus(item, "completed")
-                                }
-                                title="Mark completed"
-                                aria-label={`Mark interview with ${item.candidate_name ?? "candidate"} completed`}
-                                className="size-8 text-[#0F766E] hover:bg-[#14B8A6]/10"
-                              >
-                                <CheckCircle2 className="size-4" aria-hidden="true" />
-                              </Button>
-                            ) : null}
+                      </div>
+                      <div className="space-y-1 text-xs text-muted-foreground">
+                        <p className="font-medium text-foreground tabular-nums">
+                          {formatDateInTimezone(item.scheduled_start, tz)} ({tz})
+                        </p>
+                        <p className="capitalize">
+                          {item.interview_type}
+                          {item.interviewer_name || item.interviewer_email
+                            ? ` · ${item.interviewer_name ?? item.interviewer_email}`
+                            : ""}
+                        </p>
+                        {item.is_demo_event ? (
+                          <Badge variant="warning">Demo calendar</Badge>
+                        ) : null}
+                        {item.meeting_link ? (
+                          <div>
+                            <a
+                              href={item.meeting_link}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1 font-medium text-hp-accent-text hover:underline"
+                            >
+                              Meeting link
+                              <ExternalLink className="size-3" aria-hidden="true" />
+                            </a>
+                          </div>
+                        ) : null}
+                      </div>
+                      {canManage ? (
+                        <div className="flex flex-wrap gap-2 border-t border-border pt-3">
+                          {item.status === "scheduled" ||
+                          item.status === "rescheduled" ? (
                             <Button
                               type="button"
-                              size="icon"
-                              variant="ghost"
-                              onClick={() => openEdit(item)}
-                              title="Edit or reschedule"
-                              aria-label={`Edit interview with ${item.candidate_name ?? "candidate"}`}
-                              className="size-8 text-[#475467] hover:text-[#101828]"
+                              size="sm"
+                              variant="outline"
+                              onClick={() =>
+                                void handleQuickStatus(item, "completed")
+                              }
+                              className="text-hp-teal-text"
                             >
-                              <Pencil className="size-3.5" aria-hidden="true" />
+                              <CheckCircle2 className="size-3.5" aria-hidden="true" />
+                              Complete
                             </Button>
-                            {canDelete ? (
-                              <Button
-                                type="button"
-                                size="icon"
-                                variant="ghost"
-                                onClick={() => setDeleteTarget(item)}
-                                title="Delete interview"
-                                aria-label={`Delete interview with ${item.candidate_name ?? "candidate"}`}
-                                className="size-8 text-[#475467] hover:bg-red-50 hover:text-red-600"
-                              >
-                                <Trash2 className="size-3.5" aria-hidden="true" />
-                              </Button>
-                            ) : null}
-                          </div>
-                        ) : (
-                          <span className="text-[11px] text-[#667085]">
-                            Read-only
-                          </span>
-                        )}
-                      </TableCell>
-                    </TableRow>
+                          ) : null}
+                          <Button
+                            type="button"
+                            size="sm"
+                            variant="outline"
+                            onClick={() => openEdit(item)}
+                          >
+                            <Pencil className="size-3.5" aria-hidden="true" />
+                            Edit
+                          </Button>
+                          {canDelete ? (
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="outline"
+                              onClick={() => setDeleteTarget(item)}
+                              className="text-hp-error-text hover:bg-hp-error-soft"
+                            >
+                              <Trash2 className="size-3.5" aria-hidden="true" />
+                              Delete
+                            </Button>
+                          ) : null}
+                        </div>
+                      ) : null}
+                    </div>
                   );
-                })}
-              </TableBody>
-            </Table>
-          </div>
+                }}
+              />
+            }
+          />
         )}
       </div>
 

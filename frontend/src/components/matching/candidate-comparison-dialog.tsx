@@ -43,14 +43,14 @@ export function CandidateComparisonDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[90vh] p-0 sm:max-w-5xl">
-        <DialogHeader className="border-b border-[#E2E8F0] px-6 py-4">
+        <DialogHeader className="border-b border-border px-6 py-4">
           <div className="flex items-center gap-2">
-            <Columns3 className="size-4 text-[#635BFF]" aria-hidden="true" />
-            <DialogTitle className="text-base font-semibold text-[#101828]">
+            <Columns3 className="size-4 text-hp-accent-text" aria-hidden="true" />
+            <DialogTitle className="text-base font-semibold text-foreground">
               Side-by-side candidate comparison
             </DialogTitle>
           </div>
-          <DialogDescription className="text-xs text-[#667085]">
+          <DialogDescription className="text-xs text-muted-foreground">
             {jobTitle
               ? `Comparing ${comparison.candidates.length} candidates against "${jobTitle}" rubric evidence.`
               : `Comparing ${comparison.candidates.length} ranked candidates across rubric criteria.`}
@@ -71,20 +71,20 @@ export function CandidateComparisonDialog({
               {comparison.candidates.map((candidate) => (
                 <div
                   key={candidate.candidate_id}
-                  className="space-y-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4"
+                  className="space-y-3 rounded-xl border border-border bg-background p-4"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <Link
                         href={`/candidates/${candidate.candidate_id}`}
-                        className="inline-flex items-center gap-1 text-sm font-semibold text-[#101828] hover:text-[#635BFF] hover:underline"
+                        className="inline-flex items-center gap-1 text-sm font-semibold text-foreground hover:text-hp-accent-text hover:underline"
                       >
                         <span className="truncate">
                           {candidate.candidate_name || "Unnamed candidate"}
                         </span>
                         <ArrowUpRight className="size-3.5 shrink-0" />
                       </Link>
-                      <p className="truncate text-xs text-[#667085]">
+                      <p className="truncate text-xs text-muted-foreground">
                         {candidate.candidate_title || "No title recorded"}
                       </p>
                     </div>
@@ -93,7 +93,7 @@ export function CandidateComparisonDialog({
 
                   <ScoreBar score={candidate.overall_score} showValue={false} />
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#667085]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
                     <PipelineStageBadge stage={candidate.pipeline_stage} />
                     <span className="tabular-nums">
                       {typeof candidate.years_experience === "number"
@@ -106,28 +106,28 @@ export function CandidateComparisonDialog({
             </div>
 
             <section className="space-y-2.5">
-              <h3 className="text-sm font-semibold text-[#101828]">
+              <h3 className="text-sm font-semibold text-foreground">
                 Component rubric scores
               </h3>
-              <div className="overflow-x-auto rounded-xl border border-[#E2E8F0]">
+              <div className="overflow-x-auto rounded-xl border border-border">
                 <table className="w-full border-collapse text-left text-xs">
-                  <thead className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-[#475467]">
+                  <thead className="border-b border-border bg-background text-muted-foreground">
                     <tr>
                       <th className="px-4 py-2.5 font-semibold">Criterion</th>
                       {comparison.candidates.map((candidate) => (
                         <th
                           key={candidate.candidate_id}
-                          className="px-4 py-2.5 font-semibold text-[#101828]"
+                          className="px-4 py-2.5 font-semibold text-foreground"
                         >
                           {candidate.candidate_name || "Unnamed candidate"}
                         </th>
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E2E8F0] bg-white">
+                  <tbody className="divide-y divide-border bg-card">
                     {comparison.rubricRows.map((row) => (
                       <tr key={row.criterion}>
-                        <td className="px-4 py-3 font-medium text-[#101828]">
+                        <td className="px-4 py-3 font-medium text-foreground">
                           {row.label}
                         </td>
                         {comparison.candidates.map((candidate) => {
@@ -149,26 +149,26 @@ export function CandidateComparisonDialog({
                                       className={cn(
                                         "font-semibold tabular-nums",
                                         isTop
-                                          ? "text-[#0F766E]"
-                                          : "text-[#101828]"
+                                          ? "text-hp-teal-text"
+                                          : "text-foreground"
                                       )}
                                     >
                                       {cell.rawScore.toFixed(1)}/100
                                     </span>
                                     {cell.weightedPoints !== null ? (
-                                      <span className="text-[11px] text-[#667085] tabular-nums">
+                                      <span className="text-xs text-muted-foreground tabular-nums">
                                         ({cell.weightedPoints.toFixed(2)} pts)
                                       </span>
                                     ) : null}
                                   </div>
                                   {cell.rationale ? (
-                                    <p className="text-[11px] leading-snug text-[#667085]">
+                                    <p className="text-xs leading-snug text-muted-foreground">
                                       {cell.rationale}
                                     </p>
                                   ) : null}
                                 </div>
                               ) : (
-                                <span className="text-[#98A2B3]">—</span>
+                                <span className="text-muted-foreground">—</span>
                               )}
                             </td>
                           );
@@ -181,13 +181,13 @@ export function CandidateComparisonDialog({
             </section>
 
             <section className="space-y-2.5">
-              <h3 className="text-sm font-semibold text-[#101828]">
+              <h3 className="text-sm font-semibold text-foreground">
                 Required skills coverage
               </h3>
               {comparison.requiredSkillsMatrix.length > 0 ? (
-                <div className="overflow-x-auto rounded-xl border border-[#E2E8F0]">
+                <div className="overflow-x-auto rounded-xl border border-border">
                   <table className="w-full border-collapse text-left text-xs">
-                    <thead className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-[#475467]">
+                    <thead className="border-b border-border bg-background text-muted-foreground">
                       <tr>
                         <th className="px-4 py-2.5 font-semibold">
                           Required skill
@@ -195,17 +195,17 @@ export function CandidateComparisonDialog({
                         {comparison.candidates.map((candidate) => (
                           <th
                             key={candidate.candidate_id}
-                            className="px-4 py-2.5 font-semibold text-[#101828]"
+                            className="px-4 py-2.5 font-semibold text-foreground"
                           >
                             {candidate.candidate_name || "Unnamed candidate"}
                           </th>
                         ))}
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#E2E8F0] bg-white">
+                    <tbody className="divide-y divide-border bg-card">
                       {comparison.requiredSkillsMatrix.map((row) => (
                         <tr key={row.skill}>
-                          <td className="px-4 py-2.5 font-medium text-[#101828]">
+                          <td className="px-4 py-2.5 font-medium text-foreground">
                             {row.skill}
                           </td>
                           {comparison.candidates.map((candidate) => {
@@ -231,7 +231,7 @@ export function CandidateComparisonDialog({
                                     Missing
                                   </Badge>
                                 ) : (
-                                  <span className="inline-flex items-center gap-1 text-[#98A2B3]">
+                                  <span className="inline-flex items-center gap-1 text-muted-foreground">
                                     <Minus className="size-3" />
                                     Not listed
                                   </span>
@@ -245,76 +245,77 @@ export function CandidateComparisonDialog({
                   </table>
                 </div>
               ) : (
-                <p className="text-xs text-[#667085]">
+                <p className="text-xs text-muted-foreground">
                   No required skills listed on this job rubric.
                 </p>
               )}
             </section>
 
             <section className="space-y-2.5">
-              <h3 className="text-sm font-semibold text-[#101828]">
+              <h3 className="text-sm font-semibold text-foreground">
                 Experience, strengths, and gaps
               </h3>
               <div
-                className="grid gap-4"
-                style={{
-                  gridTemplateColumns: `repeat(${Math.max(
-                    comparison.candidates.length,
-                    1
-                  )}, minmax(0, 1fr))`,
-                }}
+                className={cn(
+                  "grid grid-cols-1 gap-4",
+                  comparison.candidates.length === 2
+                    ? "md:grid-cols-2"
+                    : comparison.candidates.length >= 3
+                      ? "md:grid-cols-2 lg:grid-cols-3"
+                      : ""
+                )}
               >
                 {comparison.candidates.map((candidate) => (
                   <div
                     key={candidate.candidate_id}
-                    className="space-y-3 rounded-xl border border-[#E2E8F0] bg-white p-4"
+                    className="space-y-3 rounded-xl border border-border bg-card p-4"
                   >
-                    <p className="text-xs font-semibold text-[#101828]">
+                    <p className="text-xs font-semibold text-foreground">
                       {candidate.candidate_name || "Unnamed candidate"}
                     </p>
 
                     <div className="space-y-1">
-                      <p className="text-[11px] font-semibold text-[#475467]">
+                      <p className="text-xs font-semibold text-muted-foreground">
                         Experience evidence
                       </p>
                       {candidate.experience_evidence.length > 0 ? (
-                        <ul className="space-y-1 text-xs text-[#475467]">
+                        <ul className="space-y-1 text-xs text-muted-foreground">
                           {candidate.experience_evidence.map((item) => (
                             <li key={item}>• {item}</li>
                           ))}
                         </ul>
                       ) : (
-                        <p className="text-xs text-[#98A2B3]">None documented</p>
+                        <p className="text-xs text-muted-foreground">None documented</p>
                       )}
                     </div>
 
                     <div className="space-y-1">
-                      <p className="text-[11px] font-semibold text-[#0F766E]">
+                      <p className="text-xs font-semibold text-hp-teal-text">
                         Strengths
                       </p>
                       {candidate.strengths.length > 0 ? (
-                        <ul className="space-y-1 text-xs text-[#475467]">
+                        <ul className="space-y-1 text-xs text-muted-foreground">
                           {candidate.strengths.map((item) => (
                             <li key={item}>• {item}</li>
                           ))}
                         </ul>
                       ) : (
-                        <p className="text-xs text-[#98A2B3]">None listed</p>
+                        <p className="text-xs text-muted-foreground">None listed</p>
                       )}
                     </div>
 
                     <div className="space-y-1">
-                      <p className="text-[11px] font-semibold text-[#B45309]">
+                      <p className="text-xs font-semibold text-hp-warning-text">
                         Gaps
                       </p>
                       {candidate.gaps.length > 0 ? (
-                        <ul className="space-y-1 text-xs text-[#475467]">
+                        <ul className="space-y-1 text-xs text-muted-foreground">
                           {candidate.gaps.map((item) => (
                             <li key={item}>• {item}</li>
                           ))}
                         </ul>
                       ) : (
-                        <p className="text-xs text-[#98A2B3]">None flagged</p>
+                        <p className="text-xs text-muted-foreground">None flagged</p>
                       )}
                     </div>
 

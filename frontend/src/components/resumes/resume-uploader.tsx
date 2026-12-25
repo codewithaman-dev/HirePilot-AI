@@ -232,8 +232,8 @@ export function ResumeUploader({
 
   return (
     <>
-      <Card className="border-[#E2E8F0] bg-white">
-        <CardHeader className="border-b border-[#E2E8F0]">
+      <Card className="border-border bg-white">
+        <CardHeader className="border-b border-border">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <CardTitle className="text-base">
@@ -246,7 +246,7 @@ export function ResumeUploader({
               </CardDescription>
             </div>
             <div className="flex items-center gap-2">
-              <Badge variant="outline" className="font-mono text-[11px]">
+              <Badge variant="outline" className="font-mono text-xs">
                 .pdf · .docx ≤ 10 MB
               </Badge>
               {queue.length > 0 && !isUploading ? (
@@ -266,19 +266,19 @@ export function ResumeUploader({
 
         <CardContent className="space-y-4">
           {!canWrite ? (
-            <div className="flex items-start gap-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 text-sm">
+            <div className="flex items-start gap-3 rounded-xl border border-border bg-background p-4 text-sm">
               <Lock
-                className="mt-0.5 size-4 shrink-0 text-[#667085]"
+                className="mt-0.5 size-4 shrink-0 text-muted-foreground"
                 aria-hidden="true"
               />
               <div>
-                <p className="font-medium text-[#101828]">
+                <p className="font-medium text-foreground">
                   Read-only access to Resume Library
                 </p>
-                <p className="mt-0.5 text-xs text-[#667085]">
+                <p className="mt-0.5 text-xs text-muted-foreground">
                   Your organization role permits viewing and downloading
                   existing resumes, but uploading or re-parsing requires{" "}
-                  <code className="font-mono text-[#101828]">
+                  <code className="font-mono text-foreground">
                     candidates:write
                   </code>{" "}
                   permission.
@@ -314,10 +314,10 @@ export function ResumeUploader({
               }}
               onDrop={handleDrop}
               className={cn(
-                "group relative flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-8 text-center transition-colors outline-none focus-visible:ring-3 focus-visible:ring-[#635BFF]/25",
+                "group relative flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-8 text-center transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/25",
                 isDragging
-                  ? "border-[#635BFF] bg-[#635BFF]/5"
-                  : "border-[#E2E8F0] bg-[#F8FAFC] hover:border-[#635BFF]/50 hover:bg-slate-50/90",
+                  ? "border-hp-accent bg-hp-accent-soft/60"
+                  : "border-border bg-background hover:border-hp-accent/50 hover:bg-slate-50/90",
                 isUploading && "pointer-events-none opacity-80"
               )}
             >
@@ -330,20 +330,20 @@ export function ResumeUploader({
                 className="sr-only"
                 aria-label="Select resume files"
               />
-              <div className="flex size-12 items-center justify-center rounded-xl border border-[#E2E8F0] bg-white text-[#635BFF] transition-colors group-hover:border-[#635BFF]/40">
+              <div className="flex size-12 items-center justify-center rounded-xl border border-border bg-white text-hp-accent-text transition-colors group-hover:border-hp-accent/40">
                 <UploadCloud className="size-6" aria-hidden="true" />
               </div>
-              <p className="mt-3 text-sm font-semibold text-[#101828]">
+              <p className="mt-3 text-sm font-semibold text-foreground">
                 {isUploading
                   ? overallProgress >= 100
                     ? "Extracting text & structuring candidate profiles..."
                     : `Uploading resumes (${overallProgress}%)...`
                   : "Drag & drop resumes here, or browse files"}
               </p>
-              <p className="mt-1 max-w-md text-xs text-[#667085]">
+              <p className="mt-1 max-w-md text-xs text-muted-foreground">
                 Supports multi-file upload of{" "}
-                <span className="font-medium text-[#101828]">.pdf</span> and{" "}
-                <span className="font-medium text-[#101828]">.docx</span> up to
+                <span className="font-medium text-foreground">.pdf</span> and{" "}
+                <span className="font-medium text-foreground">.docx</span> up to
                 10 MB per document.
               </p>
               <div className="mt-4">
@@ -365,20 +365,20 @@ export function ResumeUploader({
           )}
 
           {isUploading ? (
-            <div className="space-y-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3">
+            <div className="space-y-1.5 rounded-lg border border-border bg-background p-3">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-medium text-[#101828]">
+                <span className="font-medium text-foreground">
                   {overallProgress >= 100
                     ? "Upload complete — running extraction & Gemini parsing"
                     : "Transferring files to HirePilot AI"}
                 </span>
-                <span className="font-mono font-semibold text-[#635BFF]">
+                <span className="font-mono font-semibold text-hp-accent-text">
                   {overallProgress}%
                 </span>
               </div>
-              <div className="h-2 w-full overflow-hidden rounded-full bg-[#E2E8F0]">
+              <div className="h-2 w-full overflow-hidden rounded-full bg-border">
                 <motion.div
-                  className="h-full rounded-full bg-[#635BFF]"
+                  className="h-full rounded-full bg-hp-accent"
                   initial={{ width: 0 }}
                   animate={{ width: `${overallProgress}%` }}
                   transition={{ duration: 0.2, ease: "easeOut" }}
@@ -398,12 +398,12 @@ export function ResumeUploader({
                   aria-hidden="true"
                 />
                 <div>
-                  <p className="font-semibold text-[#101828]">
+                  <p className="font-semibold text-foreground">
                     {duplicateItems.length} duplicate resume
                     {duplicateItems.length === 1 ? "" : "s"} detected via
                     SHA-256 checksum
                   </p>
-                  <p className="mt-0.5 text-[#667085]">
+                  <p className="mt-0.5 text-muted-foreground">
                     Confirm whether to replace and re-parse the existing
                     workspace document(s) or skip them.
                   </p>
@@ -433,7 +433,7 @@ export function ResumeUploader({
           {queue.length > 0 ? (
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <p className="text-xs font-medium tabular-nums text-[#667085]">
+                <p className="text-xs font-medium tabular-nums text-muted-foreground">
                   Recent upload batch ({queue.length})
                 </p>
               </div>
@@ -456,28 +456,28 @@ export function ResumeUploader({
                       initial={{ opacity: 0, y: 4 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.16, ease: "easeOut" }}
-                      className="rounded-lg border border-[#E2E8F0] bg-white p-3"
+                      className="rounded-lg border border-border bg-white p-3"
                     >
                       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                         <div className="min-w-0 space-y-0.5">
                           <div className="flex flex-wrap items-center gap-2">
-                            <p className="truncate text-sm font-medium text-[#101828]">
+                            <p className="truncate text-sm font-medium text-foreground">
                               {item.fileName}
                             </p>
                             <ResumeStatusBadge status={item.status} />
                             {item.fileSize > 0 ? (
-                              <span className="text-xs text-[#667085]">
+                              <span className="text-xs text-muted-foreground">
                                 {formatFileSize(item.fileSize)}
                               </span>
                             ) : null}
                           </div>
 
                           {item.status === "uploading" ? (
-                            <p className="text-xs text-[#667085]">
+                            <p className="text-xs text-muted-foreground">
                               Uploading... {item.progress}%
                             </p>
                           ) : item.status === "processing" ? (
-                            <p className="text-xs text-[#635BFF]">
+                            <p className="text-xs text-hp-accent-text">
                               Running sandboxed extraction and Gemini parsing...
                             </p>
                           ) : item.status === "duplicate" &&
@@ -511,7 +511,7 @@ export function ResumeUploader({
                               {item.warnings.join(" · ")}
                             </p>
                           ) : item.status === "parsed" ? (
-                            <p className="text-xs text-[#0F766E]">
+                            <p className="text-xs text-hp-teal-text">
                               Extracted and linked to candidate profile.
                             </p>
                           ) : null}
@@ -575,13 +575,13 @@ export function ResumeUploader({
             {duplicateItems.map((item) => (
               <div
                 key={item.id}
-                className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-xs"
+                className="rounded-lg border border-border bg-background p-3 text-xs"
               >
-                <p className="font-semibold text-[#101828]">{item.fileName}</p>
+                <p className="font-semibold text-foreground">{item.fileName}</p>
                 {item.duplicateMatch ? (
-                  <p className="mt-1 text-[#667085]">
+                  <p className="mt-1 text-muted-foreground">
                     Existing file:{" "}
-                    <span className="font-medium text-[#101828]">
+                    <span className="font-medium text-foreground">
                       {item.duplicateMatch.file_name}
                     </span>{" "}
                     · Status:{" "}

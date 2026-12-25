@@ -60,13 +60,13 @@ export function MatchDetailDrawer({
         side="right"
         className="w-full gap-0 p-0 sm:max-w-2xl"
       >
-        <SheetHeader className="border-b border-[#E2E8F0] px-6 py-4 pr-12">
+        <SheetHeader className="border-b border-border px-6 py-4 pr-12">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="space-y-1">
-              <SheetTitle className="text-base font-semibold text-[#101828]">
+              <SheetTitle className="text-base font-semibold text-foreground">
                 {match?.candidate_name || "Candidate match details"}
               </SheetTitle>
-              <SheetDescription className="text-xs text-[#667085]">
+              <SheetDescription className="text-xs text-muted-foreground">
                 {match?.candidate_title || "Rubric alignment & evidence review"}
                 {match?.candidate_location
                   ? ` · ${match.candidate_location}`
@@ -78,13 +78,13 @@ export function MatchDetailDrawer({
 
           {match ? (
             <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
-              <div className="flex flex-wrap items-center gap-2 text-xs text-[#667085]">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                 <PipelineStageBadge stage={match.pipeline_stage} />
                 <Badge variant="outline" className="tabular-nums">
                   Scoring {match.scoring_version}
                 </Badge>
                 {match.model_version ? (
-                  <Badge variant="secondary" className="font-mono text-[11px]">
+                  <Badge variant="secondary" className="font-mono text-xs">
                     {match.model_version}
                   </Badge>
                 ) : null}
@@ -107,7 +107,7 @@ export function MatchDetailDrawer({
           {!match ? null : (
             <div className="space-y-6">
               {isLoadingDetail ? (
-                <p className="text-xs text-[#667085]">
+                <p className="text-xs text-muted-foreground">
                   Refreshing latest match record...
                 </p>
               ) : null}
@@ -121,8 +121,8 @@ export function MatchDetailDrawer({
                     className="mt-0.5 size-4 shrink-0 text-amber-700"
                     aria-hidden="true"
                   />
-                  <div className="space-y-1 text-xs leading-relaxed text-[#475467]">
-                    <p className="font-semibold text-[#101828]">
+                  <div className="space-y-1 text-xs leading-relaxed text-muted-foreground">
+                    <p className="font-semibold text-foreground">
                       Rubric evidence alignment — not hiring probability
                     </p>
                     <p>
@@ -133,8 +133,8 @@ export function MatchDetailDrawer({
                       responsibility.
                     </p>
                     {match.limitations ? (
-                      <p className="pt-1 text-[#344054]">
-                        <strong className="font-medium text-[#101828]">
+                      <p className="pt-1 text-foreground">
+                        <strong className="font-medium text-foreground">
                           Match limitations:
                         </strong>{" "}
                         {match.limitations}
@@ -145,17 +145,17 @@ export function MatchDetailDrawer({
               </div>
 
               <section className="space-y-2">
-                <div className="flex items-center gap-1.5 text-sm font-semibold text-[#101828]">
-                  <Info className="size-4 text-[#635BFF]" aria-hidden="true" />
+                <div className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+                  <Info className="size-4 text-hp-accent-text" aria-hidden="true" />
                   Explanation summary
                 </div>
-                <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+                <div className="rounded-xl border border-border bg-background p-4">
                   <ScoreBar
                     score={match.overall_score}
                     label="Overall rubric alignment"
                     className="mb-3"
                   />
-                  <p className="text-sm leading-relaxed text-[#344054]">
+                  <p className="text-sm leading-relaxed text-foreground">
                     {match.explanation ||
                       "No narrative explanation recorded for this match."}
                   </p>
@@ -163,7 +163,7 @@ export function MatchDetailDrawer({
               </section>
 
               <section className="space-y-3">
-                <h3 className="text-sm font-semibold text-[#101828]">
+                <h3 className="text-sm font-semibold text-foreground">
                   Per-criterion rubric breakdown
                 </h3>
                 {match.rubric_breakdown.length > 0 ? (
@@ -171,11 +171,11 @@ export function MatchDetailDrawer({
                     {match.rubric_breakdown.map((item) => (
                       <div
                         key={item.criterion}
-                        className="space-y-2 rounded-xl border border-[#E2E8F0] bg-white p-3.5"
+                        className="space-y-2 rounded-xl border border-border bg-card p-3.5"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
-                            <span className="text-xs font-semibold text-[#101828]">
+                            <span className="text-xs font-semibold text-foreground">
                               {formatCriterionLabel(item.criterion)}
                             </span>
                             <Badge variant="outline" className="tabular-nums">
@@ -183,17 +183,17 @@ export function MatchDetailDrawer({
                             </Badge>
                           </div>
                           <div className="flex items-center gap-2 text-xs tabular-nums">
-                            <span className="font-semibold text-[#101828]">
+                            <span className="font-semibold text-foreground">
                               {item.raw_score.toFixed(1)} / 100
                             </span>
-                            <span className="text-[#667085]">
+                            <span className="text-muted-foreground">
                               ({item.weighted_points.toFixed(2)} pts)
                             </span>
                           </div>
                         </div>
                         <ScoreBar score={item.raw_score} showValue={false} />
                         {item.rationale ? (
-                          <p className="text-xs leading-relaxed text-[#475467]">
+                          <p className="text-xs leading-relaxed text-muted-foreground">
                             {item.rationale}
                           </p>
                         ) : null}
@@ -201,7 +201,7 @@ export function MatchDetailDrawer({
                     ))}
                   </div>
                 ) : (
-                  <p className="text-xs text-[#667085]">
+                  <p className="text-xs text-muted-foreground">
                     No per-criterion breakdown recorded.
                   </p>
                 )}
@@ -210,12 +210,12 @@ export function MatchDetailDrawer({
               <Separator />
 
               <section className="space-y-3">
-                <h3 className="text-sm font-semibold text-[#101828]">
+                <h3 className="text-sm font-semibold text-foreground">
                   Skills &amp; experience evidence
                 </h3>
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <div className="space-y-1.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
-                    <p className="text-xs font-semibold text-[#101828]">
+                  <div className="space-y-1.5 rounded-xl border border-border bg-background p-3.5">
+                    <p className="text-xs font-semibold text-foreground">
                       Matched required skills
                     </p>
                     <div className="flex flex-wrap gap-1.5">
@@ -227,13 +227,13 @@ export function MatchDetailDrawer({
                           </Badge>
                         ))
                       ) : (
-                        <span className="text-xs text-[#667085]">None</span>
+                        <span className="text-xs text-muted-foreground">None</span>
                       )}
                     </div>
                   </div>
 
-                  <div className="space-y-1.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
-                    <p className="text-xs font-semibold text-[#101828]">
+                  <div className="space-y-1.5 rounded-xl border border-border bg-background p-3.5">
+                    <p className="text-xs font-semibold text-foreground">
                       Missing required skills
                     </p>
                     <div className="flex flex-wrap gap-1.5">
@@ -249,7 +249,7 @@ export function MatchDetailDrawer({
                           </Badge>
                         ))
                       ) : (
-                        <span className="text-xs text-[#0F766E]">
+                        <span className="text-xs text-hp-teal-text">
                           No missing required skills
                         </span>
                       )}
@@ -258,8 +258,8 @@ export function MatchDetailDrawer({
                 </div>
 
                 {match.preferred_skills_matched.length > 0 ? (
-                  <div className="space-y-1.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
-                    <p className="text-xs font-semibold text-[#101828]">
+                  <div className="space-y-1.5 rounded-xl border border-border bg-background p-3.5">
+                    <p className="text-xs font-semibold text-foreground">
                       Preferred skills matched
                     </p>
                     <div className="flex flex-wrap gap-1.5">
@@ -273,43 +273,43 @@ export function MatchDetailDrawer({
                 ) : null}
 
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <div className="space-y-1.5 rounded-xl border border-[#E2E8F0] bg-white p-3.5">
-                    <p className="text-xs font-semibold text-[#0F766E]">
+                  <div className="space-y-1.5 rounded-xl border border-border bg-card p-3.5">
+                    <p className="text-xs font-semibold text-hp-teal-text">
                       Strengths
                     </p>
                     {match.strengths.length > 0 ? (
-                      <ul className="space-y-1 text-xs leading-relaxed text-[#475467]">
+                      <ul className="space-y-1 text-xs leading-relaxed text-muted-foreground">
                         {match.strengths.map((item) => (
                           <li key={item}>• {item}</li>
                         ))}
                       </ul>
                     ) : (
-                      <p className="text-xs text-[#667085]">None documented.</p>
+                      <p className="text-xs text-muted-foreground">None documented.</p>
                     )}
                   </div>
 
-                  <div className="space-y-1.5 rounded-xl border border-[#E2E8F0] bg-white p-3.5">
-                    <p className="flex items-center gap-1 text-xs font-semibold text-[#B45309]">
+                  <div className="space-y-1.5 rounded-xl border border-border bg-card p-3.5">
+                    <p className="flex items-center gap-1 text-xs font-semibold text-hp-warning-text">
                       <AlertTriangle className="size-3.5" aria-hidden="true" />
                       Gaps
                     </p>
                     {match.gaps.length > 0 ? (
-                      <ul className="space-y-1 text-xs leading-relaxed text-[#475467]">
+                      <ul className="space-y-1 text-xs leading-relaxed text-muted-foreground">
                         {match.gaps.map((item) => (
                           <li key={item}>• {item}</li>
                         ))}
                       </ul>
                     ) : (
-                      <p className="text-xs text-[#667085]">No gaps flagged.</p>
+                      <p className="text-xs text-muted-foreground">No gaps flagged.</p>
                     )}
                   </div>
                 </div>
               </section>
 
               <section className="space-y-3">
-                <div className="flex items-center gap-1.5 text-sm font-semibold text-[#101828]">
+                <div className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
                   <FileText
-                    className="size-4 text-[#635BFF]"
+                    className="size-4 text-hp-accent-text"
                     aria-hidden="true"
                   />
                   Source evidence citations
@@ -319,26 +319,26 @@ export function MatchDetailDrawer({
                     {match.evidence_citations.map((citation, idx) => (
                       <div
                         key={`${citation.source}-${idx}`}
-                        className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5"
+                        className="rounded-xl border border-border bg-background p-3.5"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2 pb-1.5">
-                          <span className="text-xs font-semibold text-[#101828]">
+                          <span className="text-xs font-semibold text-foreground">
                             {citation.source}
                           </span>
                           {citation.criterion ? (
-                            <Badge variant="outline" className="text-[11px]">
+                            <Badge variant="outline" className="text-xs">
                               {formatCriterionLabel(citation.criterion)}
                             </Badge>
                           ) : null}
                         </div>
-                        <blockquote className="border-l-2 border-[#635BFF] pl-3 text-xs leading-relaxed text-[#344054]">
+                        <blockquote className="border-l-2 border-hp-accent pl-3 text-xs leading-relaxed text-foreground">
                           {citation.snippet}
                         </blockquote>
                       </div>
                     ))}
                   </div>
                 ) : (
-                  <p className="rounded-xl border border-dashed border-[#E2E8F0] p-4 text-xs text-[#667085]">
+                  <p className="rounded-xl border border-dashed border-border p-4 text-xs text-muted-foreground">
                     No verbatim source snippets were attached to this match
                     record.
                   </p>

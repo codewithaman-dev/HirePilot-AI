@@ -30,18 +30,18 @@ export function SourceCitationPanel({
     <aside
       aria-label="Source citations"
       className={cn(
-        "flex h-full min-h-0 flex-col bg-white",
+        "flex h-full min-h-0 flex-col bg-card",
         className
       )}
     >
-      <div className="flex items-center justify-between gap-2 border-b border-[#E2E8F0] px-4 py-3">
+      <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-3">
         <div className="flex items-center gap-2 min-w-0">
-          <BookOpen className="size-4 shrink-0 text-[#635BFF]" aria-hidden="true" />
-          <h2 className="truncate text-sm font-semibold text-[#101828]">
+          <BookOpen className="size-4 shrink-0 text-hp-accent-text" aria-hidden="true" />
+          <h2 className="truncate text-sm font-semibold text-foreground">
             {title}
           </h2>
         </div>
-        <Badge variant="secondary" className="tabular-nums text-[11px]">
+        <Badge variant="secondary" className="tabular-nums text-xs">
           {sources.length}
         </Badge>
       </div>
@@ -49,7 +49,7 @@ export function SourceCitationPanel({
       <ScrollArea className="flex-1 min-h-0">
         <div className="space-y-3 p-4">
           {sources.length === 0 ? (
-            <div className="rounded-lg border border-dashed border-[#E2E8F0] bg-[#F8FAFC] p-4 text-xs leading-relaxed text-[#667085]">
+            <div className="rounded-lg border border-dashed border-border bg-background p-4 text-xs leading-relaxed text-muted-foreground">
               {emptyText}
             </div>
           ) : (
@@ -73,28 +73,28 @@ export function SourceCitationPanel({
                   className={cn(
                     "cursor-pointer rounded-lg border p-3.5 transition-colors",
                     isSelected
-                      ? "border-[#635BFF] bg-[#635BFF]/[0.03] ring-1 ring-[#635BFF]/20"
-                      : "border-[#E2E8F0] bg-white hover:border-[#CBD5E1]"
+                      ? "border-hp-accent bg-hp-accent/[0.03] ring-1 ring-ring/20"
+                      : "border-border bg-card hover:border-border"
                   )}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
                       <span
                         className={cn(
-                          "inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded px-1.5 font-mono text-[11px] font-semibold tabular-nums",
+                          "inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded px-1.5 font-mono text-xs font-semibold tabular-nums",
                           isSelected
-                            ? "bg-[#635BFF] text-white"
-                            : "bg-[#F1F5F9] text-[#1D2939]"
+                            ? "bg-hp-accent text-white"
+                            : "bg-muted text-foreground"
                         )}
                       >
                         [{citationNumber}]
                       </span>
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-semibold text-[#101828]">
+                        <p className="truncate text-sm font-semibold text-foreground">
                           {displayName}
                         </p>
                         {source.candidate_title ? (
-                          <p className="truncate text-[11px] text-[#667085]">
+                          <p className="truncate text-xs text-muted-foreground">
                             {source.candidate_title}
                           </p>
                         ) : null}
@@ -102,24 +102,24 @@ export function SourceCitationPanel({
                     </div>
                     <Badge
                       variant="teal"
-                      className="shrink-0 tabular-nums text-[11px]"
+                      className="shrink-0 tabular-nums text-xs"
                     >
                       {similarityLabel}
                     </Badge>
                   </div>
 
-                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#F1F5F9]">
+                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted">
                     <div
-                      className="h-full rounded-full bg-[#14B8A6] transition-[width] duration-200"
+                      className="h-full rounded-full bg-hp-teal transition-[width] duration-200"
                       style={{ width: `${similarityPct}%` }}
                     />
                   </div>
 
-                  <p className="mt-2.5 whitespace-pre-wrap break-words text-xs leading-relaxed text-[#1D2939]">
+                  <p className="mt-2.5 whitespace-pre-wrap break-words text-xs leading-relaxed text-foreground">
                     {source.chunk_text}
                   </p>
 
-                  <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-[#F1F5F9] pt-2.5 text-[11px] text-[#667085]">
+                  <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-border pt-2.5 text-xs text-muted-foreground">
                     {source.resume_file_name ? (
                       <span className="flex items-center gap-1 min-w-0 max-w-[180px]">
                         <FileText className="size-3 shrink-0" aria-hidden="true" />
@@ -133,7 +133,7 @@ export function SourceCitationPanel({
                       </span>
                     ) : null}
                     {source.embedding_model ? (
-                      <span className="font-mono text-[10px]">
+                      <span className="font-mono text-xs">
                         {source.embedding_model}
                       </span>
                     ) : null}
@@ -144,7 +144,7 @@ export function SourceCitationPanel({
                       <Link
                         href={`/candidates/${encodeURIComponent(source.candidate_id)}`}
                         onClick={(event) => event.stopPropagation()}
-                        className="inline-flex items-center gap-1 text-xs font-medium text-[#635BFF] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#635BFF]/30 rounded"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-hp-accent-text hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/30 rounded"
                       >
                         View candidate profile
                         <ExternalLink className="size-3" aria-hidden="true" />

@@ -59,11 +59,11 @@ export function MatchingFiltersBar({
   totalCount,
 }: MatchingFiltersBarProps) {
   return (
-    <div className="space-y-3 rounded-xl border border-[#E2E8F0] bg-white p-4">
+    <div className="space-y-3 rounded-xl border border-border bg-card p-4">
       <div className="grid gap-3 md:grid-cols-12">
         <div className="relative md:col-span-5">
           <Search
-            className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-[#667085]"
+            className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
             aria-hidden="true"
           />
           <Input
@@ -97,7 +97,7 @@ export function MatchingFiltersBar({
               aria-label="Minimum score filter"
               className="pr-10 tabular-nums"
             />
-            <span className="pointer-events-none absolute right-3 text-xs text-[#667085]">
+            <span className="pointer-events-none absolute right-3 text-xs text-muted-foreground">
               /100
             </span>
           </div>
@@ -126,7 +126,7 @@ export function MatchingFiltersBar({
         <div className="flex flex-wrap items-center gap-1.5">
           {suggestedSkills.length > 0 ? (
             <>
-              <span className="text-xs font-medium text-[#667085]">
+              <span className="text-xs font-medium text-muted-foreground">
                 Job skills:
               </span>
               {suggestedSkills.slice(0, 8).map((skill) => {
@@ -137,11 +137,11 @@ export function MatchingFiltersBar({
                     key={skill}
                     type="button"
                     onClick={() => onSkillChange(isActive ? "" : skill)}
-                    className="cursor-pointer rounded-md focus-visible:ring-2 focus-visible:ring-[#635BFF] focus-visible:outline-none"
+                    className="cursor-pointer rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                   >
                     <Badge
                       variant={isActive ? "accent" : "outline"}
-                      className="text-[11px]"
+                      className="text-xs"
                     >
                       {skill}
                     </Badge>
@@ -153,9 +153,9 @@ export function MatchingFiltersBar({
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="text-xs text-[#667085] tabular-nums">
-            Showing <strong className="text-[#101828]">{filteredCount}</strong>{" "}
-            of <strong className="text-[#101828]">{totalCount}</strong> matches
+          <span className="text-xs text-muted-foreground tabular-nums">
+            Showing <strong className="text-foreground">{filteredCount}</strong>{" "}
+            of <strong className="text-foreground">{totalCount}</strong> matches
           </span>
           {hasActiveFilters ? (
             <Button
@@ -163,7 +163,7 @@ export function MatchingFiltersBar({
               variant="ghost"
               size="sm"
               onClick={onResetFilters}
-              className="h-7 px-2 text-xs text-[#667085] hover:text-[#101828]"
+              className="h-7 px-2 text-xs text-muted-foreground hover:text-foreground"
             >
               <RotateCcw className="size-3" aria-hidden="true" />
               Reset

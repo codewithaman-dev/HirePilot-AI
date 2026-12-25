@@ -139,7 +139,7 @@ export function CandidateEditDrawer({
         side="right"
         className="w-full gap-0 p-0 sm:max-w-xl"
       >
-        <SheetHeader className="border-b border-[#E2E8F0] px-6 py-4">
+        <SheetHeader className="border-b border-border px-6 py-4">
           <SheetTitle>Edit Candidate Profile</SheetTitle>
           <SheetDescription>
             Update curated candidate metadata, pipeline stage, skills, and links.
@@ -308,7 +308,7 @@ export function CandidateEditDrawer({
                   rows={4}
                   disabled={form.formState.isSubmitting}
                   aria-invalid={Boolean(form.formState.errors.summary)}
-                  className="flex w-full rounded-md border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#101828] shadow-xs outline-none placeholder:text-[#667085] focus-visible:border-[#635BFF] focus-visible:ring-3 focus-visible:ring-[#635BFF]/20 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex w-full rounded-md border border-border bg-white px-3 py-2 text-sm text-foreground shadow-xs outline-none placeholder:text-muted-foreground focus-visible:border-hp-accent focus-visible:ring-3 focus-visible:ring-ring/20 disabled:cursor-not-allowed disabled:opacity-50"
                   {...form.register("summary")}
                 />
                 {form.formState.errors.summary ? (
@@ -382,7 +382,7 @@ export function CandidateEditDrawer({
             </div>
           </ScrollArea>
 
-          <SheetFooter className="border-t border-[#E2E8F0] px-6 py-4 sm:flex-row sm:justify-end">
+          <SheetFooter className="border-t border-border px-6 py-4 sm:flex-row sm:justify-end">
             <Button
               type="button"
               variant="outline"

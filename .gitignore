@@ -46,3 +46,7 @@ supabase/.branches/
 Thumbs.db
 .vscode/
 .idea/
+
+# Playwright artifacts
+frontend/test-results/
+frontend/playwright-report/

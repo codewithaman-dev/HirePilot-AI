@@ -65,13 +65,13 @@ export default function ResetPasswordPage() {
 
     try {
       await apiClient.getMe(token);
-      router.replace("/");
+      router.replace("/dashboard");
     } catch (err) {
       if (err instanceof ApiError && (err.status === 403 || err.status === 404)) {
         router.replace("/onboarding");
         return;
       }
-      router.replace("/");
+      router.replace("/dashboard");
     }
   }
 
@@ -81,44 +81,44 @@ export default function ResetPasswordPage() {
       description="Set a strong password to protect your HirePilot AI workspace account."
     >
       {workspace.authLoading ? (
-        <div className="flex items-center gap-2 py-4 text-sm text-[#667085]">
-          <Loader2 className="size-4 animate-spin text-[#635BFF]" />
+        <div className="flex items-center gap-2 py-4 text-sm text-muted-foreground">
+          <Loader2 className="size-4 animate-spin text-hp-accent" />
           Verifying recovery session...
         </div>
       ) : !workspace.configured ? (
-        <p className="text-sm text-[#667085]">
+        <p className="text-sm text-muted-foreground">
           Configure Supabase environment variables above to reset your password.
         </p>
       ) : completed ? (
         <div className="space-y-4">
-          <div className="rounded-lg border border-[#14B8A6]/30 bg-[#14B8A6]/10 p-4 text-sm text-[#101828]">
+          <div className="rounded-lg border border-hp-teal/30 bg-hp-teal-soft p-4 text-sm text-foreground">
             <div className="flex items-start gap-2.5">
               <CheckCircle2
-                className="mt-0.5 size-4 shrink-0 text-[#0F766E]"
+                className="mt-0.5 size-4 shrink-0 text-hp-teal-text"
                 aria-hidden="true"
               />
               <div>
                 <p className="font-semibold">Password updated</p>
-                <p className="mt-1 text-xs text-[#667085]">
+                <p className="mt-1 text-xs text-muted-foreground">
                   Redirecting you into your workspace...
                 </p>
               </div>
             </div>
           </div>
           <Button asChild variant="accent" className="w-full">
-            <Link href="/">Continue to workspace</Link>
+            <Link href="/dashboard">Continue to workspace</Link>
           </Button>
         </div>
       ) : !workspace.user ? (
         <div className="space-y-4">
-          <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-4 text-xs leading-relaxed text-[#667085]">
+          <div className="rounded-lg border border-border bg-background p-4 text-xs leading-relaxed text-muted-foreground">
             <div className="flex items-start gap-2.5">
               <KeyRound
-                className="mt-0.5 size-4 shrink-0 text-[#635BFF]"
+                className="mt-0.5 size-4 shrink-0 text-hp-accent"
                 aria-hidden="true"
               />
               <div>
-                <p className="font-semibold text-[#101828]">
+                <p className="font-semibold text-foreground">
                   Recovery session required
                 </p>
                 <p className="mt-1">

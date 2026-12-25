@@ -135,7 +135,7 @@ export function ApprovalCheckpointCard({
           ? "border-amber-200 bg-amber-50/40"
           : effectiveStatus === "failed"
             ? "border-red-200 bg-red-50/40"
-            : "border-[#E2E8F0] bg-[#F8FAFC]",
+            : "border-border bg-background",
         className
       )}
     >
@@ -148,18 +148,18 @@ export function ApprovalCheckpointCard({
                 ? "text-amber-600"
                 : effectiveStatus === "failed"
                   ? "text-red-600"
-                  : "text-[#475467]"
+                  : "text-muted-foreground"
             )}
             aria-hidden="true"
           />
           <div className="min-w-0">
-            <p className="text-xs font-semibold text-[#101828]">
+            <p className="text-xs font-semibold text-foreground">
               {formatActionLabel(approval.action_type)}
             </p>
             {approval.target_label ? (
-              <p className="truncate text-[11px] text-[#475467]">
+              <p className="truncate text-xs text-muted-foreground">
                 Target:{" "}
-                <span className="font-medium text-[#1D2939]">
+                <span className="font-medium text-foreground">
                   {approval.target_label}
                 </span>
               </p>
@@ -169,7 +169,7 @@ export function ApprovalCheckpointCard({
 
         <Badge
           variant="outline"
-          className={cn("h-5 shrink-0 text-[11px]", badge.className)}
+          className={cn("h-5 shrink-0 text-xs", badge.className)}
         >
           {badge.label}
         </Badge>
@@ -178,7 +178,7 @@ export function ApprovalCheckpointCard({
       {approval.is_mock_provider ? (
         <div
           role="note"
-          className="flex items-center gap-1.5 rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-[11px] font-medium text-amber-800"
+          className="flex items-center gap-1.5 rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-xs font-medium text-amber-800"
         >
           <Info className="size-3.5 shrink-0" aria-hidden="true" />
           Mock provider — no external email or invite sent
@@ -186,17 +186,17 @@ export function ApprovalCheckpointCard({
       ) : null}
 
       {approval.rationale ? (
-        <p className="text-xs leading-relaxed text-[#1D2939]">
+        <p className="text-xs leading-relaxed text-foreground">
           {approval.rationale}
         </p>
       ) : null}
 
       {previewEntries.length > 0 ? (
-        <dl className="grid grid-cols-1 gap-x-4 gap-y-1.5 rounded-md border border-[#E2E8F0] bg-white px-3 py-2 text-[11px] sm:grid-cols-2">
+        <dl className="grid grid-cols-1 gap-x-4 gap-y-1.5 rounded-md border border-border bg-card px-3 py-2 text-xs sm:grid-cols-2">
           {previewEntries.map(([key, value]) => (
             <div key={key} className="min-w-0">
-              <dt className="text-[#667085]">{key}</dt>
-              <dd className="break-words font-medium text-[#1D2939]">{value}</dd>
+              <dt className="text-muted-foreground">{key}</dt>
+              <dd className="break-words font-medium text-foreground">{value}</dd>
             </div>
           ))}
         </dl>
@@ -205,7 +205,7 @@ export function ApprovalCheckpointCard({
       {errorMsg ? (
         <p
           role="alert"
-          className="rounded border border-red-200 bg-red-50 px-2.5 py-1.5 text-[11px] text-red-700"
+          className="rounded border border-red-200 bg-red-50 px-2.5 py-1.5 text-xs text-red-700"
         >
           {errorMsg}
         </p>
@@ -215,10 +215,10 @@ export function ApprovalCheckpointCard({
         canApprove ? (
           <div className="space-y-2 pt-0.5">
             {rejectingOpen ? (
-              <div className="space-y-2 rounded-md border border-red-200 bg-white p-2.5">
+              <div className="space-y-2 rounded-md border border-red-200 bg-card p-2.5">
                 <label
                   htmlFor={`reject-reason-${approval.id}`}
-                  className="block text-[11px] font-medium text-[#1D2939]"
+                  className="block text-xs font-medium text-foreground"
                 >
                   Rejection reason
                 </label>
@@ -267,7 +267,7 @@ export function ApprovalCheckpointCard({
                   size="sm"
                   disabled={submitting !== null}
                   onClick={() => void handleDecision("approved")}
-                  className="h-8 bg-[#635BFF] text-white hover:bg-[#5248E5]"
+                  className="h-8 bg-hp-accent text-white hover:bg-hp-accent-hover"
                 >
                   {submitting === "approved" ? (
                     <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
@@ -285,7 +285,7 @@ export function ApprovalCheckpointCard({
                     setErrorMsg(null);
                     setRejectingOpen(true);
                   }}
-                  className="h-8 border-[#E2E8F0] text-[#1D2939] hover:border-red-200 hover:bg-red-50 hover:text-red-700"
+                  className="h-8 border-border text-foreground hover:border-red-200 hover:bg-red-50 hover:text-red-700"
                 >
                   <X className="size-3.5" aria-hidden="true" />
                   Reject
@@ -294,7 +294,7 @@ export function ApprovalCheckpointCard({
             )}
           </div>
         ) : (
-          <p className="text-[11px] text-[#667085]">
+          <p className="text-xs text-muted-foreground">
             Read-only access: recruiter or admin approval is required to decide
             this action.
           </p>

@@ -110,6 +110,7 @@ export default function ResumesPage() {
         <LoadingSkeleton variant="page" />
       ) : !workspace.configured ? (
         <EmptyState
+          headingAs="h1"
           icon={Lock}
           badge="Configuration Required"
           title="Connect Supabase to activate the Resume Library"
@@ -125,6 +126,7 @@ export default function ResumesPage() {
         />
       ) : !workspace.user ? (
         <EmptyState
+          headingAs="h1"
           icon={ShieldCheck}
           badge="Authentication Required"
           title="Sign in to upload and manage resumes"
@@ -145,6 +147,7 @@ export default function ResumesPage() {
         />
       ) : workspace.needsOnboarding ? (
         <EmptyState
+          headingAs="h1"
           icon={ShieldAlert}
           badge="Workspace Setup Required"
           title="Create or join an organization before uploading resumes"
@@ -167,10 +170,10 @@ export default function ResumesPage() {
         />
       ) : (
         <div className="space-y-6">
-          <div className="flex flex-col gap-3 rounded-xl border border-[#E2E8F0] bg-white px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 rounded-xl border border-border bg-white px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-base font-semibold text-[#101828]">
+                <h1 className="text-base font-semibold text-foreground">
                   Resume Ingestion &amp; Document Vault
                 </h1>
                 <Badge variant="teal">Private Storage</Badge>
@@ -180,7 +183,7 @@ export default function ResumesPage() {
                   <Badge variant="secondary">Read-only Role</Badge>
                 )}
               </div>
-              <p className="text-xs text-[#667085]">
+              <p className="text-xs text-muted-foreground">
                 Every uploaded PDF and DOCX undergoes extension, MIME, magic-byte,
                 and prompt-injection checks before structured candidate extraction.
               </p>
@@ -197,49 +200,49 @@ export default function ResumesPage() {
           </div>
 
           <div className="grid gap-4 sm:grid-cols-3">
-            <Card className="border-[#E2E8F0] bg-white">
+            <Card className="border-border bg-white">
               <CardContent className="flex items-center justify-between pt-5 pb-5">
                 <div>
-                  <p className="text-xs font-medium text-[#667085]">
+                  <p className="text-xs font-medium text-muted-foreground">
                     Total Resumes
                   </p>
-                  <p className="mt-1 font-mono text-2xl font-semibold text-[#101828]">
+                  <p className="mt-1 font-mono text-2xl font-semibold text-foreground">
                     {resumesQuery.data?.total ?? 0}
                   </p>
                 </div>
-                <div className="flex size-10 items-center justify-center rounded-lg bg-[#635BFF]/10 text-[#635BFF]">
+                <div className="flex size-10 items-center justify-center rounded-lg bg-hp-accent-soft text-hp-accent-text">
                   <FileText className="size-5" aria-hidden="true" />
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="border-[#E2E8F0] bg-white">
+            <Card className="border-border bg-white">
               <CardContent className="flex items-center justify-between pt-5 pb-5">
                 <div>
-                  <p className="text-xs font-medium text-[#667085]">
+                  <p className="text-xs font-medium text-muted-foreground">
                     Parsed (Current View)
                   </p>
-                  <p className="mt-1 font-mono text-2xl font-semibold text-[#0F766E]">
+                  <p className="mt-1 font-mono text-2xl font-semibold text-hp-teal-text">
                     {parsedVisibleCount}
                   </p>
                 </div>
-                <div className="flex size-10 items-center justify-center rounded-lg bg-[#14B8A6]/10 text-[#0F766E]">
+                <div className="flex size-10 items-center justify-center rounded-lg bg-hp-teal-soft text-hp-teal-text">
                   <FileCheck2 className="size-5" aria-hidden="true" />
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="border-[#E2E8F0] bg-white">
+            <Card className="border-border bg-white">
               <CardContent className="flex items-center justify-between pt-5 pb-5">
                 <div>
-                  <p className="text-xs font-medium text-[#667085]">
+                  <p className="text-xs font-medium text-muted-foreground">
                     Needs Attention (Current View)
                   </p>
-                  <p className="mt-1 font-mono text-2xl font-semibold text-[#101828]">
+                  <p className="mt-1 font-mono text-2xl font-semibold text-foreground">
                     {failedVisibleCount}
                   </p>
                 </div>
-                <div className="flex size-10 items-center justify-center rounded-lg bg-slate-100 text-[#1D2939]">
+                <div className="flex size-10 items-center justify-center rounded-lg bg-slate-100 text-foreground">
                   <ShieldAlert className="size-5" aria-hidden="true" />
                 </div>
               </CardContent>

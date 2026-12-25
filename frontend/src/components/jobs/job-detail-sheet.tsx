@@ -81,12 +81,12 @@ export function JobDetailSheet({
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side="right" className="w-full gap-0 p-0 sm:max-w-2xl">
-        <SheetHeader className="border-b border-[#E2E8F0] px-6 py-4">
+        <SheetHeader className="border-b border-border px-6 py-4">
           <div className="flex flex-wrap items-center gap-2.5 pr-8">
             <SheetTitle className="text-lg">{activeJob.title}</SheetTitle>
             <JobStatusBadge status={activeJob.status} />
             {activeJob.ai_analyzed_at ? (
-              <Badge variant="accent" className="text-[11px]">
+              <Badge variant="accent" className="text-xs">
                 JD analyzed
               </Badge>
             ) : null}
@@ -114,7 +114,7 @@ export function JobDetailSheet({
           </SheetDescription>
         </SheetHeader>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] bg-[#F8FAFC] px-6 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-background px-6 py-3">
           <Button asChild variant="accent" size="sm">
             <Link href={`/matching?jobId=${encodeURIComponent(activeJob.id)}`}>
               <Target className="size-3.5" aria-hidden="true" />
@@ -169,17 +169,17 @@ export function JobDetailSheet({
           ) : (
             <div className="space-y-6">
               <div className="grid gap-4 sm:grid-cols-2">
-                <div className="rounded-lg border border-[#E2E8F0] bg-white p-4">
+                <div className="rounded-lg border border-border bg-white p-4">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-xs font-semibold text-[#101828]">
+                    <h3 className="text-xs font-semibold text-foreground">
                       Mandatory skills
                     </h3>
-                    <span className="text-xs text-[#667085] tabular-nums">
+                    <span className="text-xs text-muted-foreground tabular-nums">
                       {activeJob.required_skills.length}
                     </span>
                   </div>
                   {activeJob.required_skills.length === 0 ? (
-                    <p className="mt-2.5 text-xs text-[#667085]">
+                    <p className="mt-2.5 text-xs text-muted-foreground">
                       No mandatory skills specified.
                     </p>
                   ) : (
@@ -193,17 +193,17 @@ export function JobDetailSheet({
                   )}
                 </div>
 
-                <div className="rounded-lg border border-[#E2E8F0] bg-white p-4">
+                <div className="rounded-lg border border-border bg-white p-4">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-xs font-semibold text-[#101828]">
+                    <h3 className="text-xs font-semibold text-foreground">
                       Preferred skills
                     </h3>
-                    <span className="text-xs text-[#667085] tabular-nums">
+                    <span className="text-xs text-muted-foreground tabular-nums">
                       {activeJob.preferred_skills.length}
                     </span>
                   </div>
                   {activeJob.preferred_skills.length === 0 ? (
-                    <p className="mt-2.5 text-xs text-[#667085]">
+                    <p className="mt-2.5 text-xs text-muted-foreground">
                       No preferred skills specified.
                     </p>
                   ) : (
@@ -219,30 +219,30 @@ export function JobDetailSheet({
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
-                  <div className="flex items-center gap-2 text-xs font-medium text-[#667085]">
-                    <Clock3 className="size-3.5 text-[#635BFF]" aria-hidden="true" />
+                <div className="rounded-lg border border-border bg-background p-3.5">
+                  <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
+                    <Clock3 className="size-3.5 text-hp-accent-text" aria-hidden="true" />
                     Minimum experience
                   </div>
-                  <p className="mt-1 text-sm font-semibold text-[#101828] tabular-nums">
+                  <p className="mt-1 text-sm font-semibold text-foreground tabular-nums">
                     {typeof activeJob.minimum_experience === "number"
                       ? `${activeJob.minimum_experience}+ years`
                       : "Not specified"}
                   </p>
                 </div>
 
-                <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
-                  <div className="flex items-center gap-2 text-xs font-medium text-[#667085]">
+                <div className="rounded-lg border border-border bg-background p-3.5">
+                  <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
                     <GraduationCap
-                      className="size-3.5 text-[#14B8A6]"
+                      className="size-3.5 text-hp-teal-text"
                       aria-hidden="true"
                     />
                     Education requirements
                   </div>
                   {educationRequirements.length === 0 ? (
-                    <p className="mt-1 text-sm text-[#667085]">Not specified</p>
+                    <p className="mt-1 text-sm text-muted-foreground">Not specified</p>
                   ) : (
-                    <ul className="mt-1 space-y-1 text-xs text-[#1D2939]">
+                    <ul className="mt-1 space-y-1 text-xs text-foreground">
                       {educationRequirements.map((item) => (
                         <li key={item}>{item}</li>
                       ))}
@@ -252,25 +252,25 @@ export function JobDetailSheet({
               </div>
 
               <div className="space-y-2.5">
-                <h3 className="text-sm font-semibold text-[#101828]">
+                <h3 className="text-sm font-semibold text-foreground">
                   Weighted scoring rubric
                 </h3>
-                <div className="space-y-2.5 rounded-lg border border-[#E2E8F0] bg-white p-4">
+                <div className="space-y-2.5 rounded-lg border border-border bg-white p-4">
                   {SCORING_WEIGHT_KEYS.map((key) => {
                     const pct = Math.round((weights[key] ?? 0) * 100);
                     return (
                       <div key={key} className="space-y-1">
                         <div className="flex items-center justify-between text-xs">
-                          <span className="font-medium text-[#1D2939]">
+                          <span className="font-medium text-foreground">
                             {SCORING_WEIGHT_LABELS[key]}
                           </span>
-                          <span className="font-semibold text-[#101828] tabular-nums">
+                          <span className="font-semibold text-foreground tabular-nums">
                             {pct}%
                           </span>
                         </div>
-                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#F1F5F9]">
+                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
                           <div
-                            className="h-full rounded-full bg-[#635BFF]"
+                            className="h-full rounded-full bg-hp-accent"
                             style={{ width: `${Math.min(100, Math.max(0, pct))}%` }}
                           />
                         </div>
@@ -282,14 +282,14 @@ export function JobDetailSheet({
 
               {responsibilities.length > 0 ? (
                 <div className="space-y-2">
-                  <h3 className="text-sm font-semibold text-[#101828]">
+                  <h3 className="text-sm font-semibold text-foreground">
                     Key responsibilities
                   </h3>
-                  <ul className="space-y-1.5 rounded-lg border border-[#E2E8F0] bg-white p-4 text-sm text-[#1D2939]">
+                  <ul className="space-y-1.5 rounded-lg border border-border bg-white p-4 text-sm text-foreground">
                     {responsibilities.map((item) => (
                       <li key={item} className="flex items-start gap-2">
                         <CheckCircle2
-                          className="mt-0.5 size-3.5 shrink-0 text-[#14B8A6]"
+                          className="mt-0.5 size-3.5 shrink-0 text-hp-teal-text"
                           aria-hidden="true"
                         />
                         <span>{item}</span>
@@ -302,8 +302,8 @@ export function JobDetailSheet({
               <Separator />
 
               <div className="space-y-2">
-                <div className="flex items-center justify-between text-xs text-[#667085]">
-                  <h3 className="text-sm font-semibold text-[#101828]">
+                <div className="flex items-center justify-between text-xs text-muted-foreground">
+                  <h3 className="text-sm font-semibold text-foreground">
                     Full job description
                   </h3>
                   <span>
@@ -313,7 +313,7 @@ export function JobDetailSheet({
                       : ""}
                   </span>
                 </div>
-                <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-4 text-sm leading-relaxed whitespace-pre-wrap text-[#1D2939]">
+                <div className="rounded-lg border border-border bg-background p-4 text-sm leading-relaxed whitespace-pre-wrap text-foreground">
                   {descriptionText || "No description text provided."}
                 </div>
               </div>

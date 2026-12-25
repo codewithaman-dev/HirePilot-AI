@@ -137,7 +137,7 @@ function LoginFormContent() {
             <Label htmlFor="login-password">Password</Label>
             <Link
               href="/forgot-password"
-              className="text-xs font-medium text-[#635BFF] hover:underline"
+              className="text-xs font-medium text-hp-accent-text hover:underline"
             >
               Forgot password?
             </Link>
@@ -194,8 +194,8 @@ export default function LoginPage() {
     >
       <Suspense
         fallback={
-          <div className="flex items-center gap-2 py-4 text-sm text-[#667085]">
-            <Loader2 className="size-4 animate-spin text-[#635BFF]" />
+          <div className="flex items-center gap-2 py-4 text-sm text-muted-foreground">
+            <Loader2 className="size-4 animate-spin text-hp-accent" />
             Loading sign-in form...
           </div>
         }
@@ -203,11 +203,11 @@ export default function LoginPage() {
         <LoginFormContent />
       </Suspense>
 
-      <p className="mt-5 text-center text-xs text-[#667085]">
+      <p className="mt-5 text-center text-xs text-muted-foreground">
         New to HirePilot AI?{" "}
         <Link
           href="/signup"
-          className="font-medium text-[#635BFF] hover:underline"
+          className="font-medium text-hp-accent-text hover:underline"
         >
           Create an account
         </Link>

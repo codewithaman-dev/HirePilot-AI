@@ -33,7 +33,7 @@ export function RagIndexStatusBar({
     return (
       <div
         className={cn(
-          "flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2",
+          "flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-background px-3.5 py-2",
           className
         )}
       >
@@ -51,7 +51,7 @@ export function RagIndexStatusBar({
       <div
         role="status"
         className={cn(
-          "flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber-200 bg-amber-50/70 px-3.5 py-2 text-xs text-[#101828]",
+          "flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber-200 bg-amber-50/70 px-3.5 py-2 text-xs text-foreground",
           className
         )}
       >
@@ -75,37 +75,37 @@ export function RagIndexStatusBar({
   return (
     <div
       className={cn(
-        "flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2",
+        "flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-background px-3.5 py-2",
         className
       )}
     >
-      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#1D2939]">
-        <span className="flex items-center gap-1.5 font-medium text-[#101828]">
-          <Database className="size-3.5 text-[#14B8A6]" aria-hidden="true" />
+      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-foreground">
+        <span className="flex items-center gap-1.5 font-medium text-foreground">
+          <Database className="size-3.5 text-hp-teal" aria-hidden="true" />
           <span className="tabular-nums">
             {status.indexed_resumes}/{status.total_resumes}
           </span>{" "}
           resumes indexed
         </span>
-        <span className="text-[#CBD5E1]" aria-hidden="true">
+        <span className="text-border" aria-hidden="true">
           ·
         </span>
-        <span className="tabular-nums text-[#667085]">
+        <span className="tabular-nums text-muted-foreground">
           {status.total_chunks} chunks
         </span>
-        <span className="text-[#CBD5E1]" aria-hidden="true">
+        <span className="text-border" aria-hidden="true">
           ·
         </span>
-        <span className="font-mono text-[11px] text-[#667085]">
+        <span className="font-mono text-xs text-muted-foreground">
           {status.embedding_model} ({status.embedding_dimensions}d)
         </span>
         {pendingCount > 0 ? (
-          <Badge variant="outline" className="h-5 text-[11px] text-amber-700 border-amber-200 bg-amber-50 tabular-nums">
+          <Badge variant="outline" className="h-5 text-xs text-amber-700 border-amber-200 bg-amber-50 tabular-nums">
             {pendingCount} pending
           </Badge>
         ) : null}
         {failedCount > 0 ? (
-          <Badge variant="outline" className="h-5 text-[11px] text-red-700 border-red-200 bg-red-50 tabular-nums">
+          <Badge variant="outline" className="h-5 text-xs text-red-700 border-red-200 bg-red-50 tabular-nums">
             {failedCount} failed
           </Badge>
         ) : null}
@@ -128,7 +128,7 @@ export function RagIndexStatusBar({
           {isIndexing ? "Indexing..." : "Index resumes"}
         </Button>
       ) : (
-        <span className="text-[11px] text-[#667085]">Read-only index access</span>
+        <span className="text-xs text-muted-foreground">Read-only index access</span>
       )}
     </div>
   );

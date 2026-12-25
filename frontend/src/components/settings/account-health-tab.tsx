@@ -106,7 +106,7 @@ export function AccountHealthTab({ workspace }: { workspace: WorkspaceState }) {
     <div className="space-y-6">
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
-          <CardHeader className="border-b border-[#E2E8F0]">
+          <CardHeader className="border-b border-border">
             <div className="flex items-center justify-between gap-2">
               <div>
                 <CardTitle className="text-base">
@@ -116,18 +116,18 @@ export function AccountHealthTab({ workspace }: { workspace: WorkspaceState }) {
                   Password management and active session controls
                 </CardDescription>
               </div>
-              <KeyRound className="size-4 text-[#635BFF]" aria-hidden="true" />
+              <KeyRound className="size-4 text-hp-accent-text" aria-hidden="true" />
             </div>
           </CardHeader>
           <CardContent className="space-y-4">
             {!workspace.configured ? (
-              <div className="rounded-lg border border-amber-200 bg-amber-50/70 p-4 text-xs leading-relaxed text-[#101828]">
+              <div className="rounded-lg border border-amber-200 bg-amber-50/70 p-4 text-xs leading-relaxed text-foreground">
                 Supabase authentication is not configured in{" "}
                 <code className="font-mono">frontend/.env.local</code>.
               </div>
             ) : !workspace.user ? (
               <div className="space-y-3">
-                <p className="text-sm text-[#667085]">
+                <p className="text-sm text-muted-foreground">
                   No active user session. Sign in to manage password recovery and session settings.
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -141,9 +141,9 @@ export function AccountHealthTab({ workspace }: { workspace: WorkspaceState }) {
               </div>
             ) : (
               <div className="space-y-4">
-                <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 text-sm">
-                  <p className="text-xs text-[#667085]">Signed in as</p>
-                  <p className="mt-0.5 font-medium text-[#101828]">
+                <div className="rounded-lg border border-border bg-background p-3.5 text-sm">
+                  <p className="text-xs text-muted-foreground">Signed in as</p>
+                  <p className="mt-0.5 font-medium text-foreground">
                     {userEmail}
                   </p>
                 </div>
@@ -196,7 +196,7 @@ export function AccountHealthTab({ workspace }: { workspace: WorkspaceState }) {
         </Card>
 
         <Card>
-          <CardHeader className="border-b border-[#E2E8F0]">
+          <CardHeader className="border-b border-border">
             <div className="flex items-center justify-between gap-2">
               <div>
                 <CardTitle className="text-base">
@@ -229,7 +229,7 @@ export function AccountHealthTab({ workspace }: { workspace: WorkspaceState }) {
           </CardHeader>
           <CardContent className="space-y-4">
             {healthQuery.isLoading ? (
-              <p className="text-sm text-[#667085]">
+              <p className="text-sm text-muted-foreground">
                 Checking FastAPI backend readiness...
               </p>
             ) : healthQuery.isError ? (
@@ -244,14 +244,14 @@ export function AccountHealthTab({ workspace }: { workspace: WorkspaceState }) {
               />
             ) : healthQuery.data ? (
               <div className="space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-background p-3.5">
                   <div className="flex items-center gap-2.5">
-                    <Activity className="size-4 text-[#14B8A6]" />
+                    <Activity className="size-4 text-hp-teal" />
                     <div>
-                      <p className="text-sm font-semibold text-[#101828]">
+                      <p className="text-sm font-semibold text-foreground">
                         {healthQuery.data.service}
                       </p>
-                      <p className="text-xs text-[#667085]">
+                      <p className="text-xs text-muted-foreground">
                         v{healthQuery.data.version} ·{" "}
                         {healthQuery.data.environment}
                       </p>
@@ -263,10 +263,10 @@ export function AccountHealthTab({ workspace }: { workspace: WorkspaceState }) {
                 </div>
 
                 <div className="space-y-2">
-                  <p className="text-xs font-semibold text-[#667085]">
+                  <p className="text-xs font-semibold text-muted-foreground">
                     Dependencies
                   </p>
-                  <div className="divide-y divide-[#E2E8F0] rounded-lg border border-[#E2E8F0]">
+                  <div className="divide-y divide-border rounded-lg border border-border">
                     {Object.entries(healthQuery.data.dependencies).map(
                       ([name, dep]) => (
                         <div
@@ -278,11 +278,11 @@ export function AccountHealthTab({ workspace }: { workspace: WorkspaceState }) {
                               className={cn(
                                 "size-4",
                                 dep.status === "ready"
-                                  ? "text-[#14B8A6]"
-                                  : "text-[#667085]"
+                                  ? "text-hp-teal"
+                                  : "text-muted-foreground"
                               )}
                             />
-                            <span className="font-medium capitalize text-[#101828]">
+                            <span className="font-medium capitalize text-foreground">
                               {name}
                             </span>
                           </div>
@@ -303,7 +303,7 @@ export function AccountHealthTab({ workspace }: { workspace: WorkspaceState }) {
       <DatabaseStatusCard />
 
       <Card>
-        <CardHeader className="border-b border-[#E2E8F0]">
+        <CardHeader className="border-b border-border">
           <div className="flex items-center justify-between gap-2">
             <div>
               <CardTitle className="text-base">
@@ -324,22 +324,22 @@ export function AccountHealthTab({ workspace }: { workspace: WorkspaceState }) {
             {GOVERNANCE_POLICIES.map((policy) => (
               <div
                 key={policy.title}
-                className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-4"
+                className="rounded-lg border border-border bg-background p-4"
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     {policy.badge === "HITL Gate" ? (
-                      <UserCheck className="size-4 text-[#635BFF]" />
+                      <UserCheck className="size-4 text-hp-accent-text" />
                     ) : (
-                      <Lock className="size-4 text-[#14B8A6]" />
+                      <Lock className="size-4 text-hp-teal" />
                     )}
-                    <h3 className="text-sm font-semibold text-[#101828]">
+                    <h3 className="text-sm font-semibold text-foreground">
                       {policy.title}
                     </h3>
                   </div>
                   <Badge variant="outline">{policy.badge}</Badge>
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-[#667085]">
+                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
                   {policy.description}
                 </p>
               </div>

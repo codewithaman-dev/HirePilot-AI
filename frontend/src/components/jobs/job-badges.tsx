@@ -13,13 +13,13 @@ const STATUS_CONFIG: Record<
 > = {
   open: {
     label: "Active",
-    className: "border-[#14B8A6]/30 bg-[#14B8A6]/10 text-[#0F766E]",
-    dotClassName: "bg-[#14B8A6]",
+    className: "border-hp-teal/30 bg-hp-teal-soft text-hp-teal-text",
+    dotClassName: "bg-hp-teal",
   },
   draft: {
     label: "Draft",
-    className: "border-[#E2E8F0] bg-[#F8FAFC] text-[#475467]",
-    dotClassName: "bg-[#94A3B8]",
+    className: "border-border bg-background text-muted-foreground",
+    dotClassName: "bg-muted-foreground/60",
   },
   paused: {
     label: "Paused",
@@ -33,8 +33,8 @@ const STATUS_CONFIG: Record<
   },
   archived: {
     label: "Archived",
-    className: "border-[#E2E8F0] bg-slate-50 text-[#667085]",
-    dotClassName: "bg-[#94A3B8]",
+    className: "border-border bg-slate-50 text-muted-foreground",
+    dotClassName: "bg-muted-foreground/60",
   },
 };
 

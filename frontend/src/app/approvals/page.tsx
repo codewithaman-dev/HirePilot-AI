@@ -214,22 +214,22 @@ export default function ApprovalsPage() {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <div className="flex size-8 items-center justify-center rounded-lg bg-[#635BFF]/10 text-[#635BFF]">
+              <div className="flex size-8 items-center justify-center rounded-lg bg-hp-accent-soft text-hp-accent-text">
                 <ShieldCheck className="size-4" aria-hidden="true" />
               </div>
-              <h1 className="text-xl font-semibold tracking-tight text-[#101828]">
+              <h1 className="text-xl font-semibold tracking-tight text-foreground">
                 Approvals
               </h1>
               {pendingCount > 0 ? (
                 <Badge
                   variant="outline"
-                  className="border-amber-200 bg-amber-50 text-[11px] text-amber-800 tabular-nums"
+                  className="border-amber-200 bg-amber-50 text-xs text-amber-800 tabular-nums"
                 >
                   {pendingCount} pending
                 </Badge>
               ) : null}
             </div>
-            <p className="text-sm text-[#667085]">
+            <p className="text-sm text-muted-foreground">
               Review AI-proposed interviews, outreach, and stage updates before
               execution. Every decision is hash-verified and logged.
             </p>
@@ -238,7 +238,7 @@ export default function ApprovalsPage() {
           {!canApprove ? (
             <Badge
               variant="outline"
-              className="border-[#E2E8F0] bg-[#F8FAFC] text-xs text-[#475467]"
+              className="border-border bg-background text-xs text-muted-foreground"
             >
               Read-only role
             </Badge>
@@ -256,7 +256,7 @@ export default function ApprovalsPage() {
               <TabsTrigger key={tab.value} value={tab.value} className="text-xs">
                 {tab.label}
                 {tab.value === "pending" && pendingCount > 0 ? (
-                  <span className="ml-1 rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800 tabular-nums">
+                  <span className="ml-1 rounded-full bg-amber-100 px-1.5 py-0.5 text-xs font-semibold text-amber-800 tabular-nums">
                     {pendingCount}
                   </span>
                 ) : null}
@@ -287,21 +287,21 @@ export default function ApprovalsPage() {
               size="sm"
               variant="outline"
               onClick={() => void approvalsQuery.refetch()}
-              className="mt-3 border-red-200 bg-white text-red-700 hover:bg-red-100"
+              className="mt-3 border-red-200 bg-card text-red-700 hover:bg-red-100"
             >
               Retry
             </Button>
           </div>
         ) : approvals.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-[#CBD5E1] bg-white p-10 text-center">
+          <div className="rounded-xl border border-dashed border-border bg-card p-10 text-center">
             <ShieldCheck
-              className="mx-auto size-8 text-[#94A3B8]"
+              className="mx-auto size-8 text-muted-foreground"
               aria-hidden="true"
             />
-            <h2 className="mt-3 text-sm font-semibold text-[#101828]">
+            <h2 className="mt-3 text-sm font-semibold text-foreground">
               No {statusFilter === "all" ? "" : statusFilter} approvals
             </h2>
-            <p className="mt-1 text-xs text-[#667085]">
+            <p className="mt-1 text-xs text-muted-foreground">
               Consequential actions proposed by the AI Recruiter Assistant pause
               here for human sign-off.
             </p>
@@ -318,17 +318,17 @@ export default function ApprovalsPage() {
                 <article
                   key={item.id}
                   className={cn(
-                    "flex flex-col gap-3 rounded-xl border bg-white p-4 transition-colors sm:flex-row sm:items-start sm:justify-between",
+                    "flex flex-col gap-3 rounded-xl border bg-card p-4 transition-colors sm:flex-row sm:items-start sm:justify-between",
                     item.status === "pending"
                       ? "border-amber-200/80"
                       : item.status === "failed"
                         ? "border-red-200"
-                        : "border-[#E2E8F0]"
+                        : "border-border"
                   )}
                 >
                   <div className="min-w-0 flex-1 space-y-2">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="text-sm font-semibold text-[#101828]">
+                      <h2 className="text-sm font-semibold text-foreground">
                         {formatAction(item.action_type)}
                       </h2>
                       <Badge variant="outline" className={statusMeta.className}>
@@ -338,10 +338,10 @@ export default function ApprovalsPage() {
                         <Badge
                           variant="outline"
                           className={cn(
-                            "gap-1 text-[11px]",
+                            "gap-1 text-xs",
                             expiryMeta.isExpired || expiryMeta.isUrgent
                               ? "border-amber-200 bg-amber-50 text-amber-800"
-                              : "border-[#E2E8F0] bg-[#F8FAFC] text-[#475467]"
+                              : "border-border bg-background text-muted-foreground"
                           )}
                         >
                           <Clock className="size-3" aria-hidden="true" />
@@ -351,7 +351,7 @@ export default function ApprovalsPage() {
                       {isMock ? (
                         <Badge
                           variant="outline"
-                          className="gap-1 border-amber-200 bg-amber-50 text-[11px] text-amber-800"
+                          className="gap-1 border-amber-200 bg-amber-50 text-xs text-amber-800"
                         >
                           <Info className="size-3" aria-hidden="true" />
                           Demo / mock
@@ -359,17 +359,17 @@ export default function ApprovalsPage() {
                       ) : null}
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#475467]">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
                       <span>
                         Target:{" "}
-                        <strong className="font-medium text-[#101828]">
+                        <strong className="font-medium text-foreground">
                           {item.target_label ?? item.target_entity_type}
                         </strong>
                       </span>
                       {item.job_title ? (
                         <span>
                           Job:{" "}
-                          <strong className="font-medium text-[#101828]">
+                          <strong className="font-medium text-foreground">
                             {item.job_title}
                           </strong>
                         </span>
@@ -380,14 +380,14 @@ export default function ApprovalsPage() {
                         </span>
                       ) : null}
                       {item.recipient ? (
-                        <span className="font-mono text-[11px]">
+                        <span className="font-mono text-xs">
                           To: {item.recipient}
                         </span>
                       ) : null}
                     </div>
 
                     {item.rationale ? (
-                      <p className="line-clamp-2 text-xs leading-relaxed text-[#667085]">
+                      <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
                         {item.rationale}
                       </p>
                     ) : null}
@@ -422,7 +422,7 @@ export default function ApprovalsPage() {
                           size="sm"
                           variant="outline"
                           onClick={() => openDecision(item, "rejected")}
-                          className="h-8 border-[#E2E8F0] text-xs text-[#1D2939] hover:border-red-200 hover:bg-red-50 hover:text-red-700"
+                          className="h-8 border-border text-xs text-foreground hover:border-red-200 hover:bg-red-50 hover:text-red-700"
                         >
                           <X className="size-3.5" aria-hidden="true" />
                           Reject
@@ -431,7 +431,7 @@ export default function ApprovalsPage() {
                           type="button"
                           size="sm"
                           onClick={() => openDecision(item, "approved")}
-                          className="h-8 bg-[#635BFF] text-xs text-white hover:bg-[#5248E5]"
+                          className="h-8 bg-hp-accent text-xs text-white hover:bg-hp-accent-hover"
                         >
                           <Check className="size-3.5" aria-hidden="true" />
                           Approve

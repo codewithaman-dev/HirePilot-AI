@@ -88,7 +88,7 @@ const WEIGHT_FIELDS: {
 ];
 
 const textareaClassName =
-  "flex min-h-[112px] w-full rounded-md border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#101828] shadow-xs transition-[color,box-shadow] outline-none placeholder:text-[#667085] focus-visible:border-[#635BFF] focus-visible:ring-3 focus-visible:ring-[#635BFF]/20 disabled:cursor-not-allowed disabled:opacity-50";
+  "flex min-h-[112px] w-full rounded-md border border-border bg-white px-3 py-2 text-sm text-foreground shadow-xs transition-[color,box-shadow] outline-none placeholder:text-muted-foreground focus-visible:border-hp-accent focus-visible:ring-3 focus-visible:ring-ring/20 disabled:cursor-not-allowed disabled:opacity-50";
 
 export function JobFormSheet({
   open,
@@ -361,7 +361,7 @@ export function JobFormSheet({
   return (
     <Sheet open={open} onOpenChange={handleSheetOpenChange}>
       <SheetContent side="right" className="w-full gap-0 p-0 sm:max-w-2xl">
-        <SheetHeader className="border-b border-[#E2E8F0] px-6 py-4">
+        <SheetHeader className="border-b border-border px-6 py-4">
           <SheetTitle>
             {isEditing ? "Edit job requisition" : "Create job requisition"}
           </SheetTitle>
@@ -378,8 +378,8 @@ export function JobFormSheet({
           <ScrollArea className="flex-1 px-6 py-5">
             <div className="space-y-6">
               {isEditing && detailQuery.isLoading && !detailQuery.data ? (
-                <div className="flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5 text-xs text-[#667085]">
-                  <Loader2 className="size-3.5 animate-spin text-[#635BFF]" aria-hidden="true" />
+                <div className="flex items-center gap-2 rounded-lg border border-border bg-background px-3.5 py-2.5 text-xs text-muted-foreground">
+                  <Loader2 className="size-3.5 animate-spin text-hp-accent-text" aria-hidden="true" />
                   Loading full job description and requirements...
                 </div>
               ) : null}
@@ -483,7 +483,7 @@ export function JobFormSheet({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <Label htmlFor="job-description">Job description</Label>
-                    <p className="text-xs text-[#667085]">
+                    <p className="text-xs text-muted-foreground">
                       Paste the full requisition text, then extract mandatory and preferred criteria.
                     </p>
                   </div>
@@ -493,7 +493,7 @@ export function JobFormSheet({
                     size="sm"
                     disabled={isAnalyzing || isSubmitting}
                     onClick={() => void handleAnalyzeDescription()}
-                    className="border-[#635BFF]/30 text-[#635BFF] hover:bg-[#635BFF]/5 hover:text-[#5249F5]"
+                    className="border-hp-accent/30 text-hp-accent-text hover:bg-hp-accent-soft/60 hover:text-hp-accent-text"
                   >
                     {isAnalyzing ? (
                       <>
@@ -523,20 +523,20 @@ export function JobFormSheet({
                 ) : null}
 
                 {analysisSummary ? (
-                  <div className="rounded-lg border border-[#14B8A6]/30 bg-[#14B8A6]/5 px-3.5 py-2.5 text-xs text-[#101828]">
-                    <div className="flex items-center justify-between gap-2 font-medium text-[#0F766E]">
+                  <div className="rounded-lg border border-hp-teal/30 bg-hp-teal/5 px-3.5 py-2.5 text-xs text-foreground">
+                    <div className="flex items-center justify-between gap-2 font-medium text-hp-teal-text">
                       <span className="inline-flex items-center gap-1.5">
                         <CheckCircle2 className="size-3.5" aria-hidden="true" />
                         Structured requirements populated
                       </span>
                       {analysisSummary.model_version ? (
-                        <span className="font-mono text-[11px] text-[#667085]">
+                        <span className="font-mono text-xs text-muted-foreground">
                           {analysisSummary.model_version}
                         </span>
                       ) : null}
                     </div>
                     {analysisSummary.summary_notes.length > 0 ? (
-                      <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[#475467]">
+                      <ul className="mt-1 list-disc space-y-0.5 pl-4 text-muted-foreground">
                         {analysisSummary.summary_notes.map((note) => (
                           <li key={note}>{note}</li>
                         ))}
@@ -550,10 +550,10 @@ export function JobFormSheet({
 
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-semibold text-[#101828]">
+                  <h3 className="text-sm font-semibold text-foreground">
                     Structured requirements
                   </h3>
-                  <span className="text-xs text-[#667085] tabular-nums">
+                  <span className="text-xs text-muted-foreground tabular-nums">
                     {requiredSkillsCount} mandatory · {preferredSkillsCount} preferred
                   </span>
                 </div>
@@ -567,7 +567,7 @@ export function JobFormSheet({
                       id="job-required-skills"
                       rows={3}
                       placeholder="Python, FastAPI, PostgreSQL"
-                      className="flex min-h-[80px] w-full rounded-md border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#101828] shadow-xs outline-none placeholder:text-[#667085] focus-visible:border-[#635BFF] focus-visible:ring-3 focus-visible:ring-[#635BFF]/20"
+                      className="flex min-h-[80px] w-full rounded-md border border-border bg-white px-3 py-2 text-sm text-foreground shadow-xs outline-none placeholder:text-muted-foreground focus-visible:border-hp-accent focus-visible:ring-3 focus-visible:ring-ring/20"
                       {...form.register("required_skills_text")}
                     />
                   </div>
@@ -580,7 +580,7 @@ export function JobFormSheet({
                       id="job-preferred-skills"
                       rows={3}
                       placeholder="Kubernetes, Redis, Terraform"
-                      className="flex min-h-[80px] w-full rounded-md border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#101828] shadow-xs outline-none placeholder:text-[#667085] focus-visible:border-[#635BFF] focus-visible:ring-3 focus-visible:ring-[#635BFF]/20"
+                      className="flex min-h-[80px] w-full rounded-md border border-border bg-white px-3 py-2 text-sm text-foreground shadow-xs outline-none placeholder:text-muted-foreground focus-visible:border-hp-accent focus-visible:ring-3 focus-visible:ring-ring/20"
                       {...form.register("preferred_skills_text")}
                     />
                   </div>
@@ -614,7 +614,7 @@ export function JobFormSheet({
                       id="job-education"
                       rows={2}
                       placeholder="B.S. in Computer Science or equivalent practical experience"
-                      className="flex min-h-[64px] w-full rounded-md border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#101828] shadow-xs outline-none placeholder:text-[#667085] focus-visible:border-[#635BFF] focus-visible:ring-3 focus-visible:ring-[#635BFF]/20"
+                      className="flex min-h-[64px] w-full rounded-md border border-border bg-white px-3 py-2 text-sm text-foreground shadow-xs outline-none placeholder:text-muted-foreground focus-visible:border-hp-accent focus-visible:ring-3 focus-visible:ring-ring/20"
                       {...form.register("education_requirements_text")}
                     />
                   </div>
@@ -628,7 +628,7 @@ export function JobFormSheet({
                     id="job-responsibilities"
                     rows={3}
                     placeholder="Architect multi-tenant APIs&#10;Partner with product and recruiting leads"
-                    className="flex min-h-[84px] w-full rounded-md border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#101828] shadow-xs outline-none placeholder:text-[#667085] focus-visible:border-[#635BFF] focus-visible:ring-3 focus-visible:ring-[#635BFF]/20"
+                    className="flex min-h-[84px] w-full rounded-md border border-border bg-white px-3 py-2 text-sm text-foreground shadow-xs outline-none placeholder:text-muted-foreground focus-visible:border-hp-accent focus-visible:ring-3 focus-visible:ring-ring/20"
                     {...form.register("responsibilities_text")}
                   />
                 </div>
@@ -640,10 +640,10 @@ export function JobFormSheet({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <SlidersHorizontal
-                      className="size-4 text-[#635BFF]"
+                      className="size-4 text-hp-accent-text"
                       aria-hidden="true"
                     />
-                    <h3 className="text-sm font-semibold text-[#101828]">
+                    <h3 className="text-sm font-semibold text-foreground">
                       Scoring rubric weights
                     </h3>
                     <Badge
@@ -674,7 +674,7 @@ export function JobFormSheet({
                       type="button"
                       variant="ghost"
                       size="sm"
-                      className="h-7 px-2 text-xs text-[#667085]"
+                      className="h-7 px-2 text-xs text-muted-foreground"
                       onClick={resetWeightsToDefault}
                     >
                       <RotateCcw className="size-3" aria-hidden="true" />
@@ -683,12 +683,12 @@ export function JobFormSheet({
                   </div>
                 </div>
 
-                <div className="grid gap-3 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 sm:grid-cols-3">
+                <div className="grid gap-3 rounded-lg border border-border bg-background p-3.5 sm:grid-cols-3">
                   {WEIGHT_FIELDS.map((field) => (
                     <div key={field.name} className="space-y-1">
                       <Label
                         htmlFor={field.name}
-                        className="text-xs text-[#475467]"
+                        className="text-xs text-muted-foreground"
                       >
                         {field.label} (%)
                       </Label>
@@ -714,7 +714,7 @@ export function JobFormSheet({
             </div>
           </ScrollArea>
 
-          <SheetFooter className="border-t border-[#E2E8F0] bg-white px-6 py-4 sm:flex-row sm:justify-end">
+          <SheetFooter className="border-t border-border bg-white px-6 py-4 sm:flex-row sm:justify-end">
             <Button
               type="button"
               variant="outline"

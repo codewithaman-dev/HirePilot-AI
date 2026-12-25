@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import {
   AlertTriangle,
   ChevronLeft,
@@ -19,7 +20,6 @@ import { motion } from "motion/react";
 import { toast } from "sonner";
 
 import { formatShortDateTime } from "@/components/dashboard/dashboard-utils";
-import { ResumePreviewDialog } from "@/components/resumes/resume-preview-dialog";
 import {
   ResumeSignalsRow,
   ResumeStatusBadge,
@@ -69,6 +69,14 @@ import {
   retryResume,
 } from "@/lib/resumes-api";
 import { cn } from "@/lib/utils";
+
+const ResumePreviewDialog = dynamic(
+  () =>
+    import("@/components/resumes/resume-preview-dialog").then(
+      (mod) => mod.ResumePreviewDialog
+    ),
+  { ssr: false }
+);
 
 export interface ResumeLibraryTableProps {
   data?: ResumeListResponse;
@@ -191,8 +199,8 @@ export function ResumeLibraryTable({
 
   return (
     <>
-      <Card className="border-[#E2E8F0] bg-white">
-        <CardHeader className="border-b border-[#E2E8F0]">
+      <Card className="border-border bg-white">
+        <CardHeader className="border-b border-border">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <div className="flex items-center gap-2">
@@ -212,7 +220,7 @@ export function ResumeLibraryTable({
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
               <div className="relative w-full sm:w-64">
                 <Search
-                  className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-[#667085]"
+                  className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
                   aria-hidden="true"
                 />
                 <Input
@@ -220,14 +228,14 @@ export function ResumeLibraryTable({
                   onChange={(event) => onSearchChange(event.target.value)}
                   placeholder="Search filename or candidate..."
                   aria-label="Search resumes"
-                  className="bg-[#F8FAFC] pr-8 pl-9"
+                  className="bg-background pr-8 pl-9"
                 />
                 {search ? (
                   <button
                     type="button"
                     onClick={() => onSearchChange("")}
                     aria-label="Clear resume search"
-                    className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-0.5 text-[#667085] hover:bg-slate-200/70 hover:text-[#101828]"
+                    className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-0.5 text-muted-foreground hover:bg-slate-200/70 hover:text-foreground"
                   >
                     <X className="size-3.5" />
                   </button>
@@ -313,7 +321,7 @@ export function ResumeLibraryTable({
                   </Button>
                 ) : undefined
               }
-              className="border-dashed bg-[#F8FAFC]"
+              className="border-dashed bg-background"
             />
           ) : (
             <motion.div
@@ -353,11 +361,11 @@ export function ResumeLibraryTable({
                               <button
                                 type="button"
                                 onClick={() => setPreviewResume(resume)}
-                                className="text-left font-medium text-[#101828] hover:text-[#635BFF] hover:underline"
+                                className="text-left font-medium text-foreground hover:text-hp-accent-text hover:underline"
                               >
                                 {resume.file_name}
                               </button>
-                              <p className="text-xs text-[#667085]">
+                              <p className="text-xs text-muted-foreground">
                                 {formatFileSize(resume.file_size_bytes)}
                                 {resume.page_count !== null &&
                                 resume.page_count !== undefined
@@ -385,7 +393,7 @@ export function ResumeLibraryTable({
                           <TableCell className="whitespace-normal">
                             <div className="space-y-1">
                               <ResumeStatusBadge status={resume.parse_status} />
-                              <p className="text-xs text-[#667085]">
+                              <p className="text-xs text-muted-foreground">
                                 {formatExtractionMethod(
                                   resume.extraction_method,
                                   resume.ocr_status
@@ -396,7 +404,7 @@ export function ResumeLibraryTable({
 
                           <TableCell className="whitespace-normal">
                             <div className="space-y-1">
-                              <span className="font-mono text-xs font-medium text-[#101828]">
+                              <span className="font-mono text-xs font-medium text-foreground">
                                 {formatConfidencePercent(
                                   resume.confidence_score
                                 )}
@@ -409,7 +417,7 @@ export function ResumeLibraryTable({
                             {resume.candidate_id ? (
                               <Link
                                 href={`/candidates/${resume.candidate_id}`}
-                                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#635BFF] hover:underline"
+                                className="inline-flex items-center gap-1.5 text-xs font-medium text-hp-accent-text hover:underline"
                               >
                                 <UserCheck
                                   className="size-3.5"
@@ -418,11 +426,11 @@ export function ResumeLibraryTable({
                                 {resume.candidate_name || "View candidate"}
                               </Link>
                             ) : (
-                              <span className="text-xs text-[#667085]">—</span>
+                              <span className="text-xs text-muted-foreground">—</span>
                             )}
                           </TableCell>
 
-                          <TableCell className="text-xs text-[#667085]">
+                          <TableCell className="text-xs text-muted-foreground">
                             {formatShortDateTime(resume.created_at)}
                           </TableCell>
 
@@ -446,7 +454,7 @@ export function ResumeLibraryTable({
                                 disabled={downloadingId === resume.id}
                                 onClick={() => void handleDownload(resume)}
                               >
-                                <Download className="size-4 text-[#1D2939]" />
+                                <Download className="size-4 text-foreground" />
                               </Button>
 
                               {resume.parse_status === "failed" && canWrite ? (
@@ -503,14 +511,14 @@ export function ResumeLibraryTable({
                   return (
                     <div
                       key={resume.id}
-                      className="space-y-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4"
+                      className="space-y-3 rounded-xl border border-border bg-background p-4"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <p className="truncate text-sm font-semibold text-[#101828]">
+                          <p className="truncate text-sm font-semibold text-foreground">
                             {resume.file_name}
                           </p>
-                          <p className="text-xs text-[#667085]">
+                          <p className="text-xs text-muted-foreground">
                             {formatFileSize(resume.file_size_bytes)} ·{" "}
                             {formatExtractionMethod(
                               resume.extraction_method,
@@ -535,13 +543,13 @@ export function ResumeLibraryTable({
                         {resume.candidate_id ? (
                           <Link
                             href={`/candidates/${resume.candidate_id}`}
-                            className="inline-flex items-center gap-1 text-xs font-medium text-[#635BFF] hover:underline"
+                            className="inline-flex items-center gap-1 text-xs font-medium text-hp-accent-text hover:underline"
                           >
                             <UserCheck className="size-3.5" />
                             {resume.candidate_name || "View candidate"}
                           </Link>
                         ) : (
-                          <span className="text-xs text-[#667085]">
+                          <span className="text-xs text-muted-foreground">
                             No candidate linked
                           </span>
                         )}
@@ -603,10 +611,10 @@ export function ResumeLibraryTable({
               </div>
 
               {totalPages > 1 ? (
-                <div className="flex items-center justify-between border-t border-[#E2E8F0] pt-4 text-xs text-[#667085]">
+                <div className="flex items-center justify-between border-t border-border pt-4 text-xs text-muted-foreground">
                   <span>
-                    Page <strong className="text-[#101828]">{page}</strong> of{" "}
-                    <strong className="text-[#101828]">{totalPages}</strong> (
+                    Page <strong className="text-foreground">{page}</strong> of{" "}
+                    <strong className="text-foreground">{totalPages}</strong> (
                     {total} total)
                   </span>
                   <div className="flex items-center gap-2">

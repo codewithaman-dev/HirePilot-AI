@@ -6,6 +6,7 @@ import { Eye, Loader2, Search } from "lucide-react";
 import { toast } from "sonner";
 
 import { AdminShell } from "@/components/admin/admin-shell";
+import { MobileCardList } from "@/components/shared/mobile-card-list";
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -140,13 +141,13 @@ export default function AdminOrganizationsPage() {
       title="Organizations"
       description="Monitor tenant workspaces, usage counts, and privacy-safe candidate and job metadata"
     >
-      <div className="flex flex-wrap items-center gap-2.5">
-        <div className="relative min-w-[220px] flex-1 sm:max-w-xs">
+      <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
+        <div className="relative w-full sm:w-auto sm:min-w-[200px] sm:flex-1 sm:max-w-xs">
           <label htmlFor="admin-orgs-search" className="sr-only">
             Search organizations by name or slug
           </label>
           <Search
-            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#667085]"
+            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
             aria-hidden="true"
           />
           <Input
@@ -157,11 +158,11 @@ export default function AdminOrganizationsPage() {
               setPage(1);
             }}
             placeholder="Search name or slug"
-            className="bg-white pl-9 text-sm"
+            className="bg-card pl-9 text-sm"
           />
         </div>
 
-        <div>
+        <div className="w-full sm:w-[152px]">
           <label htmlFor="admin-orgs-status" className="sr-only">
             Filter by organization status
           </label>
@@ -174,7 +175,7 @@ export default function AdminOrganizationsPage() {
           >
             <SelectTrigger
               id="admin-orgs-status"
-              className="w-[152px] bg-white text-xs"
+              className="w-full bg-card text-xs"
             >
               <SelectValue />
             </SelectTrigger>
@@ -196,7 +197,7 @@ export default function AdminOrganizationsPage() {
               setStatusFilter("all");
               setPage(1);
             }}
-            className="h-9 text-xs text-[#475467]"
+            className="h-10 text-xs text-muted-foreground sm:h-9"
           >
             Clear filters
           </Button>
@@ -208,10 +209,10 @@ export default function AdminOrganizationsPage() {
       ) : orgsQuery.isError ? (
         <div
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 p-5 text-sm text-red-800"
+          className="rounded-xl border border-hp-error/30 bg-hp-error-soft p-5 text-sm text-hp-error-text"
         >
           <p className="font-medium">Unable to load organizations</p>
-          <p className="mt-1 text-xs text-red-700">
+          <p className="mt-1 text-xs">
             {orgsQuery.error instanceof ApiError
               ? orgsQuery.error.message
               : "Please try again"}
@@ -221,17 +222,87 @@ export default function AdminOrganizationsPage() {
             size="sm"
             variant="outline"
             onClick={() => void orgsQuery.refetch()}
-            className="mt-3 border-red-200 bg-white text-red-700 hover:bg-red-100"
+            className="mt-3"
           >
             Retry
           </Button>
         </div>
       ) : (
         <div className="space-y-3">
-          <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white">
+          <div className="md:hidden">
+            <MobileCardList
+              items={orgs}
+              keyExtractor={(org) => org.id}
+              emptyMessage="No organizations match the current filters"
+              renderItem={(org) => {
+                const nextStatus =
+                  org.status === "active" ? "suspended" : "active";
+                return (
+                  <div className="space-y-3 text-xs">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="truncate font-medium text-foreground">
+                          {org.name}
+                        </p>
+                        <p className="truncate font-mono text-xs text-muted-foreground">
+                          {org.slug}
+                        </p>
+                      </div>
+                      <Badge
+                        variant={
+                          org.status === "suspended" ? "destructive" : "teal"
+                        }
+                      >
+                        {org.status}
+                      </Badge>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2 text-muted-foreground tabular-nums">
+                      <span>Members: {org.member_count}</span>
+                      <span>Candidates: {org.candidate_count}</span>
+                      <span>Jobs: {org.job_count}</span>
+                      <span>Agent runs: {org.agent_run_count}</span>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        onClick={() => {
+                          setSelectedOrgId(org.id);
+                          setDetailOpen(true);
+                        }}
+                        className="h-10 flex-1 text-xs"
+                      >
+                        <Eye className="size-3.5" aria-hidden="true" />
+                        Inspect
+                      </Button>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        onClick={() => {
+                          setConfirmOrg(org);
+                          setConfirmNextStatus(nextStatus);
+                        }}
+                        className={
+                          nextStatus === "suspended"
+                            ? "h-10 flex-1 border-hp-error/30 text-xs text-hp-error-text hover:bg-hp-error-soft"
+                            : "h-10 flex-1 border-hp-teal/30 text-xs text-hp-teal-text hover:bg-hp-teal-soft"
+                        }
+                      >
+                        {nextStatus === "suspended" ? "Suspend" : "Activate"}
+                      </Button>
+                    </div>
+                  </div>
+                );
+              }}
+            />
+          </div>
+
+          <div className="hidden overflow-x-auto rounded-xl border border-border bg-card md:block">
             <Table>
               <TableHeader>
-                <TableRow className="bg-[#F8FAFC]">
+                <TableRow className="bg-background">
                   <TableHead>Organization</TableHead>
                   <TableHead>Status</TableHead>
                   <TableHead className="text-right">Members</TableHead>
@@ -246,7 +317,7 @@ export default function AdminOrganizationsPage() {
                   <TableRow>
                     <TableCell
                       colSpan={7}
-                      className="py-10 text-center text-xs text-[#667085]"
+                      className="py-10 text-center text-xs text-muted-foreground"
                     >
                       No organizations match the current filters
                     </TableCell>
@@ -258,18 +329,15 @@ export default function AdminOrganizationsPage() {
                     return (
                       <TableRow key={org.id}>
                         <TableCell>
-                          <p className="font-medium text-[#101828]">{org.name}</p>
-                          <p className="font-mono text-[11px] text-[#667085]">
+                          <p className="font-medium text-foreground">{org.name}</p>
+                          <p className="font-mono text-xs text-muted-foreground">
                             {org.slug}
                           </p>
                         </TableCell>
                         <TableCell>
                           <Badge
-                            variant="outline"
-                            className={
-                              org.status === "suspended"
-                                ? "border-red-200 bg-red-50 text-red-700"
-                                : "border-[#14B8A6]/30 bg-[#14B8A6]/10 text-[#0F766E]"
+                            variant={
+                              org.status === "suspended" ? "destructive" : "teal"
                             }
                           >
                             {org.status}
@@ -312,8 +380,8 @@ export default function AdminOrganizationsPage() {
                               }}
                               className={
                                 nextStatus === "suspended"
-                                  ? "h-8 border-red-200 text-xs text-red-700 hover:bg-red-50"
-                                  : "h-8 border-[#14B8A6]/30 text-xs text-[#0F766E] hover:bg-[#14B8A6]/10"
+                                  ? "h-8 border-hp-error/30 text-xs text-hp-error-text hover:bg-hp-error-soft"
+                                  : "h-8 border-hp-teal/30 text-xs text-hp-teal-text hover:bg-hp-teal-soft"
                               }
                             >
                               {nextStatus === "suspended"
@@ -332,7 +400,7 @@ export default function AdminOrganizationsPage() {
 
           <nav
             aria-label="Organizations pagination"
-            className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#667085]"
+            className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground"
           >
             <span className="tabular-nums">
               {total} total {total === 1 ? "organization" : "organizations"} ·
@@ -345,7 +413,7 @@ export default function AdminOrganizationsPage() {
                 variant="outline"
                 disabled={page <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="h-8 text-xs"
+                className="h-10 text-xs md:h-8"
               >
                 Previous
               </Button>
@@ -355,7 +423,7 @@ export default function AdminOrganizationsPage() {
                 variant="outline"
                 disabled={page >= totalPages}
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                className="h-8 text-xs"
+                className="h-10 text-xs md:h-8"
               >
                 Next
               </Button>
@@ -366,7 +434,7 @@ export default function AdminOrganizationsPage() {
 
       <Sheet open={detailOpen} onOpenChange={setDetailOpen}>
         <SheetContent side="right" className="flex w-full flex-col p-0 sm:max-w-lg">
-          <SheetHeader className="border-b border-[#E2E8F0] px-5 py-4">
+          <SheetHeader className="border-b border-border px-5 py-4">
             <SheetTitle className="text-base">
               {detail?.name ?? "Organization details"}
             </SheetTitle>
@@ -376,46 +444,48 @@ export default function AdminOrganizationsPage() {
             </SheetDescription>
           </SheetHeader>
 
-          <ScrollArea className="flex-1 min-h-0">
+          <ScrollArea className="min-h-0 flex-1">
             {detailQuery.isLoading ? (
-              <div className="flex items-center justify-center py-16 text-sm text-[#667085]">
+              <div className="flex items-center justify-center py-16 text-sm text-muted-foreground">
                 <Loader2 className="mr-2 size-4 animate-spin" aria-hidden="true" />
                 Loading organization...
               </div>
             ) : detail ? (
               <div className="space-y-5 p-5">
-                <dl className="grid grid-cols-2 gap-3 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 text-xs">
+                <dl className="grid grid-cols-2 gap-3 rounded-lg border border-border bg-background p-3.5 text-xs">
                   <div>
-                    <dt className="text-[#667085]">Slug</dt>
-                    <dd className="font-mono text-[#101828]">{detail.slug}</dd>
+                    <dt className="text-muted-foreground">Slug</dt>
+                    <dd className="break-all font-mono text-foreground">{detail.slug}</dd>
                   </div>
                   <div>
-                    <dt className="text-[#667085]">Status</dt>
-                    <dd className="capitalize font-medium text-[#101828]">
+                    <dt className="text-muted-foreground">Status</dt>
+                    <dd className="font-medium capitalize text-foreground">
                       {detail.status}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[#667085]">Resumes</dt>
-                    <dd className="font-mono text-[#101828] tabular-nums">
+                    <dt className="text-muted-foreground">Resumes</dt>
+                    <dd className="font-mono text-foreground tabular-nums">
                       {detail.resume_count}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[#667085]">Created</dt>
-                    <dd className="text-[#1D2939]">
+                    <dt className="text-muted-foreground">Created</dt>
+                    <dd className="text-foreground">
                       {formatDateInTimezone(detail.created_at, "UTC")}
                     </dd>
                   </div>
                 </dl>
 
                 <div className="space-y-2">
-                  <h2 className="text-xs font-semibold text-[#101828]">
+                  <h2 className="text-xs font-semibold text-foreground">
                     Members ({detail.members.length})
                   </h2>
-                  <ul className="divide-y divide-[#F1F5F9] rounded-lg border border-[#E2E8F0] bg-white px-3">
+                  <ul className="divide-y divide-border rounded-lg border border-border bg-card px-3">
                     {detail.members.length === 0 ? (
-                      <li className="py-3 text-xs text-[#667085]">No members.</li>
+                      <li className="py-3 text-xs text-muted-foreground">
+                        No members.
+                      </li>
                     ) : (
                       detail.members.map((m) => (
                         <li
@@ -423,16 +493,16 @@ export default function AdminOrganizationsPage() {
                           className="flex items-center justify-between gap-2 py-2.5 text-xs"
                         >
                           <div className="min-w-0">
-                            <p className="truncate font-medium text-[#101828]">
+                            <p className="truncate font-medium text-foreground">
                               {m.full_name ?? m.email ?? m.user_id.slice(0, 8)}
                             </p>
                             {m.email ? (
-                              <p className="truncate font-mono text-[11px] text-[#667085]">
+                              <p className="truncate font-mono text-xs text-muted-foreground">
                                 {m.email}
                               </p>
                             ) : null}
                           </div>
-                          <Badge variant="outline" className="text-[11px] capitalize">
+                          <Badge variant="outline" className="capitalize">
                             {m.role.replace("_", " ")}
                           </Badge>
                         </li>
@@ -442,12 +512,12 @@ export default function AdminOrganizationsPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <h2 className="text-xs font-semibold text-[#101828]">
+                  <h2 className="text-xs font-semibold text-foreground">
                     Candidates ({detail.candidates.length})
                   </h2>
-                  <ul className="divide-y divide-[#F1F5F9] rounded-lg border border-[#E2E8F0] bg-white px-3">
+                  <ul className="divide-y divide-border rounded-lg border border-border bg-card px-3">
                     {detail.candidates.length === 0 ? (
-                      <li className="py-3 text-xs text-[#667085]">
+                      <li className="py-3 text-xs text-muted-foreground">
                         No candidates yet.
                       </li>
                     ) : (
@@ -457,18 +527,16 @@ export default function AdminOrganizationsPage() {
                           className="flex items-center justify-between gap-2 py-2.5 text-xs"
                         >
                           <div className="min-w-0">
-                            <p className="truncate font-medium text-[#101828]">
+                            <p className="truncate font-medium text-foreground">
                               {c.full_name}
                             </p>
                             {c.current_title ? (
-                              <p className="truncate text-[11px] text-[#667085]">
+                              <p className="truncate text-xs text-muted-foreground">
                                 {c.current_title}
                               </p>
                             ) : null}
                           </div>
-                          <Badge variant="secondary" className="text-[11px]">
-                            {c.pipeline_stage}
-                          </Badge>
+                          <Badge variant="secondary">{c.pipeline_stage}</Badge>
                         </li>
                       ))
                     )}
@@ -476,12 +544,12 @@ export default function AdminOrganizationsPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <h2 className="text-xs font-semibold text-[#101828]">
+                  <h2 className="text-xs font-semibold text-foreground">
                     Jobs ({detail.jobs.length})
                   </h2>
-                  <ul className="divide-y divide-[#F1F5F9] rounded-lg border border-[#E2E8F0] bg-white px-3">
+                  <ul className="divide-y divide-border rounded-lg border border-border bg-card px-3">
                     {detail.jobs.length === 0 ? (
-                      <li className="py-3 text-xs text-[#667085]">
+                      <li className="py-3 text-xs text-muted-foreground">
                         No jobs yet.
                       </li>
                     ) : (
@@ -491,18 +559,16 @@ export default function AdminOrganizationsPage() {
                           className="flex items-center justify-between gap-2 py-2.5 text-xs"
                         >
                           <div className="min-w-0">
-                            <p className="truncate font-medium text-[#101828]">
+                            <p className="truncate font-medium text-foreground">
                               {j.title}
                             </p>
                             {j.department ? (
-                              <p className="truncate text-[11px] text-[#667085]">
+                              <p className="truncate text-xs text-muted-foreground">
                                 {j.department}
                               </p>
                             ) : null}
                           </div>
-                          <Badge variant="outline" className="text-[11px]">
-                            {j.status}
-                          </Badge>
+                          <Badge variant="outline">{j.status}</Badge>
                         </li>
                       ))
                     )}
@@ -538,13 +604,11 @@ export default function AdminOrganizationsPage() {
             </AlertDialogCancel>
             <Button
               type="button"
+              variant={
+                confirmNextStatus === "suspended" ? "destructive" : "accent"
+              }
               disabled={updatingStatus}
               onClick={() => void handleConfirmStatus()}
-              className={
-                confirmNextStatus === "suspended"
-                  ? "bg-red-600 text-white hover:bg-red-700"
-                  : "bg-[#635BFF] text-white hover:bg-[#5248E5]"
-              }
             >
               {updatingStatus ? (
                 <Loader2 className="size-4 animate-spin" aria-hidden="true" />

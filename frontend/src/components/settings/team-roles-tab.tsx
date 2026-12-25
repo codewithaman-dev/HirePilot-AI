@@ -176,7 +176,7 @@ export function TeamRolesTab({ workspace }: { workspace: WorkspaceState }) {
   return (
     <div className="space-y-6">
       <Card>
-        <CardHeader className="border-b border-[#E2E8F0]">
+        <CardHeader className="border-b border-border">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <CardTitle className="text-base">
@@ -195,7 +195,7 @@ export function TeamRolesTab({ workspace }: { workspace: WorkspaceState }) {
         <CardContent className="space-y-4">
           {!workspace.configured || !workspace.user ? (
             <div className="space-y-3">
-              <p className="text-sm text-[#667085]">
+              <p className="text-sm text-muted-foreground">
                 Sign in to view organization team members and roles.
               </p>
               <Button asChild size="sm" variant="accent">
@@ -204,7 +204,7 @@ export function TeamRolesTab({ workspace }: { workspace: WorkspaceState }) {
             </div>
           ) : workspace.needsOnboarding || !profile ? (
             <div className="space-y-3">
-              <p className="text-sm text-[#667085]">
+              <p className="text-sm text-muted-foreground">
                 Complete organization onboarding to manage your team.
               </p>
               <Button asChild size="sm" variant="accent">
@@ -229,7 +229,7 @@ export function TeamRolesTab({ workspace }: { workspace: WorkspaceState }) {
               {!canManageTeam ? (
                 <div
                   role="status"
-                  className="flex items-start gap-2.5 rounded-lg border border-amber-200 bg-amber-50/70 p-3.5 text-xs text-[#101828]"
+                  className="flex items-start gap-2.5 rounded-lg border border-amber-200 bg-amber-50/70 p-3.5 text-xs text-foreground"
                 >
                   <Lock
                     className="mt-0.5 size-4 shrink-0 text-amber-600"
@@ -237,7 +237,7 @@ export function TeamRolesTab({ workspace }: { workspace: WorkspaceState }) {
                   />
                   <div>
                     <p className="font-semibold">Read-only team directory</p>
-                    <p className="mt-0.5 text-[#667085]">
+                    <p className="mt-0.5 text-muted-foreground">
                       Role assignments and member removals require Owner or Admin permissions.
                     </p>
                   </div>
@@ -245,7 +245,7 @@ export function TeamRolesTab({ workspace }: { workspace: WorkspaceState }) {
               ) : null}
 
               {members.length === 0 ? (
-                <div className="rounded-lg border border-dashed border-[#E2E8F0] bg-[#F8FAFC] p-6 text-center text-sm text-[#667085]">
+                <div className="rounded-lg border border-dashed border-border bg-background p-6 text-center text-sm text-muted-foreground">
                   No organization members found.
                 </div>
               ) : (
@@ -282,21 +282,21 @@ export function TeamRolesTab({ workspace }: { workspace: WorkspaceState }) {
                           <TableCell>
                             <div className="flex items-center gap-2">
                               <div>
-                                <p className="font-medium text-[#101828]">
+                                <p className="font-medium text-foreground">
                                   {member.full_name || "Unnamed User"}
                                   {isSelf ? (
-                                    <span className="ml-1.5 text-xs font-normal text-[#667085]">
+                                    <span className="ml-1.5 text-xs font-normal text-muted-foreground">
                                       (you)
                                     </span>
                                   ) : null}
                                 </p>
-                                <p className="text-xs text-[#667085]">
+                                <p className="text-xs text-muted-foreground">
                                   {member.email || member.user_id}
                                 </p>
                               </div>
                             </div>
                           </TableCell>
-                          <TableCell className="text-xs text-[#667085]">
+                          <TableCell className="text-xs text-muted-foreground">
                             {member.role_in_organization || "—"}
                           </TableCell>
                           <TableCell>
@@ -359,7 +359,7 @@ export function TeamRolesTab({ workspace }: { workspace: WorkspaceState }) {
                               disabled={!canRemoveThisMember}
                               onClick={() => setPendingRemoval(member)}
                               aria-label={`Remove ${member.full_name || member.email || "member"}`}
-                              className="text-red-600 hover:bg-red-50 hover:text-red-700 disabled:text-[#94A3B8]"
+                              className="text-red-600 hover:bg-red-50 hover:text-red-700 disabled:text-muted-foreground"
                             >
                               <Trash2 className="size-4" aria-hidden="true" />
                               Remove
@@ -377,7 +377,7 @@ export function TeamRolesTab({ workspace }: { workspace: WorkspaceState }) {
       </Card>
 
       <Card>
-        <CardHeader className="border-b border-[#E2E8F0]">
+        <CardHeader className="border-b border-border">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <CardTitle className="text-base">
@@ -408,22 +408,22 @@ export function TeamRolesTab({ workspace }: { workspace: WorkspaceState }) {
             <TableBody>
               {PERMISSION_MATRIX_ROWS.map((row) => (
                 <TableRow key={row.resource}>
-                  <TableCell className="font-medium text-[#101828]">
+                  <TableCell className="font-medium text-foreground">
                     {row.label}
                   </TableCell>
-                  <TableCell className="text-xs text-[#1D2939]">
+                  <TableCell className="text-xs text-foreground">
                     {row.owner}
                   </TableCell>
-                  <TableCell className="text-xs text-[#1D2939]">
+                  <TableCell className="text-xs text-foreground">
                     {row.admin}
                   </TableCell>
-                  <TableCell className="text-xs text-[#1D2939]">
+                  <TableCell className="text-xs text-foreground">
                     {row.recruiter}
                   </TableCell>
-                  <TableCell className="text-xs text-[#1D2939]">
+                  <TableCell className="text-xs text-foreground">
                     {row.hiringManager}
                   </TableCell>
-                  <TableCell className="text-xs text-[#667085]">
+                  <TableCell className="text-xs text-muted-foreground">
                     {row.viewer}
                   </TableCell>
                 </TableRow>

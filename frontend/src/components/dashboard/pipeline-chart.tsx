@@ -33,7 +33,7 @@ export function PipelineChart({
     count: countMap.get(stage) ?? 0,
     meta: PIPELINE_STAGE_META[stage] ?? {
       label: stage,
-      colorClass: "bg-[#635BFF]",
+      colorClass: "bg-hp-accent",
       badgeVariant: "secondary" as const,
     },
   }));
@@ -47,7 +47,7 @@ export function PipelineChart({
 
   return (
     <Card className="h-full">
-      <CardHeader className="border-b border-[#E2E8F0]">
+      <CardHeader className="border-b border-border">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <CardTitle className="text-base">Candidate Pipeline</CardTitle>
@@ -60,12 +60,12 @@ export function PipelineChart({
       </CardHeader>
       <CardContent className="space-y-4">
         {total === 0 ? (
-          <div className="rounded-lg border border-dashed border-[#E2E8F0] bg-[#F8FAFC] p-6 text-center">
-            <Layers className="mx-auto size-5 text-[#667085]" />
-            <p className="mt-2 text-sm font-medium text-[#101828]">
+          <div className="rounded-lg border border-dashed border-border bg-background p-6 text-center">
+            <Layers className="mx-auto size-5 text-muted-foreground" />
+            <p className="mt-2 text-sm font-medium text-foreground">
               No candidates in pipeline yet
             </p>
-            <p className="mt-1 text-xs text-[#667085]">
+            <p className="mt-1 text-xs text-muted-foreground">
               Stage counts (new, parsed, matched, interviewing, offer, hired, rejected) appear automatically as candidates enter your workspace.
             </p>
           </div>
@@ -87,19 +87,19 @@ export function PipelineChart({
                     className={cn(
                       "w-full cursor-pointer rounded-lg border p-2 text-left transition-colors",
                       isSelected
-                        ? "border-[#635BFF]/50 bg-[#635BFF]/5"
-                        : "border-transparent hover:bg-[#F8FAFC]"
+                        ? "border-hp-accent/50 bg-hp-accent-soft/60"
+                        : "border-transparent hover:bg-background"
                     )}
                   >
                     <div className="mb-1.5 flex items-center justify-between text-xs">
-                      <span className="font-medium text-[#101828]">
+                      <span className="font-medium text-foreground">
                         {item.meta.label}
                       </span>
-                      <span className="font-mono text-[#667085]">
+                      <span className="font-mono text-muted-foreground">
                         {item.count} ({pctOfTotal}%)
                       </span>
                     </div>
-                    <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#F1F5F9]">
+                    <div className="h-2.5 w-full overflow-hidden rounded-full bg-muted">
                       <motion.div
                         initial={{ width: 0 }}
                         animate={{ width: `${widthPct}%` }}
@@ -117,8 +117,8 @@ export function PipelineChart({
             </div>
 
             {activeItem ? (
-              <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5 text-xs text-[#1D2939]">
-                <span className="font-semibold text-[#101828]">
+              <div className="rounded-lg border border-border bg-background px-3.5 py-2.5 text-xs text-foreground">
+                <span className="font-semibold text-foreground">
                   {activeItem.meta.label}:
                 </span>{" "}
                 {activeItem.count} candidate{activeItem.count === 1 ? "" : "s"} (
@@ -126,7 +126,7 @@ export function PipelineChart({
                 tracked pipeline).
               </div>
             ) : (
-              <p className="text-[11px] text-[#667085]">
+              <p className="text-xs text-muted-foreground">
                 Click any stage bar to inspect its share of the pipeline.
               </p>
             )}
