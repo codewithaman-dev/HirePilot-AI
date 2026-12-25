@@ -4,7 +4,11 @@ from fastapi import APIRouter, Depends, Query
 
 from app.core.security import CurrentUser, get_current_user
 from app.core.supabase import SupabaseClient, get_supabase_client
-from app.schemas.dashboard import DashboardDateRange, DashboardOverviewResponse
+from app.schemas.dashboard import (
+    DashboardCountsResponse,
+    DashboardDateRange,
+    DashboardOverviewResponse,
+)
 from app.services.dashboard_service import DashboardService
 
 router = APIRouter(prefix="/dashboard", tags=["Dashboard"])
@@ -14,6 +18,22 @@ def get_dashboard_service(
     supabase: SupabaseClient = Depends(get_supabase_client),
 ) -> DashboardService:
     return DashboardService(supabase=supabase)
+
+
+@router.get(
+    "/counts",
+    response_model=DashboardCountsResponse,
+    summary="Get lightweight organization-scoped sidebar badge counts",
+)
+async def get_dashboard_counts(
+    current_user: CurrentUser = Depends(get_current_user),
+    service: DashboardService = Depends(get_dashboard_service),
+) -> DashboardCountsResponse:
+    """Return minimal count-only badge totals for navigation without dumping full overview records."""
+    return await service.get_counts(
+        current_user.organization_id,  # type: ignore[arg-type]
+        access_token=current_user.access_token or None,
+    )
 
 
 @router.get(

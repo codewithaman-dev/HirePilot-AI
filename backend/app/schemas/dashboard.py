@@ -25,6 +25,16 @@ class DashboardCounts(BaseModel):
     upcoming_interviews: int = 0
 
 
+class DashboardCountsResponse(BaseModel):
+    """Lightweight badge counts for AppShell sidebar/navigation."""
+
+    organization_id: UUID
+    pending_approvals: int = 0
+    upcoming_interviews: int = 0
+    active_jobs: int = 0
+    candidates: int = 0
+
+
 class PipelineStageCount(BaseModel):
     """Candidate count for a single recruitment pipeline stage."""
 

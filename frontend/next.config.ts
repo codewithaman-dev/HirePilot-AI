@@ -1,3 +1,4 @@
+import withBundleAnalyzer from "@next/bundle-analyzer";
 import type { NextConfig } from "next";
 
 const securityHeaders = [
@@ -6,6 +7,37 @@ const securityHeaders = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
   { key: "X-DNS-Prefetch-Control", value: "on" },
+];
+
+const noindexHeaders = [
+  { key: "X-Robots-Tag", value: "noindex, nofollow" },
+];
+
+const PRIVATE_ROUTE_PREFIXES = [
+  "/admin",
+  "/approvals",
+  "/assistant",
+  "/ai-assistant",
+  "/auth",
+  "/candidates",
+  "/dashboard",
+  "/evaluations",
+  "/forgot-password",
+  "/interviews",
+  "/jobs",
+  "/login",
+  "/matching",
+  "/onboarding",
+  "/register",
+  "/reset-password",
+  "/resumes",
+  "/resume-library",
+  "/settings",
+  "/signup",
+  "/verify-email",
+  "/portal",
+  "/client",
+  "/api",
 ];
 
 const nextConfig: NextConfig = {
@@ -17,8 +49,16 @@ const nextConfig: NextConfig = {
         source: "/(.*)",
         headers: securityHeaders,
       },
+      ...PRIVATE_ROUTE_PREFIXES.flatMap((prefix) => [
+        { source: prefix, headers: noindexHeaders },
+        { source: `${prefix}/:path*`, headers: noindexHeaders },
+      ]),
     ];
   },
 };
 
-export default nextConfig;
+const analyzer = withBundleAnalyzer({
+  enabled: process.env.ANALYZE === "true",
+});
+
+export default analyzer(nextConfig);

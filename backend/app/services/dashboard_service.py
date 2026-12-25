@@ -15,6 +15,7 @@ from app.schemas.dashboard import (
     ActivitySeriesPoint,
     AgentRunSummary,
     DashboardCounts,
+    DashboardCountsResponse,
     DashboardDateRange,
     DashboardOverviewResponse,
     MatchScoreBucket,
@@ -35,6 +36,68 @@ class DashboardService:
 
     def __init__(self, supabase: SupabaseClient) -> None:
         self.supabase = supabase
+
+    async def get_counts(
+        self,
+        organization_id: UUID,
+        *,
+        access_token: str | None = None,
+    ) -> DashboardCountsResponse:
+        """Return lightweight count-only badge totals scoped to organization_id."""
+        org_filter = f"eq.{organization_id}"
+        now_iso = datetime.now(timezone.utc).isoformat()
+        use_service_role = not bool(access_token)
+        token = access_token or None
+
+        (
+            pending_approvals_count,
+            upcoming_interviews_count,
+            active_jobs_count,
+            candidates_count,
+        ) = await asyncio.gather(
+            self.supabase.count(
+                TableName.APPROVAL_REQUESTS.value,
+                filters={
+                    "organization_id": org_filter,
+                    "status": f"eq.{ApprovalStatus.PENDING.value}",
+                },
+                use_service_role=use_service_role,
+                access_token=token,
+            ),
+            self.supabase.count(
+                TableName.INTERVIEW_EVENTS.value,
+                filters={
+                    "organization_id": org_filter,
+                    "status": "in.(scheduled,rescheduled)",
+                    "scheduled_start": f"gte.{now_iso}",
+                },
+                use_service_role=use_service_role,
+                access_token=token,
+            ),
+            self.supabase.count(
+                TableName.JOBS.value,
+                filters={
+                    "organization_id": org_filter,
+                    "status": f"eq.{JobStatus.OPEN.value}",
+                },
+                use_service_role=use_service_role,
+                access_token=token,
+            ),
+            self.supabase.count(
+                TableName.CANDIDATES.value,
+                filters={"organization_id": org_filter},
+                use_service_role=use_service_role,
+                access_token=token,
+            ),
+        )
+
+        return DashboardCountsResponse(
+            organization_id=organization_id,
+            pending_approvals=pending_approvals_count,
+            upcoming_interviews=upcoming_interviews_count,
+            active_jobs=active_jobs_count,
+            candidates=candidates_count,
+        )
 
     async def get_overview(
         self,
