@@ -90,6 +90,7 @@ export const MARKETING_FOOTER_LINKS: readonly FooterLinkGroup[] = [
     heading: "Company",
     links: [
       { label: "About", href: "/about" },
+      { label: "Blog", href: "/blog" },
       { label: "Contact", href: "/contact" },
       { label: "Sign in", href: "/login" },
       { label: "Create workspace", href: "/signup" },

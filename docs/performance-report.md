@@ -1,6 +1,6 @@
 # HirePilot AI — Performance Report (Post-Redesign)
 
-> **Measurement honesty:** Live Lighthouse scores, CrUX/RUM field Core Web Vitals (`LCP`, `INP`, `CLS`, `TTFB`), and `.next` bundle-size charts were **NOT** collected in this session. Baseline comparisons below reflect exact static code audits, architecture changes, and build outputs verified directly against the repository (`baseline 8ba6c53` prior to Phase 12A cleanup of the last 9 non-API hexes and 2 `<12px` hits).
+> **Measurement status:** Live **local** Lighthouse CLI audits (Mobile & Desktop presets, 1 run each against `next start -p 3105 -H 127.0.0.1`) and exact `.next/static/chunks/` measurements were **executed and recorded below**. Real-user **field** Core Web Vitals (CrUX/RUM on deployed production traffic) have **NOT** been measured yet. Baseline static deltas reflect commit `8ba6c53` (`45` routes after adding `/contact` persistence + `/blog` + 3 SSG `/blog/[slug]` articles).
 
 ## 1. Before vs After Static & Architecture Metrics
 
@@ -15,7 +15,7 @@
 | Raw 6-digit hex hits (excl. `globals.css`, `opengraph-image.tsx`, `manifest.ts`, tests) | 2,007 | 30 *(9 in `global-error`/`loading` targeted in 12A; 21 data constants in `approvals-api`/`interviews-api`)* | **−98.5%** |
 | `<12px` micro-text hits | 165 | 2 *(`top-nav.tsx`, targeted in 12A)* | **−98.8%** |
 | Heavy charting / duplicate runtime deps | 0 | 0 | Maintained lean HTML/CSS/Motion bars |
-| Production build (`next build`) | 27 static routes (pre-redesign) | **41 static routes**, exit `0` | Clean Turbopack build |
+| Production build (`next build`) | 27 static routes (pre-redesign) | **45 static/SSG routes**, exit `0` | Clean Turbopack build (incl. `/blog`, 3× SSG `/blog/[slug]`, `/contact`) |
 
 ## 2. Implemented Performance Optimizations
 
@@ -31,25 +31,59 @@
 5. **CSS & proxy matcher hygiene:** Excluded public metadata assets (`/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/manifest.webmanifest`, `/opengraph-image`) from unnecessary auth middleware overhead in [proxy.ts](file:///d:/project/HirePilot%20AI/frontend/src/proxy.ts).
 6. **Lean dependencies:** Kept zero heavy charting libraries (`recharts`/`chart.js`/`echarts`/`d3` absent) and zero duplicate UI/form libraries.
 
-## 3. Running Bundle Analysis & Lighthouse (Next Step / Post-Deploy)
+## 3. Exact Build Chunk & Bundle Measurements (`next build`, Turbopack)
 
-Because live Lighthouse and bundle-treemap measurements were not captured inside this session, run the following against a production build with realistic test data:
+> **Note on `@next/bundle-analyzer`:** Running `$env:ANALYZE="true"; npm run build` completed cleanly (`BUILD_EXIT=0`, **45/45 routes**), and Next.js 16.5.3 printed: *"The Next Bundle Analyzer is not compatible with Turbopack builds, no report will be generated. Consider trying the new Turbopack analyzer via `next analyze`. To run this analysis pass the `--webpack` flag to `next build`."* Therefore `.next/analyze/` was not generated under default Turbopack; exact `.next/static/chunks/` sizes (raw + `zlib.gzipSync`) were measured directly instead:
 
-```powershell
-# 1. Inspect JS/CSS chunk sizes via @next/bundle-analyzer
-cd frontend
-$env:ANALYZE = "true"
-npm run build
+- **JS Chunks (entire 45-route app):** `97` files — **`3,437.2 KB` raw / `1,026.6 KB` gzip**
+- **CSS Chunks:** `2` files — **`89.9 KB` raw / `16.9 KB` gzip** (`19m-n9knj7obr.css`: 85.9 KB raw / 15.9 KB gzip; `2wxi3ljrsnl2l.css`: 4.0 KB raw / 1.0 KB gzip)
 
-# 2. Run production server & Lighthouse (Mobile + Desktop presets, median of 3 runs)
-Remove-Item Env:ANALYZE
-npm run start -- -p 3000
-# Test /, /features, /pricing, /login, and authenticated /dashboard, /candidates, /matching, /assistant
-```
+| Top 12 JS Chunks (`.next/static/chunks/`) | Raw (KB) | Gzip (KB) |
+| --- | ---: | ---: |
+| `0ok38a073zw3m.js` | 266.0 | 69.9 |
+| `2q__gk23fkw_6.js` | 229.3 | 72.1 |
+| `2xrwysn6be5p-.js` | 163.7 | 45.5 |
+| `0cz1d0mv5g_q7.js` | 110.0 | 38.7 |
+| `21wd8sw-580ok.js` | 107.5 | 31.0 |
+| `3vfzhiz144u7h.js` | 88.5 | 22.6 |
+| `09ya_j3x4tiuh.js` | 76.1 | 18.3 |
+| `0du7airhlijso.js` | 55.9 | 14.5 |
+| `1xjapy39a3pk_.js` | 53.9 | 15.7 |
+| `2if4d-lg1c56v.js` | 52.3 | 21.0 |
+| `3lexr45k45x84.js` | 49.7 | 14.6 |
+| `1ux4-7s7xusit.js` | 48.7 | 14.4 |
 
-## 4. Remaining Deferred Optimizations
+To generate an interactive module treemap, run either `npx next analyze` (Turbopack) or `$env:ANALYZE="true"; npx next build --webpack`.
 
-- Switch `motion` imports to `<LazyMotion features={domAnimation}>` + `m.*` across animated workspace views to further shrink client JS.
+## 4. Local Lighthouse Audit Results (`next start -p 3105 -H 127.0.0.1`)
+
+Run with cached Lighthouse CLI + headless Google Chrome (`--chrome-flags="--headless=new --no-sandbox --disable-gpu"`), Mobile (`--form-factor=mobile`) and Desktop (`--preset=desktop`):
+
+| Route | Preset | Perf | A11Y | BP | SEO | FCP | LCP | TBT | CLS | TTFB | Transfer (KB) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `/` | mobile | 80 | **100** | **100** | **100** | 1.0 s | 1.0 s | 880 ms | 0 | 20 ms | 546.1 |
+| `/` | desktop | **100** | **100** | **100** | **100** | 0.3 s | 0.3 s | 40 ms | 0.001 | 28 ms | 571.7 |
+| `/features` | mobile | 86 | **100** | **100** | **100** | 0.9 s | 0.9 s | 570 ms | 0 | 8 ms | 500.7 |
+| `/features` | desktop | **100** | **100** | **100** | **100** | 0.3 s | 0.3 s | 50 ms | 0 | 14 ms | 566.5 |
+| `/pricing` | mobile | 89 | **100** | **100** | **100** | 0.9 s | 0.9 s | 440 ms | 0.033 | 6 ms | 520.4 |
+| `/pricing` | desktop | **100** | **100** | **100** | **100** | 0.3 s | 0.3 s | 30 ms | 0 | 12 ms | 586.8 |
+| `/blog` | mobile | 87 | **100** | **100** | **100** | 0.9 s | 0.9 s | 520 ms | 0.028 | 8 ms | 508.7 |
+| `/blog` | desktop | **100** | **100** | **100** | **100** | 0.3 s | 0.3 s | 20 ms | 0 | 12 ms | 587.7 |
+| `/contact` | mobile | 81 | **100** | **100** | **100** | 0.9 s | 0.9 s | 810 ms | 0 | 7 ms | 516.2 |
+| `/contact` | desktop | **100** | **100** | **100** | **100** | 0.3 s | 0.3 s | 60 ms | 0 | 11 ms | 586.8 |
+| `/login` | mobile | 88 | 98 | **100** | 63* | 0.9 s | 0.9 s | 490 ms | 0 | 8 ms | 541.8 |
+| `/login` | desktop | **100** | 98 | **100** | 63* | 0.3 s | 0.3 s | 60 ms | 0.008 | 7 ms | 541.8 |
+
+**Diagnostic findings from Lighthouse JSONs:**
+- **`/login` SEO `63*` (intentional):** Sole failing audit is `is-crawlable` (`noindex, nofollow` + `robots.txt` disallow) — expected for private auth routes.
+- **`/login` A11Y `98` (easy fix):** Sole failing audit is `landmark-one-main` (`AuthCardShell` renders without a `<main>` landmark).
+- **Mobile Perf `80–89` (throttled CPU TBT driver):** On `/`, `bootup-time: 1.4 s`, `mainthread-work-breakdown: 2.8 s`, `unused-javascript: Est savings of 106 KiB` — driven by root [providers.tsx](file:///d:/project/HirePilot%20AI/frontend/src/app/providers.tsx) loading `QueryClientProvider`, `WorkspaceProvider` (Supabase auth), `MotionConfig`, `TooltipProvider`, and `Toaster` globally on public marketing pages.
+
+## 5. Remaining Deferred Optimizations
+
+- Scope `Providers` (TanStack Query + Supabase `WorkspaceProvider` + `MotionConfig`) to `(app)` / `(auth)` / `(admin)` route groups instead of the root layout so public marketing pages drop ~106 KiB unused JS and improve mobile TBT from `440–880 ms` toward `<200 ms`.
+- Add `<main>` landmark inside `AuthCardShell` to raise `/login` Lighthouse Accessibility from `98` → `100`.
+- Switch `motion` imports to `<LazyMotion features={domAnimation}>` + `m.*` across animated workspace views.
 - Add `@tanstack/react-virtual` if `chat-message-list`, `conversation-sidebar`, or `ranked-matches-list` grow beyond ~50 items in large organizations.
 - Replace eager `pageSize: 50/100` picker fetches on `/interviews`, `/matching`, and `/assistant` with async server-side search.
-- Measure real CrUX/RUM `LCP`, `INP`, `CLS`, and `TTFB` after staging/production deployment.
+- Measure real CrUX/RUM `LCP`, `INP`, `CLS`, and `TTFB` after staging/production deployment (and authenticated Lighthouse runs against a live Supabase tenant).

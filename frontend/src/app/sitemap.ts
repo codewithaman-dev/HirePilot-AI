@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 
+import { getAllBlogSlugs } from "@/lib/blog-content";
+
 const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://hirepilot.ai"
 ).replace(/\/+$/, "");
@@ -13,14 +15,23 @@ const PUBLIC_PATHS = [
   { path: "/about", priority: 0.6, changeFrequency: "monthly" as const },
   { path: "/faq", priority: 0.7, changeFrequency: "monthly" as const },
   { path: "/contact", priority: 0.6, changeFrequency: "monthly" as const },
+  { path: "/blog", priority: 0.7, changeFrequency: "weekly" as const },
   { path: "/privacy", priority: 0.3, changeFrequency: "yearly" as const },
   { path: "/terms", priority: 0.3, changeFrequency: "yearly" as const },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return PUBLIC_PATHS.map((entry) => ({
+  const staticEntries = PUBLIC_PATHS.map((entry) => ({
     url: `${siteUrl}${entry.path}`,
     changeFrequency: entry.changeFrequency,
     priority: entry.priority,
   }));
+
+  const blogEntries = getAllBlogSlugs().map((slug) => ({
+    url: `${siteUrl}/blog/${slug}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
+  return [...staticEntries, ...blogEntries];
 }

@@ -24,6 +24,7 @@ export const PUBLIC_MARKETING_ROUTES = [
   "/terms",
   "/pricing",
   "/contact",
+  "/blog",
   "/robots.txt",
   "/sitemap.xml",
   "/llms.txt",

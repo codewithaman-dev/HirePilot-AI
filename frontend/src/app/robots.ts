@@ -20,6 +20,7 @@ export default function robots(): MetadataRoute.Robots {
           "/privacy",
           "/terms",
           "/contact",
+          "/blog",
         ],
         disallow: [
           "/api/",

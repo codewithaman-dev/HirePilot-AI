@@ -20,8 +20,15 @@ const EXPECTED_PUBLIC_URLS = [
   "/about",
   "/faq",
   "/contact",
+  "/blog",
   "/privacy",
   "/terms",
+];
+
+const EXPECTED_BLOG_URLS = [
+  "/blog/explainable-ai-candidate-matching",
+  "/blog/grounded-rag-candidate-search",
+  "/blog/human-in-the-loop-hiring-approvals",
 ];
 
 describe("Phase 5 Public Marketing SEO Foundation", () => {
@@ -48,6 +55,7 @@ describe("Phase 5 Public Marketing SEO Foundation", () => {
       import("@/app/(marketing)/about/page"),
       import("@/app/(marketing)/faq/page"),
       import("@/app/(marketing)/contact/page"),
+      import("@/app/(marketing)/blog/page"),
       import("@/app/(marketing)/privacy/page"),
       import("@/app/(marketing)/terms/page"),
     ]);
@@ -81,10 +89,29 @@ describe("Phase 5 Public Marketing SEO Foundation", () => {
       canonicals.add(canonical);
     }
 
-    expect(titles.size).toBe(10);
-    expect(descriptions.size).toBe(10);
-    expect(canonicals.size).toBe(10);
+    expect(titles.size).toBe(11);
+    expect(descriptions.size).toBe(11);
+    expect(canonicals.size).toBe(11);
     expect([...canonicals].sort()).toEqual([...EXPECTED_PUBLIC_URLS].sort());
+  });
+
+  it("generates static params and unique canonical metadata for every blog post", async () => {
+    const blogPostPage = await import("@/app/(marketing)/blog/[slug]/page");
+    const params = blogPostPage.generateStaticParams();
+    expect(params.map((p) => `/blog/${p.slug}`).sort()).toEqual(
+      [...EXPECTED_BLOG_URLS].sort()
+    );
+
+    const titles = new Set<string>();
+    for (const { slug } of params) {
+      const meta = await blogPostPage.generateMetadata({
+        params: Promise.resolve({ slug }),
+      });
+      expect(typeof meta.title).toBe("string");
+      expect(meta.alternates?.canonical).toBe(`/blog/${slug}`);
+      titles.add(meta.title as string);
+    }
+    expect(titles.size).toBe(3);
   });
 
   it("robots.ts allows public pages, disallows private/auth routes, and exposes sitemap", async () => {
@@ -111,7 +138,9 @@ describe("Phase 5 Public Marketing SEO Foundation", () => {
     const entries = sitemap();
     const pathnames = entries.map((entry) => new URL(entry.url).pathname);
 
-    expect(pathnames.sort()).toEqual([...EXPECTED_PUBLIC_URLS].sort());
+    expect(pathnames.sort()).toEqual(
+      [...EXPECTED_PUBLIC_URLS, ...EXPECTED_BLOG_URLS].sort()
+    );
     for (const privatePrefix of [
       "/dashboard",
       "/admin",
