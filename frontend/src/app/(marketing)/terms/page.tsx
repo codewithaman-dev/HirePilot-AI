@@ -14,7 +14,9 @@ export const metadata: Metadata = {
     description:
       "Draft terms summary pending counsel-approved commercial release text.",
     url: "/terms",
+    images: ["/opengraph-image"],
   },
+  twitter: { card: "summary_large_image", images: ["/opengraph-image"] },
 };
 
 export default function TermsPage() {

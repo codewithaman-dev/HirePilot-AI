@@ -8,14 +8,16 @@ import { SECURITY_CONTROLS } from "@/lib/marketing-content";
 export const metadata: Metadata = {
   title: "Security",
   description:
-    "Architecture-level security controls in HirePilot AI: 21 RLS-enabled PostgreSQL tables, JWT verification, 5-role RBAC, private storage, prompt-injection sandboxing, and encrypted OAuth tokens.",
+    "21 RLS-enabled PostgreSQL tables, JWT verification, 5-role RBAC, private storage, prompt-injection defense, and encrypted OAuth tokens.",
   alternates: { canonical: "/security" },
   openGraph: {
     title: "Security | HirePilot AI",
     description:
       "Technical controls enforcing tenant isolation, RBAC, prompt-injection defense, and human approval gates.",
     url: "/security",
+    images: ["/opengraph-image"],
   },
+  twitter: { card: "summary_large_image", images: ["/opengraph-image"] },
 };
 
 export default function SecurityPage() {

@@ -9,14 +9,16 @@ import { FEATURES_CATALOG } from "@/lib/marketing-content";
 export const metadata: Metadata = {
   title: "Features",
   description:
-    "Explore implemented HirePilot AI capabilities: PDF/DOCX resume parsing, weighted candidate matching, pgvector RAG, LangGraph assistant, scheduling, approvals, and evaluations.",
+    "PDF/DOCX resume parsing, weighted candidate matching, pgvector RAG search, LangGraph assistant, scheduling, human approvals, and AI evaluations.",
   alternates: { canonical: "/features" },
   openGraph: {
     title: "Features | HirePilot AI",
     description:
       "Implemented recruitment modules built on tenant-isolated PostgreSQL RLS and explicit human sign-off.",
     url: "/features",
+    images: ["/opengraph-image"],
   },
+  twitter: { card: "summary_large_image", images: ["/opengraph-image"] },
 };
 
 export default function FeaturesPage() {

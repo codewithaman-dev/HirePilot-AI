@@ -44,7 +44,9 @@ export const metadata: Metadata = {
     description:
       "Multi-tenant recruitment operations with structured resume parsing, rubric matching, pgvector RAG, and approval-gated AI workflows.",
     url: "/",
+    images: ["/opengraph-image"],
   },
+  twitter: { card: "summary_large_image", images: ["/opengraph-image"] },
 };
 
 export default function HomePage() {

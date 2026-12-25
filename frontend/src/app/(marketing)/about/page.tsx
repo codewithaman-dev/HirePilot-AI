@@ -14,7 +14,9 @@ export const metadata: Metadata = {
     description:
       "Built for recruiting teams that need evidence, isolation, and explicit human authority.",
     url: "/about",
+    images: ["/opengraph-image"],
   },
+  twitter: { card: "summary_large_image", images: ["/opengraph-image"] },
 };
 
 export default function AboutPage() {

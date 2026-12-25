@@ -14,7 +14,9 @@ export const metadata: Metadata = {
     description:
       "Draft technical privacy summary pending counsel-approved launch copy.",
     url: "/privacy",
+    images: ["/opengraph-image"],
   },
+  twitter: { card: "summary_large_image", images: ["/opengraph-image"] },
 };
 
 export default function PrivacyPage() {

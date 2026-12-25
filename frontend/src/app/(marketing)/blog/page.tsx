@@ -22,7 +22,9 @@ export const metadata: Metadata = {
     description:
       "Architecture notes on explainable matching, grounded RAG, and AI approval governance.",
     url: "/blog",
+    images: ["/opengraph-image"],
   },
+  twitter: { card: "summary_large_image", images: ["/opengraph-image"] },
 };
 
 export default function BlogIndexPage() {

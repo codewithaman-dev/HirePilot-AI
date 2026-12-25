@@ -35,12 +35,21 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "HirePilot AI",
     locale: "en_US",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "HirePilot AI — Structured Hiring with Explainable AI",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "HirePilot AI — Enterprise Recruitment & Talent Operations",
     description:
       "Multi-tenant B2B recruitment workspace with structured candidate extraction, rubric matching, and human approvals.",
+    images: ["/opengraph-image"],
   },
   robots: {
     index: false,

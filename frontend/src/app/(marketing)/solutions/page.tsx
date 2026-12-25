@@ -16,7 +16,9 @@ export const metadata: Metadata = {
     description:
       "Role-scoped workflows for recruiters, hiring managers, and platform administrators.",
     url: "/solutions",
+    images: ["/opengraph-image"],
   },
+  twitter: { card: "summary_large_image", images: ["/opengraph-image"] },
 };
 
 export default function SolutionsPage() {

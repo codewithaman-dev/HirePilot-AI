@@ -17,7 +17,9 @@ export const metadata: Metadata = {
     description:
       "Proposed planning tiers for HirePilot AI workspaces (billing not yet active).",
     url: "/pricing",
+    images: ["/opengraph-image"],
   },
+  twitter: { card: "summary_large_image", images: ["/opengraph-image"] },
 };
 
 export default function PricingPage() {

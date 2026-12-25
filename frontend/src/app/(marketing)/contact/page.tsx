@@ -18,7 +18,9 @@ export const metadata: Metadata = {
     description:
       "Deployment, security review, and workspace onboarding inquiries.",
     url: "/contact",
+    images: ["/opengraph-image"],
   },
+  twitter: { card: "summary_large_image", images: ["/opengraph-image"] },
 };
 
 export default function ContactPage() {

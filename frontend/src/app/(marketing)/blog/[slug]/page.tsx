@@ -32,17 +32,19 @@ export async function generateMetadata({
   }
 
   return {
-    title: post.title,
+    title: post.seoTitle,
     description: post.description,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
       type: "article",
-      title: `${post.title} | HirePilot AI`,
+      title: `${post.seoTitle} | HirePilot AI`,
       description: post.description,
       url: `/blog/${post.slug}`,
       publishedTime: post.publishedAt,
       authors: [post.author],
+      images: ["/opengraph-image"],
     },
+    twitter: { card: "summary_large_image", images: ["/opengraph-image"] },
   };
 }
 

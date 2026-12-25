@@ -21,7 +21,9 @@ export const metadata: Metadata = {
     description:
       "Technical and operational answers for recruiting teams evaluating HirePilot AI.",
     url: "/faq",
+    images: ["/opengraph-image"],
   },
+  twitter: { card: "summary_large_image", images: ["/opengraph-image"] },
 };
 
 export default function FaqPage() {
@@ -51,6 +53,7 @@ export default function FaqPage() {
         />
 
         <div className="mt-10 rounded-xl border border-border bg-card px-5 sm:px-6">
+          <h2 className="sr-only">Questions and answers</h2>
           <Accordion type="single" collapsible>
             {FAQ_ITEMS.map((item, idx) => (
               <AccordionItem key={item.question} value={`item-${idx}`}>

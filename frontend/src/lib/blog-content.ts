@@ -7,6 +7,7 @@ export interface BlogSection {
 export interface BlogPost {
   slug: string;
   title: string;
+  seoTitle: string;
   description: string;
   category: string;
   author: "HirePilot AI Engineering";
@@ -20,6 +21,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     slug: "explainable-ai-candidate-matching",
     title:
       "Why weighted scoring and missing-requirement lists beat black-box candidate rankings",
+    seoTitle: "Explainable AI Candidate Matching",
     description:
       "How HirePilot AI structures job rubrics, snapshots scoring weights, and surfaces evidence and skill gaps alongside every candidate-job match.",
     category: "Matching & Fairness",
@@ -59,6 +61,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     slug: "grounded-rag-candidate-search",
     title:
       "Grounded RAG candidate search: pgvector retrieval with verbatim citations and honest misses",
+    seoTitle: "Grounded RAG Candidate Search",
     description:
       "Inside HirePilot AI's tenant-isolated 768-dimension pgvector retrieval pipeline, citation tracking, and insufficient-evidence handling.",
     category: "RAG & Retrieval",
@@ -97,6 +100,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     slug: "human-in-the-loop-hiring-approvals",
     title:
       "Designing human-in-the-loop approval checkpoints and audit logs for recruiting AI agents",
+    seoTitle: "Human-in-the-Loop AI Hiring Approvals",
     description:
       "How HirePilot AI keeps consequential actions behind explicit approval queues, payload hashes, RBAC checks, and immutable audit trails.",
     category: "AI Governance",
