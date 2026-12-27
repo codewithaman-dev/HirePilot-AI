@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ShieldCheck } from "lucide-react";
+import { Layers } from "lucide-react";
 
 import { APP_NAV_ITEMS } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
@@ -36,11 +36,7 @@ function SidebarNavContent({
         className="flex h-16 shrink-0 items-center gap-3 border-b border-sidebar-border px-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
       >
         <div className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-          <ShieldCheck
-            className="size-4 text-hp-teal"
-            strokeWidth={1.75}
-            aria-hidden="true"
-          />
+          <Layers className="size-4" aria-hidden="true" />
         </div>
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold text-foreground">

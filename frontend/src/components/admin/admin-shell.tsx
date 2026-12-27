@@ -15,7 +15,7 @@ import {
   ScrollText,
   Settings,
   ShieldAlert,
-  ShieldCheck,
+  Layers,
   Users,
   type LucideIcon,
 } from "lucide-react";
@@ -82,7 +82,7 @@ function AdminSidebarContent({ onNavigate }: { onNavigate?: () => void }) {
     <div className="dark flex h-full flex-col bg-sidebar text-sidebar-foreground">
       <div className="flex h-16 shrink-0 items-center gap-3 border-b border-sidebar-border px-5">
         <div className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-hp-teal/30 bg-hp-teal/15 text-hp-teal">
-          <ShieldCheck className="size-5" aria-hidden="true" />
+          <Layers className="size-5" aria-hidden="true" />
         </div>
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold tracking-tight text-sidebar-foreground">
