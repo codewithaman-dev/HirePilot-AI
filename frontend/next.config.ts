@@ -50,6 +50,16 @@ const nextConfig: NextConfig = {
       { source: "/ai-assistant", destination: "/assistant", permanent: true },
     ];
   },
+  async rewrites() {
+    const backendProxyUrl = process.env.BACKEND_PROXY_URL?.trim().replace(/\/+$/, "");
+    if (!backendProxyUrl) return [];
+    return [
+      {
+        source: "/api/v1/:path*",
+        destination: `${backendProxyUrl}/api/v1/:path*`,
+      },
+    ];
+  },
   async headers() {
     return [
       {
