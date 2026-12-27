@@ -100,6 +100,16 @@ def create_app(
 
     register_exception_handlers(app)
 
+    @app.get("/", include_in_schema=False)
+    async def root() -> dict[str, str]:
+        return {
+            "service": resolved_settings.app_name,
+            "version": resolved_settings.app_version,
+            "status": "ok",
+            "health": "/api/v1/health",
+            "docs": "/docs",
+        }
+
     app.include_router(health_router)
     app.include_router(api_v1_router)
 
